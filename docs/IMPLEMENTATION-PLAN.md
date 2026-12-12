@@ -28,6 +28,14 @@
 - Quality settings.
 - Audio management.
 
+## Milestone 0.4A — Asset production pipeline
+
+- Delivery inventory and production specifications.
+- Local validation and media optimization.
+- Planned-file visibility in Studio.
+
+See the [asset production guide](ASSET-PRODUCTION-GUIDE.md).
+
 ## Milestone 0.4 — Asset production
 
 - Official logo integration.

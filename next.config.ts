@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  ...(process.env.COBRANOVA_STUDIO_E2E === "1" && { distDir: ".next/studio-e2e" }),
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CobraNova — Beyond the Game
 
-## Getting Started
+CobraNova is a local, bilingual basketball club website prototype for a board presentation. The prototype includes a five-scene cinematic introduction, a bilingual navigation hub and seven fictional information pages.
 
-First, run the development server:
+## Run locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+Use the installed dependencies and the pnpm version pinned in `package.json`.
+
+```sh
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://127.0.0.1:3000`. On the first visit, choose a language to start the introduction. Scroll, swipe, use the arrow keys or select a numbered scene. Skip to the hub at any time and use Replay introduction to start again. Returning visits open the hub in the saved language. Direct URLs such as `/nl/trainers` and `/en/coaches` open the linked page, and the Home link replays the introduction.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## CobraNova Studio
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+In development, open a localized home page and select Studio or press **Alt+Shift+S**. Press Escape inside the panel to close it. Changes preview live where supported. Replay to apply a new player selection. Use Presets to save named configurations, import or export JSON, or restore the original settings.
 
-## Learn More
+Studio is available on development builds. Audio respects the visitor’s existing sound toggle. All five audio cues are awaiting local assets.
 
-To learn more about Next.js, take a look at the following resources:
+## Verify the prototype
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```sh
+pnpm typecheck
+pnpm lint
+pnpm build
+pnpm test:e2e
+pnpm exec playwright test --config playwright.studio.config.ts
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The Playwright suite uses the installed Chromium browser and starts the production build on loopback port 3101. The Studio suite runs a separate local development server on port 3102 with its own build directory. On a machine without Chromium for this Playwright version, install it with `pnpm exec playwright install chromium`.
 
-## Deploy on Vercel
+If the command sandbox blocks Turbopack’s worker port, run `node node_modules/next/dist/bin/next build` with local port access.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See the [implementation plan](docs/IMPLEMENTATION-PLAN.md), [requirements](docs/REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [storyboard](docs/STORYBOARD.md), [asset register](docs/ASSETS.md) and [changelog](docs/CHANGELOG.md).
