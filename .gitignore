@@ -49,3 +49,6 @@ next-env.d.ts
 /graphics/review/
 /public/sequences/*/frame-*.webp
 /scripts/__pycache__/
+
+# Local pnpm package cache
+/.pnpm-store/
