@@ -107,6 +107,14 @@ spacing and transition parameters.
 The introduction contains five cinematic scenes,
 followed by a full-screen navigation hub.
 
+Treat cinematic scenes as resting points in a continuous
+narrative. Keep the action between them continuous and
+drive it from the same reversible scroll timeline. When a
+visible real-time subject travels between scenes, animate
+its actual object transform and track it with the camera.
+Where media takes over, give the subject to one renderer at
+a time. Preserve labeled fallbacks until matched assets exist.
+
 SCENE 01 — THE BALL
 
 - Matte black basketball.
@@ -319,6 +327,12 @@ Informational pages:
 Implement a development-only control panel.
 
 Use Zustand for centralized runtime configuration.
+
+Cinematic material, lighting and transition settings must
+be externally adjustable through validated, versioned JSON.
+Treat appearance and motion as independent configurations.
+Reject invalid imports atomically and preserve omitted
+values wherever a schema supports partial imports.
 
 Initial settings:
 - Rotation: 30

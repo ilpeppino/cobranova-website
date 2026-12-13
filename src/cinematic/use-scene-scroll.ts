@@ -4,7 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { useEffect, useRef, type RefObject } from "react";
 import { introductionConfig, introductionScenes } from "@/config/cinematic";
-import { useCinematic } from "@/state/cinematic";
+import { useCinematic, type CatchPreviewRequest } from "@/state/cinematic";
 
 const count = introductionScenes.length;
 const clampPosition = gsap.utils.clamp(0, count);
@@ -29,6 +29,7 @@ export function useSceneScroll(
     let timer: ReturnType<typeof setTimeout> | undefined;
     let inputHeld = false;
     let finished = false;
+    let inspecting = false;
 
     function finish() {
       if (finished) return;
@@ -45,7 +46,9 @@ export function useSceneScroll(
       useCinematic.setState({
         scene: introductionScenes[index],
         scrollProgress: value / count,
+        scenePosition: value,
         transitionProgress: value % 1,
+        mediaProgress: Math.max(0, Math.min(1, offset + 0.5)),
       });
     }
 
@@ -81,7 +84,8 @@ export function useSceneScroll(
       end: "bottom bottom",
       invalidateOnRefresh: true,
       onUpdate(self) {
-        if (finished) return;
+        if (finished || useCinematic.getState().catchClean) return;
+        if (inspecting) releaseInspection();
         publish(self.progress * count);
         if (position >= count - 0.005 && target === null) {
           finish();
@@ -97,6 +101,53 @@ export function useSceneScroll(
       target = null;
       clearTimeout(timer);
       if (process.env.NODE_ENV === "development") useCinematic.setState({ snapProgress: null });
+    }
+
+    function releaseInspection() {
+      if (!inspecting) return;
+      inspecting = false;
+      stopTween();
+      useCinematic.setState({ catchInspection: false, catchClean: null });
+      const actual = clampPosition((window.scrollY - trigger.start) * count / (trigger.end - trigger.start));
+      lastStop = Math.round(actual);
+      publish(actual);
+    }
+
+    function preview(request: CatchPreviewRequest) {
+      if (request.type === "release") {
+        releaseInspection();
+        return;
+      }
+      if (finished) return;
+      stopTween();
+      const { settings, selectedPlayer, webgl } = useCinematic.getState();
+      if (selectedPlayer !== "adult-male" || settings.quality === "static" || webgl === "unavailable" || webgl === "lost") {
+        releaseInspection();
+        return;
+      }
+      inspecting = true;
+      useCinematic.setState({ catchInspection: true });
+      const progress = gsap.utils.clamp(0, 1, position);
+      if (request.type === "seek" || request.type === "pause" || request.type === "clean") {
+        publish(request.type === "seek" ? gsap.utils.clamp(0, 1, request.progress) : progress);
+        if (request.type === "clean") {
+          useCinematic.setState({ catchClean: window.innerWidth > document.documentElement.clientWidth ? "gutter" : "flush" });
+        }
+        return;
+      }
+      const end = request.type === "forward" ? 1 : 0;
+      const cursor = { progress: progress === end ? 1 - end : progress };
+      publish(cursor.progress);
+      tween = gsap.to(cursor, {
+        progress: end,
+        duration: settings.transition * Math.abs(end - cursor.progress),
+        ease: "none",
+        onUpdate: () => publish(cursor.progress),
+        onComplete() {
+          tween = null;
+          publish(end);
+        },
+      });
     }
 
     function snap(index: number) {
@@ -132,7 +183,7 @@ export function useSceneScroll(
     function scheduleSnap() {
       clearTimeout(timer);
       timer = setTimeout(() => {
-        if (finished || target !== null || inputHeld) return;
+        if (finished || inspecting || target !== null || inputHeld) return;
         // Read the native position after the last input, even if ScrollTrigger coalesced its updates.
         publish(clampPosition((window.scrollY - trigger.start) * count / (trigger.end - trigger.start)));
         if (position >= count - 0.005) {
@@ -154,30 +205,40 @@ export function useSceneScroll(
     }
 
     function handleWheel(event: WheelEvent) {
-      if (isStudioInput(event)) return;
+      if (isStudioInput(event) || useCinematic.getState().catchClean) return;
+      releaseInspection();
       stopTween();
       if (introductionConfig.scrollSnap) scheduleSnap();
     }
 
     function holdTouch(event: TouchEvent) {
-      if (isStudioInput(event)) return;
+      if (isStudioInput(event) || useCinematic.getState().catchClean) return;
+      releaseInspection();
       inputHeld = true;
       stopTween();
     }
 
-    function releaseTouch() {
-      if (!inputHeld) return;
+    function releaseTouch(event: TouchEvent) {
+      if (!inputHeld || isStudioInput(event)) return;
       inputHeld = false;
       if (introductionConfig.scrollSnap) scheduleSnap();
     }
 
     navigate.current = (index, relative) => {
+      if (useCinematic.getState().catchClean) return;
+      releaseInspection();
       const current = target ?? Math.round(position);
       const next = clampPosition(relative ? current + index : index);
       if (next !== current || Math.abs(position - next) > 0.008) snap(next);
     };
 
     const unsubscribe = observeSceneRequests();
+    const unsubscribePreview = process.env.NODE_ENV === "development" ? useCinematic.subscribe((state, last) => {
+      if (state.catchPreviewRequest && state.catchPreviewRequest !== last.catchPreviewRequest) preview(state.catchPreviewRequest);
+      if (inspecting && (state.webgl === "lost" || state.webgl === "unavailable" || state.settings.quality === "static")) releaseInspection();
+    }) : undefined;
+    const initialPreview = useCinematic.getState().catchPreviewRequest;
+    if (process.env.NODE_ENV === "development" && initialPreview) preview(initialPreview);
     window.addEventListener("wheel", handleWheel, { passive: true });
     window.addEventListener("touchstart", holdTouch, { passive: true });
     window.addEventListener("touchend", releaseTouch, { passive: true });
@@ -186,6 +247,7 @@ export function useSceneScroll(
     return () => {
       finished = true;
       unsubscribe();
+      unsubscribePreview?.();
       stopTween();
       trigger.kill();
       navigate.current = () => {};

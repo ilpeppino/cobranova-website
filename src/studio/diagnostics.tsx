@@ -2,17 +2,17 @@
 
 import { useEffect, useState } from "react";
 import type { CinematicCopy } from "@/cinematic/messages";
-import type { CinematicScene } from "@/config/cinematic";
+import type { CinematicScene, PlayerVariant } from "@/config/cinematic";
 import { useCinematic } from "@/state/cinematic";
 import type { AssetInventory, InventoryAsset } from "./inventory";
 import type { StudioCopy } from "./messages";
 import styles from "./studio.module.css";
 
 function capture() {
-  const { scene, scrollProgress, transitionProgress, snapProgress, selectedPlayer, fps, webgl, quality, assetStatus, renderDpr, audioStatus } =
+  const { scene, scrollProgress, transitionProgress, snapProgress, selectedPlayer, fps, webgl, quality, assetStatus, renderDpr, audioStatus, video } =
     useCinematic.getState();
   return {
-    scene, scrollProgress, transitionProgress: snapProgress ?? transitionProgress, selectedPlayer, fps, webgl, quality, assetStatus, renderDpr, audioStatus,
+    scene, scrollProgress, transitionProgress: snapProgress ?? transitionProgress, selectedPlayer, fps, webgl, quality, assetStatus, renderDpr, audioStatus, video,
     viewport: `${window.innerWidth} × ${window.innerHeight}`,
     dpr: window.devicePixelRatio,
     reduced: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -29,17 +29,20 @@ function InventoryList({ assets, copy }: { assets: InventoryAsset[]; copy: Studi
               {optional && ` · ${copy.optionalAsset}`}</span>
             <span data-status={status}>{copy.status[status]}</span>
           </div>
-          {paths.length > 0 && <code>{paths[0]}{fileCount > 1 && ` (+${fileCount - 1})`}</code>}
+          {paths.map((path) => <code key={path} className={styles.assetPath}>
+            {path}{fileCount > paths.length && ` ×${fileCount}`}
+          </code>)}
         </li>
       ))}
     </ul>
   );
 }
 
-export function Diagnostics({ copy, cinematic, inventory }: {
+export function Diagnostics({ copy, cinematic, inventory, players }: {
   copy: StudioCopy;
   cinematic: CinematicCopy;
   inventory: AssetInventory;
+  players: readonly PlayerVariant[];
 }) {
   const [sample, setSample] = useState<ReturnType<typeof capture> | null>(null);
 
@@ -57,11 +60,20 @@ export function Diagnostics({ copy, cinematic, inventory }: {
   const missing = [...inventory.scenes.flatMap(({ assets }) => assets), ...inventory.content, ...inventory.audio]
     .filter(({ status, optional }) => status === "missing" && !optional).length;
   const unknown = "—";
+  const video = sample?.video;
+  const seconds = (value: number | null | undefined) => value == null ? unknown : `${value.toFixed(2)} s`;
   const values = sample && [
     [copy.scene, sceneName(sample.scene)],
     [copy.progress, `${Math.round(sample.transitionProgress * 100)}%`],
     [copy.scroll, `${Math.round(sample.scrollProgress * 100)}%`],
     [copy.selectedPlayer, sample.selectedPlayer ? copy.players[sample.selectedPlayer] : unknown],
+    [copy.eligiblePlayers, players.map((player) => copy.players[player]).join(", ") || unknown],
+    [copy.videoSource, video?.source ?? unknown],
+    [copy.videoRendition, video?.rendition ? copy.video[video.rendition] : unknown],
+    [copy.videoDuration, seconds(video?.duration)],
+    [copy.videoPosition, seconds(video?.position)],
+    [copy.videoState, video ? copy.video[video.state] : unknown],
+    [copy.activeFallback, video?.fallback ? copy.video[video.fallback] : unknown],
     [copy.fps, sample.fps ?? unknown],
     [copy.webgl, copy.status[sample.webgl]],
     [copy.quality, copy.status[sample.quality]],

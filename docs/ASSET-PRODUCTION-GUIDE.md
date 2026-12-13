@@ -1,8 +1,8 @@
 # CobraNova asset production guide
 
-Milestone 0.4A defines delivery targets and local checks. The current website continues to use its real-time basketball, storyboard studies, CSS court and temporary wordmark. Studio shows the planned paths and detects files placed there. Cinematic registration and visual changes belong to later integration work.
+Milestone 0.4A defined delivery targets and checks. The 0.5A pilot uses the installed CobraNova logo, ball decal, four portraits in Studio, adult-male catch and shot, and shared score and team clips. Storyboards remain the fallback for unavailable player footage.
 
-[Exact machine-readable inventory](asset-inventory.json). Each row has an ID, a path relative to `public`, a delivery profile and the relevant scene, player, page or audio cue. The six existing local files are marked `existing`. Optional frame sequences have an explicit filename template and frame count.
+[Exact machine-readable inventory](asset-inventory.json). Each row has an ID, a path relative to `public`, a delivery profile and the relevant scene, player, page or audio cue. The six original fallback and renderer files are marked `existing`. The validator and Studio determine current file presence on disk. Optional frame sequences have an explicit filename template and frame count.
 
 ## File delivery
 
@@ -15,13 +15,16 @@ Log the creator or source, usage rights, approval status and any youth image con
 | Path | Dimensions and aspect |
 | --- | --- |
 | `public/textures/ball-relief.webp` | 1024 × 512, 2:1 |
+| `public/textures/ball-leather-grain.webp` | Linear lossless WebP, 256 × 256, 1:1, ≤ 96 KiB |
 | `public/images/court/ball-study.webp` | 520 × 520, 1:1 |
 | `public/images/court/player-study.webp` | 880 × 680, 22:17 |
 | `public/images/court/shot-study.webp` | 880 × 680, 22:17 |
 | `public/images/court/score-study.webp` | 880 × 680, 22:17 |
 | `public/images/court/team-study.webp` | 880 × 680, 22:17 |
 
-The ball relief map packs relief and roughness in different channels. Retain the current file and channel assignments. The existing studies are the fallback chain for the opening and scenes 02–05.
+The ball relief map packs relief and roughness in different channels. Retain the current file and channel assignments. The separate periodic grain tile uses red for height, green for roughness and blue for fine pore tone. Regenerate it with `python3 graphics/source/generate-leather-grain.py` using the installed `cwebp`. It is procedural and the original master PNG remains the visual reference. The existing studies are the fallback chain for the opening and scenes 02–05.
+
+The 0.5A.5 adult-male catch has a separate ball-free `02-catch-adult-male-anticipation.webp` extracted from master frame 0, delivered as 1280 × 720 WebP under `public/images/court/`. The existing poster path now represents final possession. The two MP4s retain all 97 frames at 24 fps, silent H.264 High Profile with closed 12-frame GOPs and BT.709. The desktop rendition is upscaled from the master. Preserve the source watermark. See the [catch frame measurements and calibration](CATCH-HANDOFF.md).
 
 ## Scene 01, branding and court
 

@@ -1,22 +1,27 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { RotateCcw } from "lucide-react";
+import type { CinematicAssets } from "@/cinematic/assets";
 import type { CinematicCopy } from "@/cinematic/messages";
 import { introductionConfig, type IntroScene } from "@/config/cinematic";
 import { introductionHash } from "@/config/preferences";
-import { useCinematic } from "@/state/cinematic";
+import { useCinematic, type CatchPreviewRequest } from "@/state/cinematic";
 import type { Locale } from "@/i18n/routes";
 import type { AssetInventory } from "@/studio/inventory";
 import { hydrateDeveloperSettings } from "@/studio/storage";
 
 const Introduction = lazy(() => import("@/cinematic/intro"));
-const Studio = process.env.NODE_ENV === "development" ? lazy(() => import("@/studio/studio")) : null;
+const Studio = process.env.NODE_ENV === "development"
+  ? dynamic(() => import("@/studio/studio"), { ssr: false })
+  : null;
 
-export function HomeExperience({ children, copy, locale, inventory }: {
+export function HomeExperience({ children, copy, locale, assets, inventory }: {
   children: ReactNode;
   copy: CinematicCopy;
   locale: Locale;
+  assets: CinematicAssets;
   inventory?: AssetInventory;
 }) {
   const [active, setActive] = useState(false);
@@ -27,11 +32,11 @@ export function HomeExperience({ children, copy, locale, inventory }: {
   const start = useCallback(() => {
     if (process.env.NODE_ENV === "development") hydrateDeveloperSettings();
     setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    useCinematic.getState().start();
+    useCinematic.getState().start(assets.availablePlayers);
     setSession(useCinematic.getState().session);
     window.scrollTo({ top: 0, behavior: "instant" });
     setActive(true);
-  }, []);
+  }, [assets.availablePlayers]);
 
   const finish = useCallback(() => {
     focusHub.current = true;
@@ -68,6 +73,11 @@ export function HomeExperience({ children, copy, locale, inventory }: {
     useCinematic.getState().seek(scene);
   }
 
+  function previewCatch(request: CatchPreviewRequest) {
+    if (!active && request.type !== "release") start();
+    useCinematic.setState({ catchPreviewRequest: request });
+  }
+
   return (
     <>
       {active ? (
@@ -77,7 +87,7 @@ export function HomeExperience({ children, copy, locale, inventory }: {
             <button type="button" className="label" onClick={finish}>{copy.skip}</button>
           </main>
         }>
-          <Introduction key={session} copy={copy} reducedMotion={reducedMotion} onFinish={finish} />
+          <Introduction key={session} copy={copy} scenes={assets.scenes} reducedMotion={reducedMotion} onFinish={finish} />
         </Suspense>
       ) : (
         <div className="hub-experience">
@@ -92,9 +102,8 @@ export function HomeExperience({ children, copy, locale, inventory }: {
         </div>
       )}
       {Studio && inventory && (
-        <Suspense fallback={null}>
-          <Studio locale={locale} cinematic={copy} inventory={inventory} onReplay={start} onSkip={finish} onScene={selectScene} />
-        </Suspense>
+        <Studio locale={locale} cinematic={copy} inventory={inventory} players={assets.availablePlayers} portraits={assets.portraits}
+          onReplay={start} onSkip={finish} onScene={selectScene} onPreview={previewCatch} />
       )}
     </>
   );

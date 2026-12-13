@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { introductionConfig, projectConfig, supportedLanguages } from "@/config/cinematic";
+import { introductionConfig, supportedLanguages } from "@/config/cinematic";
 import { introductionHash } from "@/config/preferences";
 import { localizedPath, type Locale, type Section } from "@/i18n/routes";
 import { siteMessages } from "@/i18n/messages";
+import { BrandMark } from "./brand-mark";
 import { LanguageLink, SoundPreference } from "./preferences";
 
 export function SiteShell({ locale, section, children }: {
@@ -18,7 +19,7 @@ export function SiteShell({ locale, section, children }: {
     <div className="site-shell">
       <a className="skip-link" href="#main">{t("skip")}</a>
       <header className="site-header frame">
-        <Link className="wordmark" href={home}>{projectConfig.name}</Link>
+        <Link className="brand-link" href={home}><BrandMark /></Link>
         <div className="header-controls">
           {!section && <div className="intro-sound label"><SoundPreference label={t("sound")} on={t("soundOn")} off={t("soundOff")} note={t("soundNote")} /></div>}
           {section && <Link className="home-link label" href={home}>{t("home")}</Link>}

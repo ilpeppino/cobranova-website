@@ -1,0 +1,32 @@
+{
+  "format": "cobranova-ball-appearance",
+  "version": 1,
+  "settings": {
+    "textureIntensity": 0.62,
+    "bumpStrength": 0.038,
+    "roughness": 0.67,
+    "roughnessVariation": 0.72,
+    "seamDefinition": 1.13,
+    "reflectionIntensity": 0.64,
+    "keyIntensity": 82,
+    "keyX": -0.75,
+    "keyY": 4.2,
+    "keyZ": 1.8,
+    "blueIntensity": 41,
+    "blueX": -3.2,
+    "blueY": 1.35,
+    "blueZ": -1.35,
+    "orangeIntensity": 22,
+    "orangeX": 3.2,
+    "orangeY": 0.7,
+    "orangeZ": -1.6,
+    "ambientIntensity": 0.43,
+    "environmentIntensity": 0.32,
+    "logoScale": 1,
+    "logoOpacity": 1,
+    "logoIntegration": 0.45,
+    "leatherColor": "#292a2c",
+    "blueColor": "#58bdf2",
+    "orangeColor": "#ff914d"
+  }
+}

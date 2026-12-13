@@ -12,7 +12,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT / "public", help="delivery root to inspect")
     parser.add_argument("--strict", action="store_true", help="fail if any required asset is missing")
-    parser.add_argument("--existing-only", action="store_true", help="check the six active runtime assets only")
+    parser.add_argument("--existing-only", action="store_true", help="check the inventory files marked existing")
     parser.add_argument("--asset", action="append", default=[], metavar="ID", help="check only the given ID, repeatable")
     args = parser.parse_args()
     inventory = load_inventory()

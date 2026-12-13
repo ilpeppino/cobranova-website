@@ -50,12 +50,8 @@ test("snaps after native scroll and reverses with one active transition", async 
 
   if (isMobile) {
     const cdp = await page.context().newCDPSession(page);
-    const x = 170;
-    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y: 565 }] });
-    for (const y of [517, 470, 423, 375, 330, 285, 250]) {
-      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y }] });
-    }
-    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    // Exercise native touch scrolling without CDP fling velocity varying with test-runner timing.
+    await cdp.send("Input.synthesizeScrollGesture", { x: 170, y: 565, yDistance: -315, gestureSourceType: "touch", preventFling: true });
     await cdp.detach();
   } else {
     await page.mouse.move(400, 400);
@@ -64,7 +60,7 @@ test("snaps after native scroll and reverses with one active transition", async 
   }
 
   await expect(stage).toHaveAttribute("data-scene", "player");
-  await expect(stage.getByText("Storyboard placeholder")).toBeVisible();
+  await expect(stage.locator("video")).toHaveCount(1);
   const sceneStep = await stage.evaluate((element) => {
     const track = element.parentElement!;
     return (track.clientHeight - element.clientHeight) / 5;
@@ -111,9 +107,12 @@ test("renders the real-time basketball and recovers after context loss", async (
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
   await page.goto("/en");
+  const decal = page.waitForResponse((response) =>
+    new URL(response.url()).pathname === "/textures/ball-brand-decal.png" && response.ok());
   await page.getByRole("button", { name: "Replay introduction" }).click();
   const stage = intro(page);
   await expect(stage).toHaveAttribute("data-asset-status", "ready", { timeout: 12_000 });
+  await decal;
   await stage.getByRole("button", { name: "Pause ball animation" }).click();
   await expect(stage.getByRole("button", { name: "Resume ball animation" })).toBeVisible();
   const canvas = stage.locator("canvas");

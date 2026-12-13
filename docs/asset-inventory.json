@@ -3,6 +3,7 @@
   "publicRoot": "public",
   "profiles": {
     "relief": {"format": "webp", "width": 1024, "height": 512, "maxKiB": 512},
+    "leather-grain": {"format": "webp", "width": 256, "height": 256, "maxKiB": 96},
     "ball-study": {"format": "webp", "width": 520, "height": 520, "maxKiB": 64},
     "storyboard": {"format": "webp", "width": 880, "height": 680, "maxKiB": 64},
     "logo": {"format": "svg", "maxKiB": 128},
@@ -13,6 +14,7 @@
     "court-normal": {"format": "png", "width": 1024, "height": 1024, "maxKiB": 1024},
     "court-still": {"format": "webp", "width": 1600, "height": 900, "maxKiB": 240, "optimize": "image"},
     "poster": {"format": "webp", "width": 1280, "height": 720, "maxKiB": 160, "optimize": "image"},
+    "anticipation": {"format": "webp", "width": 1280, "height": 720, "maxKiB": 160},
     "video-desktop": {"format": "mp4", "width": 1920, "height": 1080, "fps": 24, "maxKiB": 3072, "minSeconds": 3, "maxSeconds": 6, "optimize": "video"},
     "video-mobile": {"format": "mp4", "width": 960, "height": 540, "fps": 24, "maxKiB": 1120, "minSeconds": 3, "maxSeconds": 6, "optimize": "video"},
     "sequence-frame": {"format": "webp", "width": 960, "height": 540, "maxKiB": 48, "optimize": "image"},
@@ -26,6 +28,7 @@
   },
   "assets": [
     {"id": "ball-relief", "path": "/textures/ball-relief.webp", "profile": "relief", "kind": "texture", "scene": "ball", "existing": true},
+    {"id": "ball-leather-grain", "path": "/textures/ball-leather-grain.webp", "profile": "leather-grain", "kind": "texture", "scene": "ball", "existing": true},
     {"id": "ball-study", "path": "/images/court/ball-study.webp", "profile": "ball-study", "kind": "study", "scene": "ball", "existing": true},
     {"id": "player-study", "path": "/images/court/player-study.webp", "profile": "storyboard", "kind": "study", "scene": "player", "existing": true, "placeholder": true},
     {"id": "shot-study", "path": "/images/court/shot-study.webp", "profile": "storyboard", "kind": "study", "scene": "shot", "existing": true, "placeholder": true},
@@ -50,6 +53,7 @@
     {"id": "02-catch-adult-male-desktop", "path": "/videos/02-catch-adult-male-desktop.mp4", "profile": "video-desktop", "kind": "media", "scene": "player", "player": "adult-male"},
     {"id": "02-catch-adult-male-mobile", "path": "/videos/02-catch-adult-male-mobile.mp4", "profile": "video-mobile", "kind": "media", "scene": "player", "player": "adult-male"},
     {"id": "02-catch-adult-male-poster", "path": "/images/court/02-catch-adult-male-poster.webp", "profile": "poster", "kind": "poster", "scene": "player", "player": "adult-male"},
+    {"id": "02-catch-adult-male-anticipation", "path": "/images/court/02-catch-adult-male-anticipation.webp", "profile": "anticipation", "kind": "reference", "scene": "player", "player": "adult-male"},
     {"id": "02-catch-adult-male-sequence", "path": "/sequences/02-catch-adult-male/frame-%04d.webp", "profile": "sequence-frame", "kind": "sequence", "optional": true, "frames": 96, "fps": 24, "scene": "player", "player": "adult-male"},
     {"id": "02-catch-adult-female-desktop", "path": "/videos/02-catch-adult-female-desktop.mp4", "profile": "video-desktop", "kind": "media", "scene": "player", "player": "adult-female"},
     {"id": "02-catch-adult-female-mobile", "path": "/videos/02-catch-adult-female-mobile.mp4", "profile": "video-mobile", "kind": "media", "scene": "player", "player": "adult-female"},

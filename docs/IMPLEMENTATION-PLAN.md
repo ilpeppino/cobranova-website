@@ -56,6 +56,24 @@ See the [asset production guide](ASSET-PRODUCTION-GUIDE.md).
 - Refine typography and transitions.
 - Synchronize audio.
 
+## Milestone 0.5A — Cinematic pilot media integration
+
+- Installed CobraNova branding and basketball decal.
+- Adult-male catch and shot, shared score and celebration videos, and poster fallbacks.
+- Responsive scroll scrubbing, eligible player filtering and Studio media diagnostics.
+
+## Milestone 0.5A.2 — Basketball appearance
+
+- Master-inspired black leather grain, recessed seam shading, curved logo and balanced rim lighting.
+- Versioned appearance JSON and Studio material, light, logo and preset controls.
+- Original appearance and approved catch calibration available separately for repeatable comparison.
+
+## Milestone 0.5A.5 — Catch motion integration
+
+- Separate ball-free anticipation, matched decoder handoff and two-handed possession.
+- Reversible frame-quantized video scrubbing, Studio handoff controls and version 2 transition files.
+- Experimental calibration and source-frame measurements in the [catch handoff guide](CATCH-HANDOFF.md).
+
 ## Milestone 0.6 — Optimization
 
 - Desktop and mobile testing.

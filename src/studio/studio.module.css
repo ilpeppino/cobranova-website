@@ -71,3 +71,39 @@
   .panel { max-height: 53svh; }
   .overlay button, .overlay select { min-height: var(--target); }
 }
+
+.portrait { display: flex; align-items: center; gap: var(--space-2); }
+.portrait img { object-fit: cover; }
+.metrics dd { overflow-wrap: anywhere; min-width: 0; }
+.assetPath { display: block; }
+.jsonInput {
+  min-width: 0;
+  padding: var(--space-2);
+  border: var(--line);
+  background: var(--carbon);
+  font-family: var(--font-label);
+}
+
+.inspectionExit {
+  position: fixed;
+  z-index: 20;
+  top: var(--space-3);
+  right: var(--space-3);
+}
+.inspectionExit:focus { outline: none; }
+.inspectionExit button {
+  position: absolute;
+  right: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.inspectionExit button:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  background: var(--obsidian);
+  padding: var(--space-2);
+}

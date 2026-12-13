@@ -390,10 +390,18 @@ video.storyboard-image { width: 65%; height: 85%; object-fit: contain; }
 }
 
 .cinematic-copy {
-  opacity: var(--scene-fade);
+  opacity: var(--title-opacity, var(--scene-fade));
   transform: translateY(calc(var(--scene-offset) * -2rem));
 }
 .cinematic-stage[data-blur="true"] .cinematic-copy { filter: blur(calc((1 - var(--scene-fade)) * 0.19rem)); }
+
+html:has([data-catch-clean]) { overflow: hidden; overscroll-behavior: none; }
+html:has([data-catch-clean="gutter"]) { scrollbar-gutter: stable; }
+html:has([data-catch-clean]) nextjs-portal { display: none; }
+.site-shell:has([data-catch-clean]) :is(.site-header, .site-footer, .skip-link, .cinematic-content, [data-cobranova-studio]) {
+  visibility: hidden;
+}
+.cinematic-stage[data-catch-clean] { touch-action: none; }
 .cinematic-copy h1 {
   max-width: 8ch;
   margin-top: var(--space-2);
@@ -451,4 +459,97 @@ video.storyboard-image { width: 65%; height: 85%; object-fit: contain; }
 
 @media (max-width: 38rem) {
   .scene-steps button { min-width: clamp(1.75rem, 9vw, var(--target)); }
+}
+
+:root {
+  --brand-blue: #70a9c5;
+  --brand-orange: #ed8659;
+}
+
+.brand-mark { width: auto; height: clamp(2.4rem, 5vw, 3.65rem); object-fit: contain; }
+.brand-link { display: inline-flex; align-items: center; }
+.entry-brand .brand-mark { height: clamp(4rem, 9vw, 6rem); }
+.scene-steps button[aria-current] { border-top-color: var(--brand-orange); }
+.cinematic-top > .label { color: var(--brand-blue); }
+
+.ball-court-reference {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+.ball-court-reference img { object-fit: cover; object-position: center; }
+.ball-court-reference::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--obsidian), var(--scene-dim) 28%, transparent 64%),
+    linear-gradient(0deg, var(--obsidian), transparent 55%);
+}
+
+.cinematic-video { position: absolute; inset: 0; }
+.cinematic-video video, .cinematic-video img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.cinematic-video video { position: absolute; inset: 0; opacity: 0; }
+.cinematic-video[data-presenting="true"] video { opacity: 1; }
+.cinematic-art[data-video="true"]::after {
+  background: linear-gradient(0deg, var(--obsidian), var(--scene-dim) 24%, transparent 63%),
+    linear-gradient(180deg, var(--scene-dim), transparent 18%);
+}
+.cinematic-stage:has(.cinematic-art .cinematic-video) .cinematic-title { align-self: end; }
+.cinematic-stage:has(.cinematic-art .cinematic-video) .cinematic-copy h1 { max-width: 13ch; }
+
+@media (max-aspect-ratio: 4/3) {
+  .cinematic-video { bottom: 12%; }
+  .cinematic-video video, .cinematic-video img { object-fit: contain; object-position: center 38%; }
+  .cinematic-art[data-video="true"]::after {
+    background: linear-gradient(0deg, var(--obsidian) 12%, var(--scene-dim) 27%, transparent 49%),
+      linear-gradient(180deg, var(--scene-dim), transparent 15%);
+  }
+}
+
+.catch-reference, .cinematic-ball-layer {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.cinematic-ball-layer { inset: 0; }
+.cinematic-art[data-catch-flight="true"] { visibility: hidden; }
+.ball-court-reference[data-active="false"],
+.catch-reference[data-active="false"],
+.cinematic-ball-layer[data-active="false"] { visibility: hidden; }
+.catch-media {
+  inset: 0;
+  container-type: size;
+  overflow: clip;
+}
+.catch-video-layer { opacity: 1; transform: none; }
+.catch-video-layer::after { display: none; }
+.catch-reference {
+  opacity: var(--catch-poster-opacity, 0);
+}
+.catch-reference-frame, .catch-video-frame {
+  --catch-frame-width: calc(min(100cqw, calc(100cqh * 16 / 9)) * var(--catch-media-scale, 1));
+  position: absolute;
+  inset: auto;
+  left: calc((100cqw - var(--catch-frame-width)) * var(--catch-media-x, .5));
+  top: calc((100cqh - var(--catch-frame-width) * 9 / 16) * var(--catch-media-y, .5));
+  width: var(--catch-frame-width);
+  aspect-ratio: 16 / 9;
+}
+.cinematic-ball-layer { opacity: var(--scene-fade); }
+.cinematic-ball-layer[data-linked="true"] {
+  opacity: 1;
+  clip-path: inset(
+    calc(var(--catch-clip-top, 0px) * var(--catch-aperture, 0))
+    calc(var(--catch-clip-right, 0px) * var(--catch-aperture, 0))
+    calc(var(--catch-clip-bottom, 0px) * var(--catch-aperture, 0))
+    calc(var(--catch-clip-left, 0px) * var(--catch-aperture, 0))
+  );
+}
+
+@media (max-width: 47.5rem) {
+  .ball-court-reference::after {
+    background: linear-gradient(0deg, var(--obsidian) 9%, var(--scene-dim) 31%, transparent 70%);
+  }
+  .catch-media { bottom: 12%; }
 }

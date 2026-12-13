@@ -3,7 +3,7 @@
 import { useEffect, useState, type ChangeEvent } from "react";
 import { cinematicDefaults } from "@/config/cinematic";
 import { useCinematic } from "@/state/cinematic";
-import { builtInPresets, decodeConfiguration, encodeConfiguration, type StudioPreset } from "./configuration";
+import { builtInPresets, decodeConfiguration, downloadConfiguration, encodeConfiguration, type StudioPreset } from "./configuration";
 import { readCustomPresets, saveCustomPresets, validPresetName } from "./storage";
 import type { StudioCopy } from "./messages";
 import styles from "./studio.module.css";
@@ -52,12 +52,7 @@ export function Presets({ copy }: { copy: StudioCopy }) {
 
   function exportFile() {
     const json = encodeConfiguration(useCinematic.getState().settings);
-    const objectUrl = URL.createObjectURL(new Blob([json], { type: "application/json" }));
-    const anchor = document.createElement("a");
-    anchor.href = objectUrl;
-    anchor.download = "cobranova-studio.json";
-    anchor.click();
-    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    downloadConfiguration(json, "cobranova-studio.json");
     setNotice(copy.exported);
   }
 

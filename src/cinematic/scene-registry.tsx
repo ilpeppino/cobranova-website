@@ -5,14 +5,16 @@ import {
   Component, lazy, Suspense, useCallback, useEffect, useRef, useState,
   type ComponentType, type ReactNode,
 } from "react";
-import type { IntroScene, PlayerVariant } from "@/config/cinematic";
+import type { IntroScene } from "@/config/cinematic";
 import { useCinematic } from "@/state/cinematic";
-import { ballTextures, previewSource, sceneAssets, sceneMedia, type SceneMedia } from "./assets";
+import { ballTextures, previewSource, sceneAssets, type SceneMedia } from "./assets";
+
+import { VideoScene } from "./video-scene";
 
 interface SceneProps {
   scene: IntroScene;
   description: string;
-  player: PlayerVariant | null;
+  selected: { media: SceneMedia; placeholder: boolean };
   reducedMotion: boolean;
   paused: boolean;
 }
@@ -30,7 +32,17 @@ class RenderingBoundary extends Component<{ children: ReactNode; onFallback: () 
   render() { return this.state.failed ? null : this.props.children; }
 }
 
-function BallVisual({ description, reducedMotion, paused }: SceneProps) {
+const ballFallback = {
+  source: null, rendition: null, duration: null, position: null, state: "fallback", fallback: "ball-study",
+} as const;
+
+export function BallVisual({ description, reducedMotion, paused, catchEnabled }: {
+  description: string;
+  reducedMotion: boolean;
+  paused: boolean;
+  catchEnabled: boolean;
+}) {
+  const opening = useCinematic((state) => state.scene === "ball");
   const requestedQuality = useCinematic((state) => state.settings.quality);
   const appliedTier = useRef<"lite" | "full" | null>(null);
   const [tier, setTier] = useState<"lite" | "full" | null>(null);
@@ -38,12 +50,12 @@ function BallVisual({ description, reducedMotion, paused }: SceneProps) {
   const [failure, setFailure] = useState(false);
   const onReady = useCallback(() => {
     setReady(true);
-    useCinematic.setState({ assetStatus: "ready" });
+    useCinematic.setState({ ballReady: true });
   }, []);
   const showFallback = useCallback(() => {
     setFailure(true);
     setTier(null);
-    useCinematic.setState({ quality: "static", assetStatus: "fallback" });
+    useCinematic.setState({ ballReady: false });
   }, []);
   const onFallback = useCallback(() => {
     showFallback();
@@ -62,7 +74,7 @@ function BallVisual({ description, reducedMotion, paused }: SceneProps) {
       if (reducedMotion || requestedQuality === "static") {
         appliedTier.current = null;
         setTier(null);
-        useCinematic.setState({ quality: "static", assetStatus: "fallback" });
+        useCinematic.setState({ ballReady: false });
         return;
       }
 
@@ -80,7 +92,7 @@ function BallVisual({ description, reducedMotion, paused }: SceneProps) {
         appliedTier.current = quality;
         setReady(false);
         setTier(quality);
-        useCinematic.setState({ webgl: "available", quality, assetStatus: "loading" });
+        useCinematic.setState({ webgl: "available", ballReady: false });
       } catch {
         onFallback();
       }
@@ -94,9 +106,20 @@ function BallVisual({ description, reducedMotion, paused }: SceneProps) {
     };
   }, [reducedMotion, requestedQuality, onFallback, failure]);
 
+  useEffect(() => () => useCinematic.setState({ ballReady: false }), []);
+
+  useEffect(() => {
+    if (!opening) return;
+    if (reducedMotion || requestedQuality === "static" || failure) {
+      useCinematic.setState({ quality: "static", assetStatus: "fallback", video: ballFallback });
+    } else {
+      useCinematic.setState({ quality: tier ?? "static", assetStatus: tier && ready ? "ready" : "loading", video: null });
+    }
+  }, [opening, reducedMotion, requestedQuality, ready, tier, failure]);
+
   return (
     <div className="ball-visual" role="img" aria-label={description}>
-      {(!tier || !ready) && (
+      {opening && (!tier || !ready) && (
         <div className="ball-still">
           <Image src={ballTextures.fallback} alt="" fill sizes="45vw" unoptimized />
         </div>
@@ -105,7 +128,7 @@ function BallVisual({ description, reducedMotion, paused }: SceneProps) {
         <div key={tier} className="ball-canvas" data-ready={ready} aria-hidden="true">
           <RenderingBoundary onFallback={onFallback}>
             <Suspense fallback={null}>
-              <BallCanvas lite={tier === "lite"} paused={paused} onReady={onReady} onFallback={showFallback} onLost={onLost} />
+              <BallCanvas catchEnabled={catchEnabled} lite={tier === "lite"} paused={paused} onReady={onReady} onFallback={showFallback} onLost={onLost} />
             </Suspense>
           </RenderingBoundary>
         </div>
@@ -114,66 +137,56 @@ function BallVisual({ description, reducedMotion, paused }: SceneProps) {
   );
 }
 
-function useProgressMedia(media: SceneMedia, reducedMotion: boolean) {
-  const video = useRef<HTMLVideoElement>(null);
-  const [frame, setFrame] = useState(0);
+function StillScene({ media, placeholder, reducedMotion, description, onError }: {
+  media: Exclude<SceneMedia, { kind: "video" }>;
+  placeholder: boolean;
+  reducedMotion: boolean;
+  description: string;
+  onError: () => void;
+}) {
+  const progress = useCinematic((state) => media.kind === "sequence" && !reducedMotion
+    ? Math.round(state.mediaProgress * (media.frames.length - 1)) : 0);
 
   useEffect(() => {
-    if (reducedMotion || media.kind === "image") return;
-
-    function sync() {
-      const progress = useCinematic.getState().transitionProgress;
-      if (media.kind === "sequence") setFrame(Math.round(progress * (media.frames.length - 1)));
-      if (media.kind === "video" && video.current && Number.isFinite(video.current.duration)) {
-        video.current.currentTime = progress * video.current.duration;
-      }
-    }
-
-    return useCinematic.subscribe((state, last) => {
-      if (state.transitionProgress !== last.transitionProgress) sync();
-    });
-  }, [media, reducedMotion]);
-
-  return { video, frame };
-}
-
-function StoryboardVisual({ scene, player, description, reducedMotion }: SceneProps) {
-  const selected = sceneMedia(scene, player);
-  const [failed, setFailed] = useState(false);
-  const { media, placeholder } = failed ? { media: sceneAssets[scene].fallback, placeholder: true } : selected;
-  const { video, frame } = useProgressMedia(media, reducedMotion);
-
-  useEffect(() => {
-    useCinematic.setState({ assetStatus: placeholder ? "placeholder" : "loading", quality: "static" });
-  }, [media, placeholder]);
-
-  const ready = () => useCinematic.setState({ assetStatus: placeholder ? "placeholder" : "ready" });
-  const fallback = () => {
-    if (placeholder) useCinematic.setState({ assetStatus: "fallback" });
-    else setFailed(true);
-  };
-  if (media.kind === "video" && !reducedMotion) {
-    return <video className="storyboard-image" ref={video} src={media.src} poster={media.poster}
-      muted playsInline preload="metadata" aria-label={description} onLoadedMetadata={ready} onError={fallback} />;
-  }
+    useCinematic.setState({ assetStatus: placeholder ? "placeholder" : "loading", quality: "static", video: placeholder ? {
+      source: null, rendition: null, duration: null, position: null, state: "fallback", fallback: "storyboard",
+    } : null });
+    return () => useCinematic.setState({ video: null });
+  }, [placeholder]);
 
   return (
     <div className="storyboard-image">
-      <Image src={media.kind === "sequence" ? media.frames[reducedMotion ? 0 : frame] ?? media.frames[0] : previewSource(media)}
-        alt={description} fill sizes="(max-width: 760px) 100vw, 65vw" unoptimized onLoad={ready} onError={fallback} />
+      <Image src={media.kind === "sequence" ? media.frames[progress] : media.src}
+        alt={description} fill sizes="(max-width: 760px) 100vw, 65vw" unoptimized
+        onLoad={() => useCinematic.setState({ assetStatus: placeholder ? "placeholder" : "ready" })} onError={onError} />
     </div>
   );
 }
 
-export const sceneRegistry: Record<IntroScene, SceneDefinition> = {
-  ball: { Visual: BallVisual },
+function StoryboardVisual({ scene, selected, description, reducedMotion, paused }: SceneProps) {
+  const [failed, setFailed] = useState(false);
+  const fallback = sceneAssets[scene].fallback;
+  const { media, placeholder } = failed
+    ? { media: fallback, placeholder: true } : selected;
+  if (media.kind === "video") {
+    return <VideoScene media={media} reducedMotion={reducedMotion} hidden={paused}
+      description={description} onPosterError={() => setFailed(true)} />;
+  }
+  return <StillScene media={media} placeholder={placeholder} reducedMotion={reducedMotion} description={description}
+    onError={() => {
+      if (!placeholder) setFailed(true);
+      else useCinematic.setState({ assetStatus: "fallback" });
+    }} />;
+}
+
+export const sceneRegistry: Record<Exclude<IntroScene, "ball">, SceneDefinition> = {
   player: { Visual: StoryboardVisual },
   shot: { Visual: StoryboardVisual },
   score: { Visual: StoryboardVisual },
   team: { Visual: StoryboardVisual },
 };
 
-export function preloadScene(scene: IntroScene, player: PlayerVariant | null) {
+export function preloadScene(media: SceneMedia) {
   const image = new window.Image();
-  image.src = previewSource(sceneMedia(scene, player).media);
+  image.src = previewSource(media);
 }

@@ -33,7 +33,7 @@ const plan = production.assets as readonly ProductionAsset[];
 function pathsFor(media?: SceneMedia): readonly string[] {
   if (!media) return [];
   if (media.kind === "sequence") return media.frames;
-  return media.kind === "video" ? [media.src, media.poster] : [media.src];
+  return media.kind === "video" ? [media.desktop, media.mobile, media.poster] : [media.src];
 }
 
 function asset(kind: InventoryAsset["kind"], paths: readonly string[], placeholder = false): InventoryAsset {
@@ -54,11 +54,11 @@ function addPlanned(scene: CinematicScene, runtime: InventoryAsset[]) {
     .map(plannedAsset)];
 }
 
-export function inspectAssets(): AssetInventory {
+export function inspectAssets(registered: typeof sceneAssets): AssetInventory {
   const scenes: AssetInventory["scenes"] = introductionScenes.map((scene) => {
-    const entry = sceneAssets[scene];
+    const entry = registered[scene];
     const assets: InventoryAsset[] = [asset("study", pathsFor(entry.fallback), scene !== "ball")];
-    if (scene === "ball") assets.unshift(asset("texture", [ballTextures.height]));
+    if (scene === "ball") assets.unshift(asset("texture", [ballTextures.height]), asset("texture", [ballTextures.grain]));
     if (entry.media) assets.push(asset("media", pathsFor(entry.media)));
     for (const player of playerVariants) {
       const media = entry.players?.[player];

@@ -1,4 +1,5 @@
-import { cinematicDefaults, numericSettings, playerVariants, qualityOptions, type CinematicSettings } from "@/config/cinematic";
+import { catchMotionControls, catchMotionDefaults, catchTitleControls, catchTitleDefaults, cinematicDefaults, numericSettings, playerVariants, qualityOptions, type CatchMotionSettings, type CatchTitleSettings, type CinematicSettings } from "@/config/cinematic";
+import { catchHandoffControls, catchHandoffDefaults, type CatchHandoffSettings } from "@/config/catch-handoff";
 
 export interface StudioPreset {
   name: string;
@@ -48,4 +49,57 @@ export function decodeConfiguration(raw: string) {
   } catch {
     return null;
   }
+}
+
+const catchFormat = "cobranova-catch-transition";
+const catchFields = { ...catchMotionControls, duration: numericSettings.transition };
+type LegacyCatchConfiguration = CatchMotionSettings & { duration: number };
+export type CatchConfiguration = LegacyCatchConfiguration & { video: CatchHandoffSettings; titles: CatchTitleSettings };
+
+export const approvedCatchCalibration = {
+  name: "Cinematic Catch — Calibration 01",
+  settings: {
+    ...catchMotionDefaults, bend: 0.18, lift: 0.30, control2Y: 0.40, targetY: 0.35,
+    turns: 0.65, cameraTracking: 0.14, handoff: 0.85, duration: 3,
+  },
+} satisfies { name: string; settings: LegacyCatchConfiguration };
+
+export function encodeCatchConfiguration(settings: CatchConfiguration) {
+  return JSON.stringify({ format: catchFormat, version: 2, settings }, null, 2);
+}
+
+function validNumbers(settings: unknown, fields: Record<string, { min: number; max: number }>) {
+  return isRecord(settings) && Object.keys(settings).length === Object.keys(fields).length &&
+    Object.entries(fields).every(([field, { min, max }]) => {
+      const value = settings[field];
+      return Object.hasOwn(settings, field) && typeof value === "number" && Number.isFinite(value) && value >= min && value <= max;
+    });
+}
+
+export function decodeCatchConfiguration(raw: string): CatchConfiguration | null {
+  if (raw.length > 32_768) return null;
+  try {
+    const data: unknown = JSON.parse(raw);
+    if (!isRecord(data) || Object.keys(data).length !== 3 || data.format !== catchFormat || !isRecord(data.settings)) return null;
+    if (data.version === 1 && validNumbers(data.settings, catchFields)) {
+      return { ...(data.settings as LegacyCatchConfiguration), video: catchHandoffDefaults, titles: catchTitleDefaults };
+    }
+    if (data.version !== 2) return null;
+    const { video, titles, ...motion } = data.settings;
+    if (!validNumbers(motion, catchFields) || !validNumbers(video, catchHandoffControls) || !validNumbers(titles, catchTitleControls)) return null;
+    const handoff = video as CatchHandoffSettings;
+    if (!Number.isInteger(handoff.entryFrame) || !Number.isInteger(handoff.exitFrame) || handoff.revealStart >= handoff.revealEnd) return null;
+    return data.settings as CatchConfiguration;
+  } catch {
+    return null;
+  }
+}
+
+export function downloadConfiguration(json: string, filename: string) {
+  const objectUrl = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+  const anchor = document.createElement("a");
+  anchor.href = objectUrl;
+  anchor.download = filename;
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
 }

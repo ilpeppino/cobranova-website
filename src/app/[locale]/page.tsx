@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { HomeExperience } from "@/components/home-experience";
+import { resolveCinematicAssets } from "@/cinematic/local-assets";
 import { cinematicCopy } from "@/cinematic/messages";
 import { SiteShell } from "@/components/site-shell";
 import { content } from "@/content/sections";
@@ -12,13 +13,14 @@ export default async function NavigationHub({ params }: PageProps<"/[locale]">) 
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = siteMessages(locale);
+  const assets = resolveCinematicAssets();
   const inventory = process.env.NODE_ENV === "development"
-    ? (await import("@/studio/inventory")).inspectAssets()
+    ? (await import("@/studio/inventory")).inspectAssets(assets.scenes)
     : undefined;
 
   return (
     <SiteShell locale={locale}>
-      <HomeExperience copy={cinematicCopy[locale]} locale={locale} inventory={inventory}>
+      <HomeExperience copy={cinematicCopy[locale]} locale={locale} assets={assets} inventory={inventory}>
         <main id="main" tabIndex={-1} className="hub frame">
           <div className="hub-intro">
             <div className="court hub-court" aria-hidden="true"><div className="court-lines" /></div>
