@@ -13,10 +13,13 @@ export const sections = {
   sponsors: { en: "sponsors", nl: "sponsoren" },
   history: { en: "history", nl: "geschiedenis" },
   contact: { en: "contact", nl: "contact" },
+  membership: { en: "membership", nl: "lidmaatschap" },
+  matches: { en: "matches", nl: "wedstrijden" },
 } as const;
 
 export type Section = keyof typeof sections;
 export const sectionOrder = Object.keys(sections) as Section[];
+export const hubEditorialSections = sectionOrder.filter((section) => section !== "membership" && section !== "matches");
 
 export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && hasLocale(supportedLanguages, value);

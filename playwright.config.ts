@@ -13,5 +13,6 @@ export default defineConfig({
   webServer: {
     command: "pnpm start --hostname 127.0.0.1 --port 3101",
     url: baseURL,
+    env: { COBRANOVA_PUBLIC_NBB_MODE: process.env.COBRANOVA_PUBLIC_NBB_MODE ?? "snapshot" },
   },
 });

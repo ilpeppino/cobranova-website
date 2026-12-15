@@ -54,13 +54,13 @@ test("links to every section and preserves it when switching languages", async (
     await expect(page).toHaveURL(new RegExp(`/en/${enSlug}$`));
     await expect(page.getByRole("heading", { level: 1, name: directory ? "Coaches & Board" : enTitle })).toBeVisible();
     await expect(page.getByRole("main").getByText(directory ? "Club directory · Website prototype"
-      : sponsors ? "Club partnerships · Website prototype" : "This prototype uses fictional content for demonstration purposes.")).toBeVisible();
+      : sponsors ? "Club partnerships · Website prototype" : "Club information · Website prototype")).toBeVisible();
 
     await page.getByRole("link", { name: "Nederlands" }).click();
     await expect(page).toHaveURL(new RegExp(`/nl/${nlSlug}$`));
     await expect(page.getByRole("heading", { level: 1, name: directory ? "Trainers & Bestuur" : nlTitle })).toBeVisible();
     await expect(page.getByRole("main").getByText(directory ? "Cluboverzicht · Websiteprototype"
-      : sponsors ? "Clubpartners · Websiteprototype" : "Dit prototype gebruikt fictieve inhoud ter demonstratie.")).toBeVisible();
+      : sponsors ? "Clubpartners · Websiteprototype" : "Clubinformatie · Websiteprototype")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
 
     await page.getByRole("link", { name: "English" }).click();
@@ -84,6 +84,10 @@ test("supports deep links, keyboard access and reduced motion", async ({ page })
   const court = page.locator(".court-lines");
   const initialTransform = await court.evaluate((element) => getComputedStyle(element).transform);
   await expect(court).toHaveCSS("transition-duration", "0s");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Word lid van CobraNova" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Wedstrijden", exact: true })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Teams", exact: true })).toBeFocused();
   await expect(court).toHaveCSS("transform", initialTransform);

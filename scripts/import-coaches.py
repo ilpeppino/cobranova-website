@@ -133,7 +133,14 @@ def read_cards(root):
     cards = []
     for element in root.select(cls="coach-card"):
         photo = next(element.select("img"), None)
-        source = photo.attrs.get("src") if photo else None
+        source = next((photo.attrs.get(key) for key in ("data-src", "data-lazy-src", "src")
+                       if photo.attrs.get(key, "").startswith(BASE + "/")), None) if photo else None
+        if photo and not source:
+            for key in ("data-srcset", "srcset"):
+                candidates = [item.strip().split()[0] for item in photo.attrs.get(key, "").split(",") if item.strip()]
+                source = next((url for url in reversed(candidates) if url.startswith(BASE + "/")), None)
+                if source:
+                    break
         if source:
             official_url(source)
         cards.append({
@@ -172,16 +179,16 @@ def detail(url):
     raise ValueError("No matching public profile card")
 
 
-def portrait_for(record, override):
+def portrait_for(record, override, include_published=False):
     source = record["imageSourceUrl"]
     kind = "missing" if not source else "placeholder" if PLACEHOLDER.search(urlsplit(source).path) else "permission-unconfirmed"
     approved = override.get("portrait")
-    if not approved:
+    if not approved and (kind != "permission-unconfirmed" or not include_published):
         return {"sourceUrl": source, "status": kind, "localPath": None}
-    original = approved["sourceUrl"]
-    if not approved["permission"] or not official_url(original).startswith("/wp-content/uploads/"):
+    original = approved["sourceUrl"] if approved else source
+    if not official_url(original).startswith("/wp-content/uploads/") or (approved and not approved["permission"]):
         raise ValueError("An approved portrait needs a club upload URL and a permission record.")
-    local = approved["localPath"]
+    local = approved["localPath"] if approved else f"/images/coaches/{record['id']}.webp"
     if not re.fullmatch(r"/images/coaches/[a-z0-9-]+\.webp", local):
         raise ValueError(f"Invalid WebP delivery path: {local}")
     masters = ROOT / "graphics/source/masters/coaches"
@@ -207,12 +214,12 @@ def portrait_for(record, override):
             optimized.replace(destination)
             photo.replace(master)
     return {
-        "sourceUrl": source, "status": "approved", "localPath": local,
-        "originalUrl": original, "permission": approved["permission"],
+        "sourceUrl": source, "status": "approved" if approved else "official-published", "localPath": local,
+        "originalUrl": original, "permission": approved["permission"] if approved else "Prototype use. Public redistribution rights unconfirmed.",
     }
 
 
-def refresh(output):
+def refresh(output, include_published=False):
     markup, root, first, maximum = directory_page(DIRECTORY)
     if not first or not 1 <= maximum <= 30:
         raise ValueError(f"Unexpected directory pagination: {maximum}")
@@ -307,9 +314,13 @@ def refresh(output):
     entries = list(by_name.values())
     if len({entry["id"] for entry in entries}) != len(entries):
         raise ValueError("Directory names produce conflicting IDs.")
-    for entry in entries:
-        entry["portrait"] = portrait_for(entry, overrides.get(entry["id"], {}))
-        del entry["imageSourceUrl"]
+    def fetch_portrait(entry):
+        return portrait_for(entry, overrides.get(entry["id"], {}), include_published)
+
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        for entry, result in zip(entries, executor.map(fetch_portrait, entries)):
+            entry["portrait"] = result
+            del entry["imageSourceUrl"]
     for entry_id in overrides.keys() - {entry["id"] for entry in entries}:
         coverage["discrepancies"].append(f"Manual override has no current directory entry: {entry_id}")
     coverage["inaccessible"].sort(key=lambda entry: entry["url"])
@@ -319,7 +330,7 @@ def refresh(output):
         "missingFields": {key: sum(not entry[key] for entry in entries)
                           for key in ("name", "roles", "teams", "emails", "biography", "profileUrls")},
         "portraits": {status: sum(entry["portrait"]["status"] == status for entry in entries)
-                      for status in ("approved", "placeholder", "missing", "permission-unconfirmed")},
+                      for status in ("approved", "official-published", "placeholder", "missing", "permission-unconfirmed")},
         "coverage": coverage, "records": entries,
     }
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -335,4 +346,6 @@ def refresh(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DATA / "directory.json")
-    refresh(parser.parse_args().output)
+    parser.add_argument("--public-portraits", action="store_true", help="Install published club portraits for prototype use.")
+    args = parser.parse_args()
+    refresh(args.output, args.public_portraits or args.output.resolve() == (DATA / "directory.json").resolve())

@@ -1,0 +1,28 @@
+export const matchCopy = {
+  en: {
+    upcoming: "Upcoming matches", results: "Recent results", team: "Team", allTeam: "All teams",
+    side: "Home or away", allSides: "Home and away", home: "Home", away: "Away", derby: "Club derby",
+    category: "Category", allCategories: "All categories", youth: "Youth", senior: "Senior",
+    range: "Date range", next14: "Next 14 days", next30: "Next 30 days", past14: "Previous 14 days", past30: "Previous 30 days",
+    season: "Remaining published season", seasonResults: "Published season to date",
+    phase: "Competition phase", allPhases: "All phases", phases: { "1e": "First half", "2e": "Second half", heel: "Full season" },
+    scheduled: "Scheduled", completed: "Final", postponed: "Postponed", cancelled: "Cancelled",
+    administrative: "Administrative or unverified result type", unconfirmed: "Awaiting confirmation",
+    empty: "No matches in this selection.", unknownVenue: "Venue to be confirmed", unknownTime: "Time to be confirmed",
+    live: "Live NBB data", cached: "Cached NBB data", updated: "Last synchronized",
+    loading: "Loading the NBB schedule.", unavailable: "The club schedule is temporarily unavailable. See the official links below.",
+  },
+  nl: {
+    upcoming: "Komende wedstrijden", results: "Recente uitslagen", team: "Team", allTeam: "Alle teams",
+    side: "Thuis of uit", allSides: "Thuis en uit", home: "Thuis", away: "Uit", derby: "Clubderby",
+    category: "Categorie", allCategories: "Alle categorieën", youth: "Jeugd", senior: "Senioren",
+    range: "Periode", next14: "Komende 14 dagen", next30: "Komende 30 dagen", past14: "Afgelopen 14 dagen", past30: "Afgelopen 30 dagen",
+    season: "Rest van gepubliceerd seizoen", seasonResults: "Gepubliceerd seizoen tot nu toe",
+    phase: "Competitiefase", allPhases: "Alle fasen", phases: { "1e": "Eerste helft", "2e": "Tweede helft", heel: "Hele seizoen" },
+    scheduled: "Gepland", completed: "Eindstand", postponed: "Uitgesteld", cancelled: "Afgelast",
+    administrative: "Reglementair of type uitslag onbevestigd", unconfirmed: "Nog niet bevestigd",
+    empty: "Geen wedstrijden in deze selectie.", unknownVenue: "Locatie volgt", unknownTime: "Aanvangstijd volgt",
+    live: "Live NBB-gegevens", cached: "Opgeslagen NBB-gegevens", updated: "Laatst bijgewerkt",
+    loading: "NBB-programma laden.", unavailable: "Het clubprogramma is tijdelijk niet beschikbaar. Bekijk de officiële links hieronder.",
+  },
+} as const;

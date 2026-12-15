@@ -2,7 +2,7 @@ import { createTranslator } from "next-intl";
 import type { Locale } from "./routes";
 
 const en = {
-  headline: "More than a game.",
+  headline: "<orange>More</orange> than a <blue>game</blue>.",
   tagline: "Beyond the game",
   intro: "Build your game. Find your team.",
   explore: "Explore CobraNova",
@@ -12,9 +12,10 @@ const en = {
   back: "Back to the hub",
   language: "Language",
   skip: "Skip to content",
-  notice: "Fictional club prototype",
+  notice: "Club information · Website prototype",
+  join: "Join CobraNova",
+  shop: "Official webshop",
   prototype: "CobraNova website prototype",
-  statement: "This prototype uses fictional content for demonstration purposes.",
   sound: "Sound preference",
   soundOn: "Sound on",
   soundOff: "Sound off",
@@ -24,7 +25,7 @@ const en = {
 };
 
 const nl: typeof en = {
-  headline: "Meer dan een spel.",
+  headline: "<orange>Meer</orange> dan een <blue>spel</blue>.",
   tagline: "Meer dan basketbal",
   intro: "Ontwikkel je spel. Vind je team.",
   explore: "Ontdek CobraNova",
@@ -34,9 +35,10 @@ const nl: typeof en = {
   back: "Terug naar het overzicht",
   language: "Taal",
   skip: "Naar de inhoud",
-  notice: "Fictief clubprototype",
+  notice: "Clubinformatie · Websiteprototype",
+  join: "Word lid van CobraNova",
+  shop: "Officiële webshop",
   prototype: "CobraNova-websiteprototype",
-  statement: "Dit prototype gebruikt fictieve inhoud ter demonstratie.",
   sound: "Geluidsvoorkeur",
   soundOn: "Geluid aan",
   soundOff: "Geluid uit",

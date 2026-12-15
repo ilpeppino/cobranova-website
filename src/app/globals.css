@@ -139,7 +139,7 @@ button { cursor: pointer; }
   border: var(--line);
 }
 
-.hub-copy { padding-block: var(--space-5); }
+.hub-copy { width: 100%; padding-block: var(--space-5) 0; }
 .hub-copy h1, .section-hero h1, .entry-title {
   font-family: var(--font-display);
   font-weight: 900;

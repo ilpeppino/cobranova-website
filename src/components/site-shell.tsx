@@ -9,6 +9,7 @@ import { membersLoginPath } from "@/members/routes";
 import styles from "./members-entry.module.css";
 import { BrandMark } from "./brand-mark";
 import { LanguageLink, SoundPreference } from "./preferences";
+import { SocialLinks } from "./public-content/social-links";
 import { FooterSponsors } from "./sponsors/footer-sponsors";
 
 export function SiteShell({ locale, section, children }: {
@@ -34,6 +35,7 @@ export function SiteShell({ locale, section, children }: {
           <Link className={`label ${styles.headerLink}`} href={membersLoginPath(locale)}>
             {t("membersLogin")} <ArrowUpRight size={14} aria-hidden />
           </Link>
+          <SocialLinks locale={locale} placement="header" />
           <nav className="language-control label" aria-label={t("language")}>
             {supportedLanguages.map((language) => (
               <LanguageLink key={language} locale={language} section={section} current={language === locale} />
@@ -49,6 +51,7 @@ export function SiteShell({ locale, section, children }: {
                 </Link>
               ))}
               <Link href={membersLoginPath(locale)}>{t("membersLogin")} <ArrowUpRight size={15} aria-hidden /></Link>
+              <SocialLinks locale={locale} placement="menu" />
             </nav>
           </details>
         </div>

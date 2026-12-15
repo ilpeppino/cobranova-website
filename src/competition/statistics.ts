@@ -34,7 +34,7 @@ export function opponentOf(match: Match, teamId: number) {
   return sideOf(match, teamId) === "home" ? match.away : match.home;
 }
 
-export function chronological(matches: readonly Match[]) {
+export function chronological<Item extends Match>(matches: readonly Item[]) {
   return [...matches].sort((a, b) => a.localDate.localeCompare(b.localDate) || a.localTime.localeCompare(b.localTime) || a.id - b.id);
 }
 

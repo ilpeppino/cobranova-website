@@ -45,12 +45,12 @@ Every record published a club-domain address. Giuseppe’s original X12-1
 inbox is kept in the source snapshot and excluded from his current V14-1
 profile. The source also showed a second V14-1 coach, Brian Winter.
 
-Eighteen photo entries use the official site’s logo placeholder. Twenty-three
-published portrait URLs await reuse permission. Both display the same approved
-club mark fallback. Only Giuseppe’s portrait was copied locally. Before public
-deployment, confirm the applicable rights with the club and photographer,
-confirm each approved use with the relevant rights holders, and agree how
-portrait corrections and removal requests will be handled.
+The 0.8B prototype displays 24 verified portraits, including Giuseppe
+Tempone’s authorized portrait and 23 additional local WebPs sourced from the
+official directory. The remaining 18 records use branded initials because the
+official directory supplies placeholder artwork. Source URLs and permission
+status are in the directory snapshot. Public redistribution rights for the
+additional portraits remain unconfirmed.
 
 ## Competition Centre
 
@@ -58,6 +58,9 @@ Locally optimized opponent crests are under `public/images/competition/`.
 The [NBB logo manifest](../src/competition/data/logos.json) records the source
 URL for each WebP. CobraNova’s crest reuses the supplied branding. Confirm club
 logo usage rights before public distribution.
+
+The public Match Centre uses 61 locally optimized opponent crests. The
+[public crest manifest](../src/competition/data/club-logos.json) records their sources.
 
 ## Sponsor logos
 

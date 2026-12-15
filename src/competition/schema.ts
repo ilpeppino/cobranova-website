@@ -138,3 +138,49 @@ export type CompetitionData = ReturnType<typeof decodeSnapshot>;
 export type Competition = CompetitionData["competitions"][number];
 export type Match = Competition["matches"][number];
 export type Team = Match["home"];
+
+export function decodeClubSchedule(value: unknown, clubId: number, season: Season) {
+  const input = record(value);
+  const syncedAt = text(input.syncedAt);
+  if (!Number.isFinite(Date.parse(syncedAt))) throw new Error("Invalid synchronization timestamp");
+  const teamFeed = record(input.team);
+  const competitionFeed = record(input.competitions);
+  const matchFeed = record(input.matches);
+  for (const feed of [teamFeed, competitionFeed, matchFeed]) sameSeason(feed.seizoen, season);
+  if (matchFeed.id !== "" && positive(matchFeed.id) !== clubId) throw new Error("Wrong NBB club fixture scope");
+
+  const teams = new Map<number, { id: number; name: string; category: "youth" | "senior" }>();
+  const phases = new Map<number, string>();
+  const assignments = rows(teamFeed.teams).map(record);
+  for (const entry of assignments) {
+    if (positive(entry.club_id) !== clubId) throw new Error("Unrelated team in club scope");
+    const id = positive(entry.id);
+    const name = label(entry.naam);
+    teams.set(id, { id, name, category: /\bU\d+\b/i.test(name) ? "youth" : "senior" });
+    phases.set(positive(entry.comp_id), label(entry.helft));
+  }
+  if (!teams.size) throw new Error("Missing NBB club teams");
+  const competitions = new Map(rows(competitionFeed.competities).map(record).map((entry) => {
+    const id = positive(entry.id);
+    return [id, { name: label(entry.naam), phase: phases.get(id) ?? "" }] as const;
+  }));
+  const matches = rows(matchFeed.wedstrijden).map((raw) => {
+    const entry = record(raw);
+    const id = positive(entry.cmp_id);
+    const competition = competitions.get(id);
+    if (!competition) throw new Error("Unknown club competition");
+    const fixture = match(entry, season, id);
+    const participants = [fixture.home, fixture.away].filter(({ clubId: club }) => club === clubId);
+    if (fixture.home.id === fixture.away.id || !participants.length || participants.some(({ id }) => !teams.has(id))) {
+      throw new Error("Invalid club fixture participants");
+    }
+    return { ...fixture, competition };
+  });
+  if (matches.length !== integer(matchFeed.aantal_wedstrijden) || new Set(matches.map(({ id }) => id)).size !== matches.length) {
+    throw new Error("Incomplete or duplicate club fixtures");
+  }
+  return { syncedAt, season, clubId, teams: [...teams.values()], matches };
+}
+
+export type ClubSchedule = ReturnType<typeof decodeClubSchedule>;
+export type ClubMatch = ClubSchedule["matches"][number];

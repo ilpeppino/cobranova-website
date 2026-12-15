@@ -5,7 +5,7 @@ const api = new URL("https://api.basketballstats.nl/db/json/");
 type Parameters = {
   "team.pl": { clb_ID: number; seizoen: Season };
   "competities.pl": { clb_ID: number; seizoen: Season };
-  "wedstrijd.pl": { cmp_ID: number; seizoen: Season };
+  "wedstrijd.pl": { cmp_ID: number; seizoen: Season } | { clb_ID: number; seizoen: Season; dagen_terug: number; dagen_vooruit: number };
   "stand.pl": { cmp_ID: number; seizoen: Season };
 };
 
@@ -35,8 +35,8 @@ async function limitedJson(response: Response) {
   }
 }
 
-export function nbbClient(request: typeof fetch = fetch) {
-  async function get<Endpoint extends keyof Parameters>(endpoint: Endpoint, params: Parameters[Endpoint]) {
+function nbbRequest(request: typeof fetch) {
+  return async function get<Endpoint extends keyof Parameters>(endpoint: Endpoint, params: Parameters[Endpoint]) {
     const url = new URL(endpoint, api);
     for (const [key, value] of Object.entries(params)) url.searchParams.set(key, String(value));
     let response: Response;
@@ -59,8 +59,11 @@ export function nbbClient(request: typeof fetch = fetch) {
       response = await send();
     }
     return limitedJson(response);
-  }
+  };
+}
 
+export function nbbClient(request: typeof fetch = fetch) {
+  const get = nbbRequest(request);
   return async (mapping: TeamMapping, season: Season) => {
     const params = { clb_ID: mapping.clubId, seizoen: season };
     const [team, competitions] = await Promise.all([get("team.pl", params), get("competities.pl", params)]);
@@ -74,4 +77,15 @@ export function nbbClient(request: typeof fetch = fetch) {
     }
     return { syncedAt: new Date().toISOString(), team, competitions, leagues };
   };
+}
+
+export async function fetchClubSchedule(clubId: number, season: Season, request: typeof fetch = fetch) {
+  const get = nbbRequest(request);
+  const scope = { clb_ID: clubId, seizoen: season };
+  const [team, competitions, matches] = await Promise.all([
+    get("team.pl", scope),
+    get("competities.pl", scope),
+    get("wedstrijd.pl", { ...scope, dagen_terug: 370, dagen_vooruit: 370 }),
+  ]);
+  return { syncedAt: new Date().toISOString(), team, competitions, matches };
 }

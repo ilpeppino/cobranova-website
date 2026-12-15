@@ -4,10 +4,17 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { CoachesDirectory } from "@/components/coaches/coaches-directory";
 import { SponsorsPage } from "@/components/sponsors/sponsors-page";
+import { Club, Contact, History, News } from "@/components/public-content/club-pages";
+import { Matches } from "@/components/public-content/matches";
+import { Membership } from "@/components/public-content/membership";
+import { Training } from "@/components/public-content/training";
+import styles from "@/components/public-content/public-content.module.css";
 import { coachMessages } from "@/content/coaches/messages";
 import { content } from "@/content/sections";
 import { isLocale, localizedPath, navigationHubPath, sectionOrder, sections } from "@/i18n/routes";
 import { siteMessages } from "@/i18n/messages";
+
+const publicSections = { club: Club, contact: Contact, history: History, news: News, matches: Matches, membership: Membership, teams: Training };
 
 export function generateStaticParams({ params }: { params: { locale: string } }) {
   const { locale } = params;
@@ -34,6 +41,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/[section
 export default async function InformationPage({ params }: PageProps<"/[locale]/[section]">) {
   const { locale, key, page } = await resolveSection(params);
   const t = siteMessages(locale);
+  const Details = key === "coaches" || key === "sponsors" ? null : publicSections[key];
   const next = sectionOrder[(sectionOrder.indexOf(key) + 1) % sectionOrder.length];
 
   return (
@@ -44,25 +52,17 @@ export default async function InformationPage({ params }: PageProps<"/[locale]/[
         </Link>
         {key === "coaches" && <CoachesDirectory locale={locale} />}
         {key === "sponsors" && <SponsorsPage locale={locale} />}
-        {key !== "coaches" && key !== "sponsors" && (
+        {Details && (
           <>
             <div className="section-hero">
               <p className="label muted">{t("notice")}</p>
               <h1>{page.title}</h1>
               <p className="section-summary">{page.summary}</p>
             </div>
-            <div className="section-topics">
-              {page.topics.map((topic) => (
-                <section key={topic.title}>
-                  <h2>{topic.title}</h2>
-                  <p>{topic.text}</p>
-                </section>
-              ))}
-            </div>
+            <div className={styles.edition}><Details locale={locale} /></div>
           </>
         )}
         <div className="section-tail">
-          {key !== "coaches" && key !== "sponsors" && <p>{t("statement")}</p>}
           <Link href={localizedPath(locale, next)}>
             <span className="label muted">{t("next")}</span>
             <span>{content[locale][next].title} <ArrowUpRight size={18} aria-hidden="true" /></span>

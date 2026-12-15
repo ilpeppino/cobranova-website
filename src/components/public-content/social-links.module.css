@@ -1,0 +1,13 @@
+.icons { display: flex; align-items: center; gap: .15rem; }
+.icons a { display: grid; place-items: center; min-width: 2.5rem; min-height: var(--target); color: var(--white); padding: 0; border: 0; }
+.icons a:is(:hover, :focus-visible) { color: var(--brand-orange); }
+.icons a:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: -2px; }
+.icons span, .icons svg { display: block; width: 1.15rem; height: 1.15rem; }
+.menu { display: none; }
+:global(.site-shell:has(.cinematic-track, .cinematic-pending)) .icons { display: none; }
+@media (max-width: 38rem) {
+  .header { display: none; }
+  .menu { display: flex; border-top: var(--line); }
+  .menu a:last-child { color: var(--white); }
+  .menu a:last-child:is(:hover, :focus-visible) { color: var(--brand-orange); }
+}

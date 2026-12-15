@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.8B — Public visual refinement and Match Centre
+
+- Updated homepage brand accents, centered actions and public header links.
+- Restored 23 published coach portraits and added initials for placeholders.
+- Added verified club-wide NBB fixtures and results with a cached fallback.
+
+## 0.8A — Public website alignment
+
+- Added bilingual Membership and Matches routes with official source links.
+- Replaced sample public descriptions with verified training, club policies,
+  contact information, archived news and the club’s honour roll.
+- Rechecked the existing Coaches & Board and sponsor snapshots.
+- Reused the verified V14-1 competition snapshot on the public Matches page.
+
 ## 0.6E — Homepage navigation and intro replay
 
 - Public and members portal return links open the navigation hub directly.

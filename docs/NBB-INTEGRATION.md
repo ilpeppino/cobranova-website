@@ -162,3 +162,30 @@ The desktop and mobile dashboard, Competition Centre and standings captures
 in `graphics/review/milestone-0.6c/` were visually reviewed. The real-data
 checks reported zero browser console errors. The Studio baseline continues
 to emit the existing `THREE.Clock` deprecation warning.
+
+## 0.8B public club-wide Match Centre
+
+The public bilingual Matches routes reuse the bounded NBB client, validation,
+status rules and caching for CobraNova club **44**, season **2026–2027**.
+The public scope reads team assignments, competition names and a club-scoped
+fixture list. The request to `wedstrijd.pl` specifies `clb_ID=44`,
+`seizoen=2026-2027`, `dagen_terug=370` and `dagen_vooruit=370`. The app
+validates each fixture against the season, club and published team roster.
+
+The live check on 15 December 2026 validated 317 fixture rows, 29 registered
+team IDs, 78 scheduled matches and 231 completed results. The first 14 days
+contained three scheduled matches. Seven administrative or ambiguous results
+and one unconfirmed row were counted separately. Five teams returned no
+fixtures, including on individual queries. Competition phase labels use the
+published team assignments and are distinct from fixture availability.
+
+The public cache refreshes every 60 minutes by default and retains the latest
+verified data if NBB becomes unavailable. It is separate from the members
+portal. Set `COBRANOVA_PUBLIC_NBB_MODE=snapshot` for offline review or
+`COBRANOVA_PUBLIC_NBB_MODE=unavailable` to exercise the unavailable state.
+
+The production-browser smoke check refreshed successfully at 17:49 CET and
+also verified the cached and unavailable modes. Explicit snapshot mode uses
+the snapshot timestamp as its reference for date filters, keeping browser tests
+and offline captures reproducible. Live mode uses the current Amsterdam date
+even when serving cached data.

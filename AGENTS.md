@@ -12,8 +12,8 @@ The website must communicate:
 - Community and belonging.
 - Professionalism and organizational vision.
 
-This is a fictional-content prototype, not an official
-published club website.
+This is a prototype for CobraNova. Public editorial content uses verified
+club sources. Private demo records and cinematic placeholders are labelled.
 
 ## 2. Development environment
 
@@ -270,6 +270,8 @@ Implement the following pages in both languages:
 5. Sponsors / Sponsoren
 6. Club History / Clubgeschiedenis
 7. Contact & Facilities / Contact & Accommodaties
+8. Membership / Lidmaatschap
+9. Matches / Wedstrijden
 
 Use localized routes with consistent language switching.
 
@@ -291,9 +293,9 @@ Example routes:
 
 Preserve the equivalent page when switching languages.
 
-Mark fictional content as demonstration content. Mark
-verified Coaches & Board records as club information
-shown in a website prototype.
+Mark fictional content as demonstration content. Label public club
+information as part of the website prototype and retain its provenance.
+See [Public content audit](docs/PUBLIC-CONTENT-AUDIT.md).
 
 Do not invent real names, addresses, contact details,
 historical achievements or sponsor relationships.
@@ -549,8 +551,9 @@ development remains paused for this milestone.
 
 ## 19C. NBB Competition Centre
 
-Keep public NBB competition data in the separate server-side adapter and
-present it only after the existing coach and assigned-team authorization.
+Keep NBB competition data in the separate server-side adapter. The coach
+centre requires the existing coach and assigned-team authorization. The
+public Match Centre uses the verified club-wide fixture response separately.
 The verified 2026–2027 demo scope is CobraNova club 44, team 631, with NBB
 competitions 4809 and 4547. Use the documented case-sensitive parameters and
 retain the source’s standings ranks, row order and points.

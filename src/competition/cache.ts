@@ -1,25 +1,25 @@
 import type { CompetitionData } from "./schema";
 
-export type CompetitionFeed =
-  | { status: "live" | "cached" | "synthetic"; data: CompetitionData }
+export type CompetitionFeed<Data = CompetitionData> =
+  | { status: "live" | "cached" | "synthetic"; data: Data }
   | { status: "unavailable"; data?: undefined };
 
-interface CacheOptions {
+interface CacheOptions<Data> {
   refreshMs: number;
   now: () => number;
   fetchLatest: () => Promise<unknown>;
   loadStored: () => Promise<unknown>;
   saveStored: (payload: unknown) => Promise<void>;
-  decode: (payload: unknown) => CompetitionData;
+  decode: (payload: unknown) => Data;
 }
 
-export function competitionCache(options: CacheOptions) {
-  let value: CompetitionFeed = { status: "unavailable" };
+export function competitionCache<Data extends { syncedAt: string }>(options: CacheOptions<Data>) {
+  let value: CompetitionFeed<Data> = { status: "unavailable" };
   let validUntil = 0;
   let initialized = false;
-  let pending: Promise<CompetitionFeed> | undefined;
+  let pending: Promise<CompetitionFeed<Data>> | undefined;
 
-  async function synchronize(): Promise<CompetitionFeed> {
+  async function synchronize(): Promise<CompetitionFeed<Data>> {
     if (!initialized) {
       initialized = true;
       try {
@@ -49,7 +49,7 @@ export function competitionCache(options: CacheOptions) {
     return value;
   }
 
-  return function get(): Promise<CompetitionFeed> {
+  return function get(): Promise<CompetitionFeed<Data>> {
     if (pending) return pending;
     if (initialized && options.now() < validUntil) return Promise.resolve(value);
     pending = synchronize().finally(() => { pending = undefined; });

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { createTranslator } from "next-intl";
 import Image from "next/image";
 import { ArrowUpRight, Mail, Search } from "lucide-react";
@@ -25,7 +25,7 @@ function searchText(value: string) {
   return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
 }
 
-function PortraitCard({ person, locale, fallback }: { person: DirectoryPerson; locale: Locale; fallback: ReactNode }) {
+function PortraitCard({ person, locale }: { person: DirectoryPerson; locale: Locale }) {
   const t = createTranslator({ locale, messages: coachMessages(locale) });
   return (
     <li className={styles.card}>
@@ -35,7 +35,7 @@ function PortraitCard({ person, locale, fallback }: { person: DirectoryPerson; l
         </div>
       ) : (
         <div className={styles.fallback} role="img" aria-label={t("missingPortrait")}>
-          <span aria-hidden>{fallback}</span>
+          <span aria-hidden>{person.name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("")}</span>
         </div>
       )}
       <div className={styles.cardBody}>
@@ -63,7 +63,7 @@ function PortraitCard({ person, locale, fallback }: { person: DirectoryPerson; l
   );
 }
 
-export function DirectoryBrowser({ people, locale, fallback }: { people: DirectoryPerson[]; locale: Locale; fallback: ReactNode }) {
+export function DirectoryBrowser({ people, locale }: { people: DirectoryPerson[]; locale: Locale }) {
   const copy = coachMessages(locale);
   const t = createTranslator({ locale, messages: copy });
   const [name, setName] = useState("");
@@ -129,7 +129,7 @@ export function DirectoryBrowser({ people, locale, fallback }: { people: Directo
         <section key={group} className={styles.group} aria-labelledby={`directory-${group}`}>
           <h2 id={`directory-${group}`}>{copy[group]}</h2>
           <ul className={styles.grid}>
-            {people.map((person) => <PortraitCard key={person.id} person={person} locale={locale} fallback={fallback} />)}
+            {people.map((person) => <PortraitCard key={person.id} person={person} locale={locale} />)}
           </ul>
         </section>
       ))}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "extractedAt": "2026-12-14T19:25:55+00:00",
+  "extractedAt": "2026-12-15T16:39:38+00:00",
   "sourceUrl": "https://cobranova.nl/coaches-en-bestuur/",
   "recordCount": 42,
   "missingFields": {
@@ -13,9 +13,10 @@
   },
   "portraits": {
     "approved": 1,
+    "official-published": 23,
     "placeholder": 18,
     "missing": 0,
-    "permission-unconfirmed": 23
+    "permission-unconfirmed": 0
   },
   "coverage": {
     "directoryPages": [
@@ -197,8 +198,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-29-at-19.52.31-5-768x1024.jpeg",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/andre-damschroeder.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-29-at-19.52.31-5-768x1024.jpeg",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -222,8 +225,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Arthur-zw-1.jpg",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/arthur-de-lange.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Arthur-zw-1.jpg",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -247,8 +252,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-26-at-10.26.52-1-691x1024.jpeg",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/bart-du-chatenier.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-26-at-10.26.52-1-691x1024.jpeg",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -272,8 +279,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Brian-zw-773x1024.jpg",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/brian-winter.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Brian-zw-773x1024.jpg",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -297,8 +306,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Casper-zw.jpg",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/casper-persijn.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Casper-zw.jpg",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -321,8 +332,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2025/09/ching.png",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/ching-tang.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2025/09/ching.png",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -346,8 +359,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/christian.png",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/christiaan-bercz.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/christian.png",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -372,8 +387,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Clarence-zw.jpg",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/clarence-alvares.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Clarence-zw.jpg",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -398,8 +415,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/dave.png",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/david-verhage.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/dave.png",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -425,8 +444,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Dennis-zw-1024x683.jpg",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/dennis-oostveen.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Dennis-zw-1024x683.jpg",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -450,8 +471,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/dragos.png",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/dragos-moinescu.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/dragos.png",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -475,8 +498,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/eelco.png",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/eelco-koolhaas.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/eelco.png",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -525,8 +550,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Faadiel-zw.jpg",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/faadiel-sterris.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Faadiel-zw.jpg",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -653,8 +680,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-26-at-10.27.13.jpeg",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/iris-van-schijndel.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-26-at-10.27.13.jpeg",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -799,8 +828,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2026/02/linde-1024x683.png",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/linde-plukaard.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2026/02/linde-1024x683.png",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -850,8 +881,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Mascha-zw-scaled-1-768x1024.jpg",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/mascha-pieterse.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Mascha-zw-scaled-1-768x1024.jpg",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -925,8 +958,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-26-at-11.35.42.jpeg",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/pavle-latinovic.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-26-at-11.35.42.jpeg",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -950,8 +985,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-12-01-at-14.31.59.jpeg",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/peter-bracht.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-12-01-at-14.31.59.jpeg",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -980,8 +1017,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Rishi-zw-1024x1024.jpg",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/rishi-djairam.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Rishi-zw-1024x1024.jpg",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -1053,8 +1092,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2025/09/sandy.png",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/sandy-asby.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2025/09/sandy.png",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -1078,8 +1119,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-26-at-08.57.20-1024x1024.jpeg",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/sayna-azad.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-26-at-08.57.20-1024x1024.jpeg",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -1152,8 +1195,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-26-at-16.02.21.jpeg",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/thijs-van-schijndel.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-26-at-16.02.21.jpeg",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     },
     {
@@ -1200,8 +1245,10 @@
       "biography": null,
       "portrait": {
         "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/12/WhatsApp-Image-2024-12-01-at-13.30.27-819x1024.jpeg",
-        "status": "permission-unconfirmed",
-        "localPath": null
+        "status": "official-published",
+        "localPath": "/images/coaches/wendy-shutz.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/12/WhatsApp-Image-2024-12-01-at-13.30.27-819x1024.jpeg",
+        "permission": "Prototype use. Public redistribution rights unconfirmed."
       }
     }
   ]

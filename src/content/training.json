@@ -1,0 +1,554 @@
+{
+  "source": "https://cobranova.nl/training/",
+  "slots": [
+    {
+      "day": 0,
+      "venue": "Forum",
+      "start": "16:30",
+      "end": "17:30",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "Peanuts"
+          ]
+        },
+        {
+          "court": 2,
+          "teams": [
+            "X10-1",
+            "X10-2"
+          ]
+        },
+        {
+          "court": 3,
+          "teams": [
+            "V14-1"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 0,
+      "venue": "Forum",
+      "start": "17:30",
+      "end": "19:00",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "X12-1"
+          ]
+        },
+        {
+          "court": 2,
+          "teams": [
+            "M16-1"
+          ]
+        },
+        {
+          "court": 3,
+          "teams": [
+            "M16-2"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 0,
+      "venue": "Maartenshal",
+      "start": "17:30",
+      "end": "19:00",
+      "courts": [
+        {
+          "court": 2,
+          "teams": [
+            "X12-2"
+          ]
+        },
+        {
+          "court": 3,
+          "teams": [
+            "X12-3"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 0,
+      "venue": "Maartenshal",
+      "start": "19:00",
+      "end": "20:30",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "X14-2"
+          ]
+        },
+        {
+          "court": 2,
+          "teams": [
+            "X14-3"
+          ]
+        },
+        {
+          "court": 3,
+          "teams": [
+            "VSE3"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 0,
+      "venue": "Maartenshal",
+      "start": "20:30",
+      "end": "22:00",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "M22-1"
+          ]
+        },
+        {
+          "court": 2,
+          "teams": [
+            "Dames rec."
+          ]
+        },
+        {
+          "court": 3,
+          "teams": [
+            "M18-2"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 0,
+      "venue": "Zandvliet",
+      "start": "17:30",
+      "end": "19:00",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "X14-1"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 0,
+      "venue": "Zandvliet",
+      "start": "19:00",
+      "end": "20:30",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "M18-1"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 0,
+      "venue": "Zandvliet",
+      "start": "20:30",
+      "end": "22:00",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "MSE3"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "venue": "Forum",
+      "start": "17:30",
+      "end": "19:00",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "V16-1"
+          ]
+        },
+        {
+          "court": 2,
+          "teams": [
+            "V12-1"
+          ]
+        },
+        {
+          "court": 3,
+          "teams": [
+            "V16-2"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "venue": "Forum",
+      "start": "19:00",
+      "end": "20:30",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "V18-1"
+          ]
+        },
+        {
+          "court": 2,
+          "teams": [
+            "V22-1"
+          ]
+        },
+        {
+          "court": 3,
+          "teams": [
+            "VSE2"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "venue": "Forum",
+      "start": "20:30",
+      "end": "22:00",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "MSE1"
+          ]
+        },
+        {
+          "court": 2,
+          "teams": [
+            "MSE4"
+          ]
+        },
+        {
+          "court": 3,
+          "teams": [
+            "Heren rec."
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "venue": "Zandvliet",
+      "start": "19:00",
+      "end": "20:30",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "VSE1"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "venue": "Zandvliet",
+      "start": "20:30",
+      "end": "22:00",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "MSE2"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "venue": "Forum",
+      "start": "17:30",
+      "end": "19:00",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "X12-1"
+          ]
+        },
+        {
+          "court": 2,
+          "teams": [
+            "X12-2"
+          ]
+        },
+        {
+          "court": 3,
+          "teams": [
+            "X12-3"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "venue": "Forum",
+      "start": "19:00",
+      "end": "20:30",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "X14-3"
+          ]
+        },
+        {
+          "court": 2,
+          "teams": [
+            "X14-1"
+          ]
+        },
+        {
+          "court": 3,
+          "teams": [
+            "X14-2"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "venue": "Forum",
+      "start": "20:30",
+      "end": "22:00",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "M22-1"
+          ]
+        },
+        {
+          "court": 2,
+          "teams": [
+            "M18-2"
+          ]
+        },
+        {
+          "court": 3,
+          "teams": [
+            "VSE3"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "venue": "Forum",
+      "start": "17:30",
+      "end": "19:00",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "M18-1"
+          ],
+          "startsAt": "18:00"
+        },
+        {
+          "court": 2,
+          "teams": [
+            "V16-1"
+          ]
+        },
+        {
+          "court": 3,
+          "teams": [
+            "V16-2"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "venue": "Forum",
+      "start": "19:00",
+      "end": "20:30",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "MSE1"
+          ],
+          "startsAt": "19:30"
+        },
+        {
+          "court": 2,
+          "teams": [
+            "V22-1"
+          ]
+        },
+        {
+          "court": 3,
+          "teams": [
+            "MSE3"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "venue": "Forum",
+      "start": "20:30",
+      "end": "22:00",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "VSE1"
+          ],
+          "startsAt": "21:00"
+        },
+        {
+          "court": 2,
+          "teams": [
+            "VSE2"
+          ]
+        },
+        {
+          "court": 3,
+          "teams": [
+            "MSE4"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "venue": "Maartenshal",
+      "start": "17:30",
+      "end": "19:00",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "X10-1",
+            "X10-2"
+          ]
+        },
+        {
+          "court": 2,
+          "teams": [
+            "V12-1"
+          ]
+        },
+        {
+          "court": 3,
+          "teams": [
+            "V14-1"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "venue": "Maartenshal",
+      "start": "19:00",
+      "end": "20:30",
+      "courts": [
+        {
+          "court": 2,
+          "teams": [
+            "M16-2"
+          ]
+        },
+        {
+          "court": 3,
+          "teams": [
+            "V18-1"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "venue": "Maartenshal",
+      "start": "20:30",
+      "end": "22:00",
+      "courts": [
+        {
+          "court": 3,
+          "teams": [
+            "Heren rec-2"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "venue": "Zandvliet",
+      "start": "17:30",
+      "end": "19:00",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "X14-1"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "venue": "Zandvliet",
+      "start": "19:00",
+      "end": "20:30",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "M16-1"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "venue": "Zandvliet",
+      "start": "20:30",
+      "end": "22:00",
+      "courts": [
+        {
+          "court": 1,
+          "teams": [
+            "MSE2"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "venue": "De Fluit",
+      "start": "19:00",
+      "end": "20:30",
+      "courts": []
+    },
+    {
+      "day": 4,
+      "venue": "De Fluit",
+      "start": "20:30",
+      "end": "22:00",
+      "courts": []
+    }
+  ]
+}

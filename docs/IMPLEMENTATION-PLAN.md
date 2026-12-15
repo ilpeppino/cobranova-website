@@ -141,6 +141,25 @@ See the [sponsor handoff](SPONSORS.md).
 - Keep explicit replay available and verify that the cinematic stage stays
   unmounted on hub returns in desktop and mobile browsers.
 
+## Milestone 0.8A — Public website alignment
+
+- Align both languages with the official public inventory.
+- Provide membership and match routes alongside the existing hub navigation.
+- Recheck coach assignments, sponsors, training slots, fees and policy sources.
+- Verify every public route on desktop and mobile and capture review screenshots.
+- Use the existing verified V14-1 competition snapshot with upstream links.
+- See [Public content audit](PUBLIC-CONTENT-AUDIT.md) for the source register.
+
+## Milestone 0.8B — Public visual refinement and club-wide Match Centre
+
+- Apply the existing brand colors and center the homepage actions.
+- Move verified social and shop links to the normal public header.
+- Restore published coach portraits and track redistribution rights.
+- Present the club-scoped NBB schedule with verified cached fallback, bilingual
+  filters and club-ID-based orange cards.
+- Follow up on portrait permissions, Facebook verification and the remaining
+  team schedules.
+
 ## Milestone 1.0 — Board presentation
 
 - Complete local prototype.
