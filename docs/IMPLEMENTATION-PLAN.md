@@ -133,6 +133,14 @@ See the [NBB integration handoff](NBB-INTEGRATION.md).
 
 See the [sponsor handoff](SPONSORS.md).
 
+## Milestone 0.6E — Homepage navigation and intro replay
+
+- Open the navigation hub from public and members portal return links.
+- Persist completion and skip in the existing visitor preferences across
+  locales, reloads and history navigation.
+- Keep explicit replay available and verify that the cinematic stage stays
+  unmounted on hub returns in desktop and mobile browsers.
+
 ## Milestone 1.0 — Board presentation
 
 - Complete local prototype.

@@ -35,8 +35,6 @@ export const cinematicScenes = [
 ] as const;
 
 export const introductionConfig = {
-  firstVisitOnly: true,
-  replayOnReturnHome: true,
   allowManualReplay: true,
   allowSkip: true,
   scrollSnap: true,

@@ -1,13 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { RotateCcw } from "lucide-react";
 import type { CinematicAssets } from "@/cinematic/assets";
 import type { CinematicCopy } from "@/cinematic/messages";
 import { introductionConfig, type IntroScene } from "@/config/cinematic";
-import { introductionHash } from "@/config/preferences";
+import { introductionHash, navigationHubHash } from "@/config/preferences";
 import { useCinematic, type CatchPreviewRequest } from "@/state/cinematic";
+import { useVisitorPreferences } from "@/state/visitor-preferences";
 import type { Locale } from "@/i18n/routes";
 import type { AssetInventory } from "@/studio/inventory";
 import { hydrateDeveloperSettings } from "@/studio/storage";
@@ -24,10 +25,11 @@ export function HomeExperience({ children, copy, locale, assets, inventory }: {
   assets: CinematicAssets;
   inventory?: AssetInventory;
 }) {
-  const [active, setActive] = useState(false);
+  const [session, setSession] = useState(0);
+  const active = useCinematic((state) => state.running && state.session === session);
   const [reducedMotion, setReducedMotion] = useState(false);
   const focusHub = useRef(false);
-  const [session, setSession] = useState(0);
+  const opensHub = useRef(false);
 
   const start = useCallback(() => {
     if (process.env.NODE_ENV === "development") hydrateDeveloperSettings();
@@ -35,28 +37,32 @@ export function HomeExperience({ children, copy, locale, assets, inventory }: {
     useCinematic.getState().start(assets.availablePlayers);
     setSession(useCinematic.getState().session);
     window.scrollTo({ top: 0, behavior: "instant" });
-    setActive(true);
   }, [assets.availablePlayers]);
 
   const finish = useCallback(() => {
+    useVisitorPreferences.getState().completeIntroduction();
     focusHub.current = true;
     useCinematic.getState().end();
-    setActive(false);
     window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
-  useEffect(() => {
-    function consumeIntent() {
-      if (location.hash !== introductionHash) return;
+  useLayoutEffect(() => {
+    if (location.hash === navigationHubHash) opensHub.current = true;
+    if (location.hash === navigationHubHash || location.hash === introductionHash) {
       history.replaceState(history.state, "", location.pathname + location.search);
-      start();
     }
-
-    const frame = requestAnimationFrame(consumeIntent);
-    window.addEventListener("hashchange", consumeIntent);
+    // The visitor store uses synchronous localStorage. Decide before mounting the cinematic stage.
+    void useVisitorPreferences.persist.rehydrate();
+    let frame: number | undefined;
+    if (opensHub.current) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else if (!useVisitorPreferences.getState().introductionCompleted) {
+      frame = requestAnimationFrame(() => {
+        if (!useCinematic.getState().running && !useVisitorPreferences.getState().introductionCompleted) start();
+      });
+    }
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("hashchange", consumeIntent);
+      if (frame !== undefined) cancelAnimationFrame(frame);
       if (useCinematic.getState().running) useCinematic.getState().end();
     };
   }, [start]);

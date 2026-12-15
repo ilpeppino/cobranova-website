@@ -9,7 +9,7 @@ const stage = (page: Page) => page.locator("main.cinematic-stage");
 const appearanceReview = process.env.COBRANOVA_APPEARANCE_REVIEW;
 if (appearanceReview === "before" || appearanceReview === "after") {
   test("captures comparable ball appearance references", async ({ page }, info) => {
-    await page.goto("/en");
+    await page.goto("/en#hub");
     await page.getByRole("button", { name: "Open CobraNova Studio" }).click();
     const panel = studio(page);
     await section(panel, "Ball-to-catch transition");
@@ -38,7 +38,7 @@ test("opens and closes with the launcher, escape and keyboard shortcut", async (
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
-  const response = await page.goto("/nl");
+  const response = await page.goto("/nl#hub");
   expect(await response?.text()).not.toContain('data-cobranova-studio=""');
   const launch = page.getByRole("button", { name: "CobraNova Studio openen" });
   await expect(launch).toHaveAttribute("aria-expanded", "false");
@@ -61,7 +61,7 @@ test("opens and closes with the launcher, escape and keyboard shortcut", async (
 });
 
 test("changes scene, player and renderer quality through the active runtime", async ({ page }) => {
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await page.getByRole("button", { name: "Open CobraNova Studio" }).click();
   const panel = studio(page);
   await section(panel, "Player selection");
@@ -118,7 +118,7 @@ test("changes scene, player and renderer quality through the active runtime", as
 });
 
 test("persists presets and settings, round-trips JSON, rejects invalid imports and resets", async ({ page }) => {
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await page.getByRole("button", { name: "Open CobraNova Studio" }).click();
   let panel = studio(page);
   await section(panel, "Basketball");
@@ -192,6 +192,8 @@ test("keeps visitor mute separate and reports missing audio without initializing
   });
 
   await page.goto("/en");
+  await page.getByRole("button", { name: "Skip introduction" }).click();
+  await expect(page.getByRole("button", { name: "Replay introduction" })).toBeVisible();
   await page.getByRole("button", { name: "Open CobraNova Studio" }).click();
   const panel = studio(page);
   await section(panel, "Audio");
@@ -224,7 +226,7 @@ test("exposes the opening transition controls and preview toggle in Studio", asy
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await page.getByRole("button", { name: "Open CobraNova Studio" }).click();
   const panel = studio(page);
   await section(panel, "Ball-to-catch transition");
@@ -248,7 +250,7 @@ test("scrubs, plays and edits the physical catch without moving the page", async
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await page.getByRole("button", { name: "Open CobraNova Studio" }).click();
   const panel = studio(page);
   await section(panel, "Ball-to-catch transition");
@@ -326,7 +328,7 @@ test("scrubs, plays and edits the physical catch without moving the page", async
 });
 
 test("applies Final Pilot 04 and preserves the approved ball composition through handoff", async ({ page }) => {
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await page.getByRole("button", { name: "Replay introduction" }).click();
   await page.getByRole("button", { name: "Open CobraNova Studio" }).click();
   const panel = studio(page);
@@ -394,7 +396,7 @@ test("calibrates a single catch handoff and inspects exact video frames", async 
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await page.getByRole("button", { name: "Open CobraNova Studio" }).click();
   const panel = studio(page);
   await section(panel, "Ball-to-catch transition");
@@ -473,7 +475,7 @@ test("calibrates a single catch handoff and inspects exact video frames", async 
 });
 
 test("keeps one shared media aperture aligned at both handoffs on desktop and mobile", async ({ page }, info) => {
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await page.getByRole("button", { name: "Replay introduction" }).click();
   await page.getByRole("button", { name: "Open CobraNova Studio" }).click();
   const panel = studio(page);
@@ -590,6 +592,8 @@ test("keeps one shared media aperture aligned at both handoffs on desktop and mo
 test("keeps the catch preview disabled for reduced motion and unavailable WebGL", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en");
+  await page.getByRole("button", { name: "Skip introduction" }).click();
+  await expect(page.getByRole("button", { name: "Replay introduction" })).toBeVisible();
   await page.getByRole("button", { name: "Open CobraNova Studio" }).click();
   await section(studio(page), "Ball-to-catch transition");
   await expect(studio(page).getByLabel("Transition progress")).toBeDisabled();
@@ -616,7 +620,7 @@ test("inspects and exports an exact reference without changing the composition",
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await page.getByRole("button", { name: "Replay introduction" }).click();
   const scene = stage(page);
   const canvas = scene.locator("canvas");
@@ -702,7 +706,7 @@ test("calibrates appearance independently of the approved catch and persists loc
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await page.getByRole("button", { name: "Open CobraNova Studio" }).click();
   const panel = studio(page);
   const canvas = stage(page).locator("canvas");

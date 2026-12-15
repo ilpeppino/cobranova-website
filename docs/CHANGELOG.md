@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6E — Homepage navigation and intro replay
+
+- Public and members portal return links open the navigation hub directly.
+- Intro completion and skip persist across languages and browser visits.
+- Explicit replay remains available from the hub and preserves saved completion.
+- Added desktop and mobile regressions for navigation, history, reloads and
+  transient cinematic frames.
+
 ## 0.1.0 — Application foundation
 
 - Added the Dutch and English navigation hubs and seven localized information sections.

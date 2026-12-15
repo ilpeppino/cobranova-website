@@ -237,16 +237,17 @@ complete until the corresponding assets exist.
 First visit:
 - Ask the visitor to select Dutch or English.
 - Save the language preference locally.
-- Initialize the cinematic experience.
+- Initialize the cinematic experience if it has not been completed or skipped.
 - Initialize audio only following user interaction.
 
 Subsequent external visits:
 - Respect the saved language preference.
-- Open the navigation hub by default.
+- Open the navigation hub after the introduction has been completed or skipped.
 - Offer an introduction replay option.
 
 Returning home from an informational page:
-- Replay the cinematic introduction.
+- Open the navigation hub directly. The logo and members portal return
+  links follow the same rule.
 
 Always provide:
 - Skip introduction.

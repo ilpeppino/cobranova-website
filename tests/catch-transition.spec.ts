@@ -48,7 +48,7 @@ test("holds the same court behind the still and the first textured frame", async
     await relief;
     await route.continue();
   });
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await page.getByRole("button", { name: "Replay introduction" }).click();
   const stage = page.locator("main.cinematic-stage");
   const court = stage.locator(".ball-court-reference img");
@@ -80,7 +80,7 @@ test("keeps the same 3D canvas across the catch boundary and restores it on reve
   page.on("request", (request) => {
     if (new URL(request.url()).pathname === "/textures/ball-relief.webp") reliefRequests.push(request.url());
   });
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await page.getByRole("button", { name: "Replay introduction" }).click();
   const stage = page.locator("main.cinematic-stage");
   const layer = stage.locator(".cinematic-ball-layer");

@@ -1,14 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { introductionConfig } from "@/config/cinematic";
-import { introductionHash } from "@/config/preferences";
 import { SiteShell } from "@/components/site-shell";
 import { CoachesDirectory } from "@/components/coaches/coaches-directory";
 import { SponsorsPage } from "@/components/sponsors/sponsors-page";
 import { coachMessages } from "@/content/coaches/messages";
 import { content } from "@/content/sections";
-import { isLocale, localizedPath, sectionOrder, sections } from "@/i18n/routes";
+import { isLocale, localizedPath, navigationHubPath, sectionOrder, sections } from "@/i18n/routes";
 import { siteMessages } from "@/i18n/messages";
 
 export function generateStaticParams({ params }: { params: { locale: string } }) {
@@ -41,7 +39,7 @@ export default async function InformationPage({ params }: PageProps<"/[locale]/[
   return (
     <SiteShell locale={locale} section={key}>
       <main id="main" tabIndex={-1} className="section-main frame">
-        <Link className="back-link label" href={localizedPath(locale) + (introductionConfig.replayOnReturnHome ? introductionHash : "")}>
+        <Link className="back-link label" href={navigationHubPath(locale)}>
           <ArrowLeft size={16} aria-hidden="true" />{t("back")}
         </Link>
         {key === "coaches" && <CoachesDirectory locale={locale} />}

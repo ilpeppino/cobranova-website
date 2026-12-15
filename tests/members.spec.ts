@@ -235,6 +235,14 @@ test("opens login from the header, hub and mobile menu without replaying the int
   await expect(page).toHaveURL(/\/nl\/members\/login$/);
 });
 
+test("returns directly to the hub from an authenticated dashboard on a first visit", async ({ page }) => {
+  await selectRole(page, roles[2]);
+  await page.getByRole("link", { name: "Public website" }).click();
+  await expect(page).toHaveURL(/\/en$/);
+  await expect(page.getByRole("heading", { name: "More than a game." })).toBeVisible();
+  await expect(page.locator(".cinematic-pending, .cinematic-stage")).toHaveCount(0);
+});
+
 test("fails closed with demo mode disabled or a missing secret", async ({ page }) => {
   for (const port of [3104, 3105]) {
     const origin = "http://127.0.0.1:" + port;
@@ -282,7 +290,7 @@ test("renders all visual acceptance views without browser errors or horizontal o
     });
   }
 
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await expect(page.getByRole("heading", { name: "More than a game." })).toBeVisible();
   await capture("homepage");
   await page.goto(login);

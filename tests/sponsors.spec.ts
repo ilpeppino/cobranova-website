@@ -59,7 +59,7 @@ test("shows one accessible sponsor pass after skipping and routes to the Dutch d
 });
 
 test("loops continuously and pauses for the control, keyboard focus and desktop hover", async ({ page, isMobile }) => {
-  await page.goto("/en");
+  await page.goto("/en#hub");
   const region = marquee(page);
   const scroller = rail(page);
   await scroller.scrollIntoViewIfNeeded();
@@ -101,7 +101,7 @@ test("loops continuously and pauses for the control, keyboard focus and desktop 
 
 test("supports manual browsing with the keyboard and mobile touch", async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await rail(page).scrollIntoViewIfNeeded();
   if (!isMobile) {
     await rail(page).focus();
@@ -144,7 +144,7 @@ test("renders the verified sponsor grid, contact and public footer strip", async
     }
   }
 
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await expect(marquee(page).getByRole("listitem")).toHaveCount(14);
   if (evidence) {
     await marquee(page).getByRole("button", { name: "Pause sponsor marquee" }).click();

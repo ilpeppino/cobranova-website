@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 import { useVisitorPreferences } from "@/state/visitor-preferences";
 import { introductionHash, languageCookie } from "@/config/preferences";
-import { languageNames, localizedPath, type Locale, type Section } from "@/i18n/routes";
+import { languageNames, localizedPath, navigationHubPath, type Locale, type Section } from "@/i18n/routes";
 
 export function LanguageLink({ locale, section, current, destination }: {
   locale: Locale;
@@ -13,9 +13,11 @@ export function LanguageLink({ locale, section, current, destination }: {
   current?: boolean;
   destination?: string;
 }) {
+  const href = current === undefined ? localizedPath(locale) + introductionHash
+    : section || current ? localizedPath(locale, section) : navigationHubPath(locale);
   return (
     <Link
-      href={destination ?? (localizedPath(locale, section) + (current === undefined ? introductionHash : ""))}
+      href={destination ?? href}
       prefetch={destination ? false : undefined}
       lang={locale}
       hrefLang={locale}

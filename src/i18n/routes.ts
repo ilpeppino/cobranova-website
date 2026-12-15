@@ -1,5 +1,6 @@
 import { hasLocale } from "next-intl";
 import { supportedLanguages } from "@/config/cinematic";
+import { navigationHubHash } from "@/config/preferences";
 
 export type Locale = (typeof supportedLanguages)[number];
 export const languageNames = { nl: "Nederlands", en: "English" } satisfies Record<Locale, string>;
@@ -23,4 +24,8 @@ export function isLocale(value: unknown): value is Locale {
 
 export function localizedPath(locale: Locale, section?: Section) {
   return section ? `/${locale}/${sections[section][locale]}` : `/${locale}`;
+}
+
+export function navigationHubPath(locale: Locale) {
+  return localizedPath(locale) + navigationHubHash;
 }

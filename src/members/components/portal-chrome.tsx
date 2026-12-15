@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
 import { LanguageLink } from "@/components/preferences";
 import { supportedLanguages } from "@/config/cinematic";
-import { localizedPath, type Locale } from "@/i18n/routes";
+import { navigationHubPath, type Locale } from "@/i18n/routes";
 import { siteMessages } from "@/i18n/messages";
 import { portalMessages } from "../messages";
 import styles from "./portal.module.css";
@@ -10,7 +10,7 @@ import styles from "./portal.module.css";
 export function PortalBrand({ locale }: { locale: Locale }) {
   const t = portalMessages(locale);
   return (
-    <a className={styles.brand} href={localizedPath(locale)}>
+    <a className={styles.brand} href={navigationHubPath(locale)}>
       <BrandMark />
       <span className="label">{t("portal")}</span>
     </a>
@@ -30,7 +30,7 @@ export function PortalLanguages({ locale, destination }: { locale: Locale; desti
 // A document navigation opens a fresh hub even when the router retained an active intro.
 export function PublicLink({ locale }: { locale: Locale }) {
   return (
-    <a className={`label ${styles.publicLink}`} href={localizedPath(locale)}>
+    <a className={`label ${styles.publicLink}`} href={navigationHubPath(locale)}>
       {portalMessages(locale)("publicSite")} <ArrowUpRight size={15} aria-hidden />
     </a>
   );

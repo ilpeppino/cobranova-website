@@ -49,7 +49,7 @@ checks the same coach/team permission and exports only matches within scope.
 
 ## Cinematic engine and Studio integration
 
-The first language choice and the home links on information pages send a one-time `#intro` intent to the localized home route. The home client consumes the fragment and restores the canonical URL. A returning visit through the root or a direct localized home URL opens the hub. On replay or first entry, the cinematic bundle is loaded on demand, with an accessible skip control also available during loading.
+The localized homepage renders the hub first and reads the Zustand visitor preferences from `cobranova-visitor` before mounting the introduction. Completing or skipping the introduction saves completion alongside the sound preference. That state applies to both languages and survives reloads. Public return links, the members portal and homepage language switches send a one-time `#hub` intent. The homepage removes the fragment with `replaceState`, so the canonical URL and browser history remain intact. Those links open the hub even when the introduction is unfinished. The Replay Intro control starts a fresh runtime session and preserves saved completion. The cinematic bundle loads on demand, with an accessible skip control during loading.
 
 `src/config/cinematic.ts` defines scene IDs, player variants and tuning defaults. The Zustand runtime in `src/state/cinematic.ts` exposes the active scene, scroll and transition progress, selected player, quality tier, asset status and WebGL status. Each session selects one player. Runtime configuration stays independent of the saved visitor sound preference.
 

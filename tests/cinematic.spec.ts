@@ -35,13 +35,81 @@ test("opens the first visit, preserves preferences, skips, replays and returns f
   await page.getByRole("button", { name: "Navigatie openen" }).click();
   await page.getByRole("link", { name: "Trainers", exact: true }).click();
   await page.getByRole("link", { name: "Terug naar het overzicht" }).click();
-  await expect(intro(page)).toHaveAttribute("data-scene", "ball");
+  await expect(page).toHaveURL(/\/nl$/);
+  await expect(page.getByRole("heading", { name: "Meer dan een spel." })).toBeVisible();
+  await expect(intro(page)).toHaveCount(0);
   expect(errors).toEqual([]);
+});
+
+test("finishes a direct first visit and never mounts intro frames on history, reload or language change", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en");
+  const stage = intro(page);
+  await expect(stage).toHaveAttribute("data-scene", "ball");
+  await stage.press("End");
+  const hub = page.getByRole("heading", { name: "More than a game." });
+  await expect(hub).toBeVisible();
+
+  function watchForIntro() {
+    const selector = ".cinematic-stage, .cinematic-ball-layer, .cinematic-pending";
+    const observer = new MutationObserver((mutations) => {
+      if (mutations.some(({ addedNodes }) => Array.from(addedNodes).some(
+        (node) => node instanceof Element && (node.matches(selector) || node.querySelector(selector)),
+      ))) {
+        document.documentElement.dataset.introMounted = "true";
+      }
+    });
+    observer.observe(document, { childList: true, subtree: true });
+  }
+  await page.evaluate(watchForIntro);
+  await page.addInitScript(watchForIntro);
+  const noIntroFlash = async () => {
+    // Let navigation effects and their scheduled animation frame run.
+    await page.evaluate(() => new Promise(requestAnimationFrame).then(() => new Promise(requestAnimationFrame)));
+    await expect(page.locator("html")).not.toHaveAttribute("data-intro-mounted", "true");
+  };
+
+  await page.getByRole("navigation", { name: "Explore CobraNova" }).getByRole("link", { name: "Teams" }).click();
+  await expect(page).toHaveURL(/\/en\/teams$/);
+  await page.reload();
+  await expect(page).toHaveURL(/\/en\/teams$/);
+  await page.goBack();
+  await expect(hub).toBeVisible();
+  await noIntroFlash();
+  await page.goForward();
+  await expect(page).toHaveURL(/\/en\/teams$/);
+  await page.getByRole("banner").getByRole("link", { name: "CobraNova", exact: true }).click();
+  await expect(page).toHaveURL(/\/en$/);
+  await expect(hub).toBeVisible();
+  await noIntroFlash();
+  await page.reload();
+  await expect(hub).toBeVisible();
+  await noIntroFlash();
+  await page.getByRole("link", { name: "Nederlands" }).click();
+  await expect(page).toHaveURL(/\/nl$/);
+  await expect(page.getByRole("heading", { name: "Meer dan een spel." })).toBeVisible();
+  await noIntroFlash();
+  await page.reload();
+  await noIntroFlash();
+
+  const replay = page.getByRole("button", { name: "Introductie opnieuw afspelen" });
+  await replay.click();
+  await expect(stage).toHaveAttribute("data-scene", "ball");
+  await page.reload();
+  await expect(replay).toBeVisible();
+  await noIntroFlash();
+
+  await replay.click();
+  await expect(stage).toHaveAttribute("data-scene", "ball");
+  await page.getByRole("button", { name: "Introductie overslaan" }).click();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Meer dan een spel." })).toBeVisible();
+  await noIntroFlash();
 });
 
 test("snaps after native scroll and reverses with one active transition", async ({ page, isMobile }) => {
   await disableWebGL(page);
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await page.getByRole("button", { name: "Replay introduction" }).click();
   const stage = intro(page);
   await expect(stage).toHaveAttribute("data-scene", "ball");
@@ -83,7 +151,7 @@ test("snaps after native scroll and reverses with one active transition", async 
 
 test("uses static scenes and immediate keyboard navigation for reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await page.getByRole("button", { name: "Replay introduction" }).click();
   const stage = intro(page);
   await expect(stage).toHaveAttribute("data-asset-status", "fallback");
@@ -106,7 +174,7 @@ test("renders the real-time basketball and recovers after context loss", async (
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
-  await page.goto("/en");
+  await page.goto("/en#hub");
   const decal = page.waitForResponse((response) =>
     new URL(response.url()).pathname === "/textures/ball-brand-decal.png" && response.ok());
   await page.getByRole("button", { name: "Replay introduction" }).click();

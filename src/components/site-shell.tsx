@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu } from "lucide-react";
-import { introductionConfig, supportedLanguages } from "@/config/cinematic";
-import { introductionHash } from "@/config/preferences";
-import { localizedPath, sectionOrder, type Locale, type Section } from "@/i18n/routes";
+import { supportedLanguages } from "@/config/cinematic";
+import { localizedPath, navigationHubPath, sectionOrder, type Locale, type Section } from "@/i18n/routes";
 import { siteMessages } from "@/i18n/messages";
 import { content } from "@/content/sections";
 import { membersLoginPath } from "@/members/routes";
@@ -18,7 +17,7 @@ export function SiteShell({ locale, section, children }: {
   children: ReactNode;
 }) {
   const t = siteMessages(locale);
-  const home = localizedPath(locale) + (section && introductionConfig.replayOnReturnHome ? introductionHash : "");
+  const home = section ? navigationHubPath(locale) : localizedPath(locale);
   const footerControls = <>
     <p>{t(section === "coaches" || section === "sponsors" ? "prototype" : "notice")}</p>
     <SoundPreference label={t("sound")} on={t("soundOn")} off={t("soundOff")} note={t("soundNote")} />

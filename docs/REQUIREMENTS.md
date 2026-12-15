@@ -14,7 +14,7 @@
 ## Milestone 0.2
 
 - Run five localized scenes and hand off to the existing hub. Support native bidirectional scrolling, smooth snapping, numbered controls, keyboard entry and touch.
-- Play the introduction after the first language selection or a return-home action from an information page. Offer skip and replay and preserve visitor preferences.
+- Play the introduction on an initial homepage visit until it is completed or skipped. Open the hub for internal return links and subsequent visits after completion. Preserve completion across languages and offer explicit replay.
 - Render a grooved, textured basketball in real time, with a static fallback and a reduced-motion mode.
 - Register original storyboard previews for the four remaining scenes and maintain the chosen player across the session.
 - Expose the cinematic runtime for future Studio controls. Approved production media are planned for later milestones.

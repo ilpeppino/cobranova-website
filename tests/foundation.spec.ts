@@ -43,7 +43,7 @@ const pages = [
 ] as const;
 
 test("links to every section and preserves it when switching languages", async ({ page }) => {
-  await page.goto("/en");
+  await page.goto("/en#hub");
   const navigation = page.getByRole("navigation", { name: "Explore CobraNova" });
   await expect(navigation.getByRole("link")).toHaveCount(7);
 
@@ -66,7 +66,7 @@ test("links to every section and preserves it when switching languages", async (
     await page.getByRole("link", { name: "English" }).click();
     await expect(page).toHaveURL(new RegExp(`/en/${enSlug}$`));
     await page.getByRole("link", { name: "Back to the hub" }).click();
-    await page.getByRole("button", { name: "Skip introduction" }).click();
+    await expect(page).toHaveURL(/\/en$/);
     await expect(navigation).toBeVisible();
   }
 });
@@ -76,7 +76,7 @@ test("supports deep links, keyboard access and reduced motion", async ({ page })
   await page.goto("/nl/trainers");
   await expect(page.getByRole("heading", { name: "Trainers & Bestuur", level: 1 })).toBeVisible();
 
-  await page.goto("/nl");
+  await page.goto("/nl#hub");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Naar de inhoud" })).toBeFocused();
   await page.keyboard.press("Enter");

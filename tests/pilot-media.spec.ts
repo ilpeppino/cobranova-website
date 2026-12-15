@@ -10,7 +10,7 @@ test("loads one responsive rendition and scrubs to actual duration in both direc
   });
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await page.getByRole("button", { name: "Replay introduction" }).click();
   const stage = page.locator("main.cinematic-stage");
   await expect(stage).toHaveAttribute("data-player", "adult-male");
@@ -62,7 +62,7 @@ test("loads one responsive rendition and scrubs to actual duration in both direc
 test("holds the anticipation plate and one ball when the catch video fails", async ({ page }) => {
   await page.route("**/videos/02-catch-adult-male-*.mp4", (route) =>
     route.fulfill({ contentType: "video/mp4", body: "undecodable test response" }));
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await page.getByRole("button", { name: "Replay introduction" }).click();
   const stage = page.locator("main.cinematic-stage");
   const ball = stage.locator(".cinematic-ball-layer");
@@ -87,7 +87,7 @@ test("holds the anticipation plate and one ball when the catch video fails", asy
 test("shows the installed poster when its video cannot decode", async ({ page }) => {
   await page.route("**/videos/04-score-*.mp4", (route) =>
     route.fulfill({ contentType: "video/mp4", body: "undecodable test response" }));
-  await page.goto("/en");
+  await page.goto("/en#hub");
   await page.getByRole("button", { name: "Replay introduction" }).click();
   const stage = page.locator("main.cinematic-stage");
   await stage.getByRole("button", { name: "The Score" }).click();
@@ -103,7 +103,7 @@ test("uses branded, poster-only scenes for reduced motion with no MP4 downloads"
   page.on("request", (request) => {
     if (new URL(request.url()).pathname.endsWith(".mp4")) videoRequests.push(request.url());
   });
-  await page.goto("/nl");
+  await page.goto("/nl#hub");
   const logo = page.getByRole("banner").getByRole("img", { name: "CobraNova" });
   await expect(logo).toHaveAttribute("src", "/images/brand/cobranova-logo.svg");
   await expect.poll(() => logo.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
