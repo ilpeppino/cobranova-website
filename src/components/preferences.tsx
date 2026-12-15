@@ -7,14 +7,16 @@ import { useVisitorPreferences } from "@/state/visitor-preferences";
 import { introductionHash, languageCookie } from "@/config/preferences";
 import { languageNames, localizedPath, type Locale, type Section } from "@/i18n/routes";
 
-export function LanguageLink({ locale, section, current }: {
+export function LanguageLink({ locale, section, current, destination }: {
   locale: Locale;
   section?: Section;
   current?: boolean;
+  destination?: string;
 }) {
   return (
     <Link
-      href={localizedPath(locale, section) + (current === undefined ? introductionHash : "")}
+      href={destination ?? (localizedPath(locale, section) + (current === undefined ? introductionHash : ""))}
+      prefetch={destination ? false : undefined}
       lang={locale}
       hrefLang={locale}
       aria-current={current ? "page" : undefined}

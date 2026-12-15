@@ -1,0 +1,71 @@
+import type { Locale } from "@/i18n/routes";
+
+const en = {
+  title: "Competition Centre", overview: "Overview", matches: "Matches", standings: "Standings",
+  team: "Team analysis", opponent: "Opponent analysis", calendar: "Calendar",
+  source: "NBB Database", live: "Refreshed NBB data", cached: "Cached NBB data", synthetic: "Synthetic test data",
+  unavailable: "NBB data unavailable", unavailableNote: "Competition information is temporarily unavailable.",
+  cachedNote: "Showing the last verified synchronization.", synced: "Last synchronized",
+  next: "Next match", result: "Latest result", upcoming: "Upcoming fixtures", noFixtures: "No upcoming fixtures published.",
+  noResult: "No verified result available.", noMatches: "No matches for these filters.",
+  current: "Current competition", rank: "Position", played: "Played", points: "League points", form: "Recent form",
+  home: "Home", away: "Away", all: "All", allCompetitions: "All competitions", side: "Home or away",
+  season: "Season", phase: "Competition", apply: "Apply filters", first: "First half", second: "Second half", full: "Full season",
+  scheduled: "Scheduled", completed: "Result published", administrative: "Result type unverified",
+  postponed: "Postponed", cancelled: "Cancelled", unconfirmed: "Unconfirmed",
+  timePending: "Tip-off to be confirmed", venue: "Venue", venuePending: "Venue to be confirmed",
+  details: "Match details", back: "Back to matches", download: "Download .ics", subscribe: "Official NBB team calendar",
+  calendarNote: "Match times are shown in Europe/Amsterdam.",
+  calendarEmpty: "Individual exports appear when a tip-off is published.",
+  noOpponent: "Opponent analysis will appear when the next fixture is published.",
+  table: "Competition table", teamName: "Team", won: "Wins", lost: "Losses", drawn: "Draws", scored: "Points for",
+  conceded: "Points against", differential: "Point differential", averageScored: "Avg. points for",
+  averageConceded: "Avg. points against", samples: "Eligible matches", split: "Home and away record",
+  trends: "Scoring trend", impact: "Scoring comparison", headToHead: "Head-to-head this season", opponentForm: "Opponent recent results",
+  noHistory: "No eligible results available.", provisional: "No games played in this phase. The table follows the published NBB order.",
+  analysisNote: "Analysis uses played matches with consistent scores. Potential administrative 20–0 results and unresolved fixtures are excluded.",
+  resultNote: "The feed gives a score for this match but does not confirm how the result was awarded.",
+  resultPending: "A verified score is unavailable.",
+  demoHeading: "Demo coaching tools",
+  demoNote: "The schedule, roster, attendance and coaching tools below use fictional records.",
+  matchMissing: "This match is unavailable for your assigned team.",
+  win: "Win", loss: "Loss", draw: "Draw", winShort: "W", lossShort: "L", drawShort: "D",
+};
+
+const nl: typeof en = {
+  title: "Competitiecentrum", overview: "Overzicht", matches: "Wedstrijden", standings: "Stand",
+  team: "Teamanalyse", opponent: "Tegenstanderanalyse", calendar: "Kalender",
+  source: "NBB-database", live: "Vernieuwde NBB-gegevens", cached: "Opgeslagen NBB-gegevens", synthetic: "Fictieve testgegevens",
+  unavailable: "NBB-gegevens niet beschikbaar", unavailableNote: "Competitiegegevens zijn tijdelijk niet beschikbaar.",
+  cachedNote: "De laatst geverifieerde gegevens worden getoond.", synced: "Laatst gesynchroniseerd",
+  next: "Volgende wedstrijd", result: "Laatste uitslag", upcoming: "Komende wedstrijden", noFixtures: "Er zijn nog geen komende wedstrijden gepubliceerd.",
+  noResult: "Geen geverifieerde uitslag beschikbaar.", noMatches: "Geen wedstrijden voor deze filters.",
+  current: "Huidige competitie", rank: "Positie", played: "Gespeeld", points: "Competitiepunten", form: "Recente vorm",
+  home: "Thuis", away: "Uit", all: "Alles", allCompetitions: "Alle competities", side: "Thuis of uit",
+  season: "Seizoen", phase: "Competitie", apply: "Pas filters toe", first: "Eerste helft", second: "Tweede helft", full: "Hele seizoen",
+  scheduled: "Gepland", completed: "Uitslag gepubliceerd", administrative: "Uitslagtype onbevestigd",
+  postponed: "Uitgesteld", cancelled: "Afgelast", unconfirmed: "Onbevestigd",
+  timePending: "Aanvangstijd volgt", venue: "Locatie", venuePending: "Locatie volgt",
+  details: "Wedstrijddetails", back: "Terug naar wedstrijden", download: "Download .ics", subscribe: "Officiële NBB-teamkalender",
+  calendarNote: "Wedstrijdtijden staan in de tijdzone Europe/Amsterdam.",
+  calendarEmpty: "Download een wedstrijd zodra de aanvangstijd is gepubliceerd.",
+  noOpponent: "De tegenstanderanalyse verschijnt na publicatie van de volgende wedstrijd.",
+  table: "Competitiestand", teamName: "Team", won: "Gewonnen", lost: "Verloren", drawn: "Gelijk", scored: "Punten voor",
+  conceded: "Punten tegen", differential: "Puntensaldo", averageScored: "Gem. punten voor",
+  averageConceded: "Gem. punten tegen", samples: "Meetellende wedstrijden", split: "Resultaten thuis en uit",
+  trends: "Scoreverloop", impact: "Scorevergelijking", headToHead: "Onderlinge duels dit seizoen", opponentForm: "Recente uitslagen tegenstander",
+  noHistory: "Geen meetellende uitslagen beschikbaar.", provisional: "In deze fase zijn nog geen wedstrijden gespeeld. De tabel volgt de gepubliceerde NBB-volgorde.",
+  analysisNote: "De analyse gebruikt gespeelde wedstrijden met consistente scores. Mogelijke reglementaire 20–0-uitslagen en onbevestigde wedstrijden tellen niet mee.",
+  resultNote: "De feed toont een score voor deze wedstrijd. De manier waarop de uitslag tot stand kwam is onbevestigd.",
+  resultPending: "Geen geverifieerde score beschikbaar.",
+  demoHeading: "Voorbeeldfuncties voor coaches",
+  demoNote: "Het programma, de spelerslijst, aanwezigheid en hulpmiddelen hieronder gebruiken fictieve gegevens.",
+  matchMissing: "Deze wedstrijd is niet beschikbaar voor jouw team.",
+  win: "Gewonnen", loss: "Verloren", draw: "Gelijk", winShort: "W", lossShort: "V", drawShort: "G",
+};
+
+export type CompetitionCopy = typeof en;
+
+export function competitionMessages(locale: Locale) {
+  return locale === "nl" ? nl : en;
+}

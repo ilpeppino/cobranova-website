@@ -48,15 +48,19 @@ test("links to every section and preserves it when switching languages", async (
   await expect(navigation.getByRole("link")).toHaveCount(7);
 
   for (const [enSlug, enTitle, nlSlug, nlTitle] of pages) {
+    const directory = enSlug === "coaches";
+    const sponsors = enSlug === "sponsors";
     await navigation.getByRole("link", { name: enTitle, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/en/${enSlug}$`));
-    await expect(page.getByRole("heading", { level: 1, name: enTitle })).toBeVisible();
-    await expect(page.getByRole("main").getByText("This prototype uses fictional content for demonstration purposes.")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: directory ? "Coaches & Board" : enTitle })).toBeVisible();
+    await expect(page.getByRole("main").getByText(directory ? "Club directory · Website prototype"
+      : sponsors ? "Club partnerships · Website prototype" : "This prototype uses fictional content for demonstration purposes.")).toBeVisible();
 
     await page.getByRole("link", { name: "Nederlands" }).click();
     await expect(page).toHaveURL(new RegExp(`/nl/${nlSlug}$`));
-    await expect(page.getByRole("heading", { level: 1, name: nlTitle })).toBeVisible();
-    await expect(page.getByRole("main").getByText("Dit prototype gebruikt fictieve inhoud ter demonstratie.")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: directory ? "Trainers & Bestuur" : nlTitle })).toBeVisible();
+    await expect(page.getByRole("main").getByText(directory ? "Cluboverzicht · Websiteprototype"
+      : sponsors ? "Clubpartners · Websiteprototype" : "Dit prototype gebruikt fictieve inhoud ter demonstratie.")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
 
     await page.getByRole("link", { name: "English" }).click();
@@ -70,7 +74,7 @@ test("links to every section and preserves it when switching languages", async (
 test("supports deep links, keyboard access and reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/nl/trainers");
-  await expect(page.getByRole("heading", { name: "Trainers", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Trainers & Bestuur", level: 1 })).toBeVisible();
 
   await page.goto("/nl");
   await page.keyboard.press("Tab");

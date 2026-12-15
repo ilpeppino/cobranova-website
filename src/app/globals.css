@@ -522,20 +522,35 @@ html:has([data-catch-clean]) nextjs-portal { display: none; }
   container-type: size;
   overflow: clip;
 }
-.catch-video-layer { opacity: 1; transform: none; }
-.catch-video-layer::after { display: none; }
-.catch-reference {
-  opacity: var(--catch-poster-opacity, 0);
-}
-.catch-reference-frame, .catch-video-frame {
+.catch-reference { opacity: var(--catch-poster-opacity, 0); }
+.catch-reference-frame {
   --catch-frame-width: calc(min(100cqw, calc(100cqh * 16 / 9)) * var(--catch-media-scale, 1));
   position: absolute;
-  inset: auto;
+  inset: auto auto auto auto;
   left: calc((100cqw - var(--catch-frame-width)) * var(--catch-media-x, .5));
   top: calc((100cqh - var(--catch-frame-width) * 9 / 16) * var(--catch-media-y, .5));
+  right: auto;
+  bottom: auto;
   width: var(--catch-frame-width);
+  height: auto;
   aspect-ratio: 16 / 9;
+  transform: none;
+  transform-origin: center;
+  overflow: clip;
 }
+.catch-shared-frame img, .catch-shared-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.catch-plate-image { opacity: 1; }
+.catch-shared-media[data-presenting="true"] .catch-plate-image { opacity: 0; }
+.catch-video-image { opacity: 0; }
+.catch-shared-media[data-presenting="true"] .catch-video-image { opacity: 1; }
+.cinematic-stage[data-catch-aperture-debug="true"] .catch-shared-frame { outline: 1px solid var(--brand-orange); outline-offset: -1px; }
 .cinematic-ball-layer { opacity: var(--scene-fade); }
 .cinematic-ball-layer[data-linked="true"] {
   opacity: 1;

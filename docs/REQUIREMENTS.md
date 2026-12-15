@@ -7,7 +7,7 @@
 - Provide a dark responsive shell with shared design tokens, a temporary text wordmark and a full-screen navigation hub.
 - Offer Dutch and English at the root on first visit. Remember the selection and preserve the current section when switching languages.
 - Keep the localized hubs and all fourteen information URLs directly accessible.
-- Identify all page content as fictional demonstration material. Use generic, illustrative text for teams, staff, news, sponsors, history and facilities.
+- Identify fictional demonstration material on teams, the club, news, history and facilities. The Coaches & Board directory and Sponsors page display verified club listings within the website prototype.
 - Persist the sound preference for future playback. Support keyboard navigation, visible focus, a content skip link and reduced motion.
 - Keep visitor preferences separate from cinematic defaults and future Studio runtime state.
 

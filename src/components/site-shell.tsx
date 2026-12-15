@@ -1,11 +1,16 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { ArrowUpRight, Menu } from "lucide-react";
 import { introductionConfig, supportedLanguages } from "@/config/cinematic";
 import { introductionHash } from "@/config/preferences";
-import { localizedPath, type Locale, type Section } from "@/i18n/routes";
+import { localizedPath, sectionOrder, type Locale, type Section } from "@/i18n/routes";
 import { siteMessages } from "@/i18n/messages";
+import { content } from "@/content/sections";
+import { membersLoginPath } from "@/members/routes";
+import styles from "./members-entry.module.css";
 import { BrandMark } from "./brand-mark";
 import { LanguageLink, SoundPreference } from "./preferences";
+import { FooterSponsors } from "./sponsors/footer-sponsors";
 
 export function SiteShell({ locale, section, children }: {
   locale: Locale;
@@ -14,6 +19,10 @@ export function SiteShell({ locale, section, children }: {
 }) {
   const t = siteMessages(locale);
   const home = localizedPath(locale) + (section && introductionConfig.replayOnReturnHome ? introductionHash : "");
+  const footerControls = <>
+    <p>{t(section === "coaches" || section === "sponsors" ? "prototype" : "notice")}</p>
+    <SoundPreference label={t("sound")} on={t("soundOn")} off={t("soundOff")} note={t("soundNote")} />
+  </>;
 
   return (
     <div className="site-shell">
@@ -22,19 +31,36 @@ export function SiteShell({ locale, section, children }: {
         <Link className="brand-link" href={home}><BrandMark /></Link>
         <div className="header-controls">
           {!section && <div className="intro-sound label"><SoundPreference label={t("sound")} on={t("soundOn")} off={t("soundOff")} note={t("soundNote")} /></div>}
-          {section && <Link className="home-link label" href={home}>{t("home")}</Link>}
+          {section && <Link className={`home-link label ${styles.publicHome}`} href={home}>{t("home")}</Link>}
+          <Link className={`label ${styles.headerLink}`} href={membersLoginPath(locale)}>
+            {t("membersLogin")} <ArrowUpRight size={14} aria-hidden />
+          </Link>
           <nav className="language-control label" aria-label={t("language")}>
             {supportedLanguages.map((language) => (
               <LanguageLink key={language} locale={language} section={section} current={language === locale} />
             ))}
           </nav>
+          <details className={styles.mobileMenu}>
+            <summary aria-label={t("menu")}><Menu size={19} aria-hidden /></summary>
+            <nav aria-label={t("explore")}>
+              <Link href={home}>{t("home")}</Link>
+              {sectionOrder.map((key) => (
+                <Link key={key} href={localizedPath(locale, key)} aria-current={key === section ? "page" : undefined}>
+                  {content[locale][key].title}
+                </Link>
+              ))}
+              <Link href={membersLoginPath(locale)}>{t("membersLogin")} <ArrowUpRight size={15} aria-hidden /></Link>
+            </nav>
+          </details>
         </div>
       </header>
       {children}
-      <footer className="site-footer frame label">
-        <p>{t("notice")}</p>
-        <SoundPreference label={t("sound")} on={t("soundOn")} off={t("soundOff")} note={t("soundNote")} />
-      </footer>
+      {section && section !== "sponsors" ? (
+        <footer>
+          <FooterSponsors locale={locale} />
+          <div className="site-footer frame label">{footerControls}</div>
+        </footer>
+      ) : <footer className="site-footer frame label">{footerControls}</footer>}
     </div>
   );
 }

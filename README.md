@@ -1,6 +1,6 @@
 # CobraNova — Beyond the Game
 
-CobraNova is a local, bilingual basketball club website prototype for a board presentation. The prototype includes a five-scene cinematic introduction, a bilingual navigation hub and seven fictional information pages.
+CobraNova is a local, bilingual basketball club website prototype for a board presentation. It includes a five-scene cinematic introduction, a navigation hub, a sourced Coaches & Board directory, a [verified sponsor showcase](docs/SPONSORS.md) and five fictional information pages. The [members portal](docs/MEMBERS-PORTAL.md) includes a personalized coach demo for Giuseppe Tempone (Peppe), Coach of V14-1.
 
 ## Run locally
 
@@ -11,6 +11,19 @@ pnpm dev
 ```
 
 Open `http://127.0.0.1:3000`. On the first visit, choose a language to start the introduction. Scroll, swipe, use the arrow keys or select a numbered scene. Skip to the hub at any time and use Replay introduction to start again. Returning visits open the hub in the saved language. Direct URLs such as `/nl/trainers` and `/en/coaches` open the linked page, and the Home link replays the introduction.
+
+### Run the public site and private demo together
+
+```sh
+./scripts/start-local-servers.sh
+```
+
+The launcher builds once and starts both instances on loopback. Open the
+[public site](http://127.0.0.1:3000/en) or the [private demo login](http://127.0.0.1:3110/en/members/login).
+The public instance runs with demo sign-in disabled. The private instance
+gets a fresh session key on each launch. Press Ctrl+C to stop both instances.
+Use `--skip-build` to reuse an existing build or set `COBRANOVA_PUBLIC_PORT`
+and `COBRANOVA_PRIVATE_PORT` to choose different ports.
 
 ## CobraNova Studio
 

@@ -1,0 +1,57 @@
+.headerLink, .hubLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  color: var(--brand-blue);
+}
+
+.headerLink:hover, .hubLink:hover { color: var(--white); }
+.hubLinks { align-self: center; }
+.hubLink {
+  margin-top: var(--space-3);
+  padding-inline: var(--space-3);
+  border: var(--line);
+  border-left: 2px solid var(--brand-orange);
+}
+
+.mobileMenu { display: none; }
+
+@media (max-width: 38rem) {
+  .mobileMenu { display: block; position: relative; }
+  .mobileMenu summary {
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    width: var(--target);
+    height: var(--target);
+    list-style: none;
+    border: var(--line);
+  }
+  .mobileMenu summary::-webkit-details-marker { display: none; }
+  .mobileMenu nav {
+    position: absolute;
+    z-index: 4;
+    right: 0;
+    top: calc(100% + var(--space-2));
+    width: min(17rem, 85vw);
+    padding: var(--space-2);
+    background: var(--obsidian);
+    border: var(--line);
+  }
+  .mobileMenu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--target);
+    padding-inline: var(--space-2);
+    border-bottom: var(--line);
+  }
+  .mobileMenu a:last-child { border-bottom: 0; color: var(--brand-blue); }
+  .headerLink { letter-spacing: .06em; white-space: nowrap; padding-inline: var(--space-1); }
+  .headerLink svg, .publicHome { display: none; }
+}
+
+@media (max-width: 23rem) {
+  :global(.site-shell:has(.cinematic-track)) .headerLink { display: none; }
+}

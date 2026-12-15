@@ -18,4 +18,5 @@ test("keeps Studio inaccessible in the production hub and introduction", async (
   await expect(page.getByRole("button", { name: "Export appearance JSON" })).toHaveCount(0);
   await expect(page.getByText("Video Handoff", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Next catch frame" })).toHaveCount(0);
+  await expect(page.locator("main.cinematic-stage[data-catch-aperture-debug]")).toHaveCount(0);
 });

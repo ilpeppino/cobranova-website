@@ -1,0 +1,39 @@
+{
+  "format": "cobranova-catch-transition",
+  "version": 2,
+  "settings": {
+    "startX": 0,
+    "startY": 0,
+    "startZ": 0,
+    "bend": 0.18,
+    "lift": 0.3,
+    "control1Z": -0.5,
+    "control2X": 1.33,
+    "control2Y": 0.4,
+    "control2Z": -2,
+    "targetX": 1.35,
+    "targetY": 0.35,
+    "targetZ": -3.4,
+    "turns": 0.65,
+    "cameraTracking": 0.14,
+    "cameraTargetX": 0,
+    "cameraTargetY": 0.27,
+    "cameraTargetZ": 0,
+    "handoff": 0.65,
+    "duration": 3,
+    "video": {
+      "entryFrame": 26,
+      "exitFrame": 96,
+      "revealStart": 0.22,
+      "revealEnd": 0.5,
+      "cutOffset": 0,
+      "mediaX": 0,
+      "mediaY": 0,
+      "mediaScale": 1
+    },
+    "titles": {
+      "outgoingEnd": 0.22,
+      "incomingStart": 0.86
+    }
+  }
+}

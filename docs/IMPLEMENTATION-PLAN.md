@@ -82,6 +82,57 @@ See the [asset production guide](ASSET-PRODUCTION-GUIDE.md).
 - Asset compression.
 - Rendering performance.
 
+## Milestone 0.6A — Members portal proof of concept
+
+- Add a bilingual public entry and a branded login with four fictional accounts.
+- Demonstrate player and guardian schedules, availability, team rosters,
+  attendance registration, announcements and read-only board operations.
+- Keep the demo opt-in and enforce permissions on the server.
+- Review desktop and mobile screenshots alongside the unchanged cinematic
+  baseline and walk through each role before board acceptance.
+- Pause subsequent cinematic animation development during this work.
+  Keep shooting, scoring and celebration development outside this milestone.
+
+See the [members portal handoff](MEMBERS-PORTAL.md).
+
+## Milestone 0.6B — Official Coaches & Board and personalized coach demo
+
+- Import the public CobraNova directory into a dated snapshot. Audit the
+  numbered pages, AJAX, filter controls and public profiles.
+- Apply confirmed corrections at presentation time. Preserve original
+  assignments and club inboxes for provenance.
+- Replace the Coaches and Trainers pages with a bilingual searchable directory
+  grouped by coaching, board, technical committee and club organization.
+- Personalize the authenticated coach workspace and profile for Giuseppe
+  Tempone (Peppe). Limit coach operations to the fictional V14-1 workspace and
+  keep the other demo roles.
+- Verify the directory and portal in both locales and capture desktop and
+  mobile screenshots. Review portrait permissions before public deployment.
+
+## Milestone 0.6C — NBB Competition Centre
+
+- Verify the CobraNova V14-1 team and both 2026–2027 divisions from the NBB source.
+- Add a validated, cached server adapter with a verified offline snapshot.
+- Add coach scoreboards, standings, filters, team and opponent analysis and
+  calendar downloads in both languages.
+- Keep fictional coaching tools separate from public competition records.
+- Run controlled fixtures for automated checks and verify real API access and
+  desktop and mobile layouts separately.
+
+See the [NBB integration handoff](NBB-INTEGRATION.md).
+
+## Milestone 0.6D — Official sponsors and partnerships
+
+- Match every unique slide in the official homepage carousel to the current
+  club sponsor listing and preserve the original order in the local dataset.
+- Add the review-first importer, local logo derivatives, bilingual hub
+  marquee, Sponsors page and compact strip on public information pages.
+- Verify the marquee controls, native horizontal browsing, sponsor link
+  metadata and localized layouts. Review the hub and Sponsors page on desktop
+  and mobile.
+
+See the [sponsor handoff](SPONSORS.md).
+
 ## Milestone 1.0 — Board presentation
 
 - Complete local prototype.

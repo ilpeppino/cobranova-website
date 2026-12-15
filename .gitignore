@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -43,6 +44,7 @@ next-env.d.ts
 # Playwright
 /playwright-report/
 /test-results/
+/playwright/.auth/
 
 # Local asset masters and review encodes
 /graphics/source/masters/
@@ -52,3 +54,6 @@ next-env.d.ts
 
 # Local pnpm package cache
 /.pnpm-store/
+
+# Local runtime caches, including NBB refresh data
+/.cache/

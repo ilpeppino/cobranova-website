@@ -64,6 +64,30 @@ export const approvedCatchCalibration = {
   },
 } satisfies { name: string; settings: LegacyCatchConfiguration };
 
+export const finalPilotCatchCalibration = {
+  name: "Cinematic Catch — Final Pilot 03",
+  settings: { ...approvedCatchCalibration.settings, handoff: 0.65, duration: 3 },
+  video: { ...catchHandoffDefaults, entryFrame: 26, exitFrame: 96, cutOffset: 0, mediaX: 0, mediaY: 0, mediaScale: 1 },
+  titles: { ...catchTitleDefaults, incomingStart: 0.86 },
+} satisfies {
+  name: string;
+  settings: LegacyCatchConfiguration;
+  video: CatchHandoffSettings;
+  titles: CatchTitleSettings;
+};
+
+export const finalPilot04CatchCalibration = {
+  name: "Cinematic Catch — Final Pilot 04",
+  settings: { ...approvedCatchCalibration.settings, handoff: 0.85, duration: 3 },
+  video: { ...catchHandoffDefaults, entryFrame: 26, exitFrame: 96, cutOffset: -0.07, mediaX: 0, mediaY: 0, mediaScale: 1 },
+  titles: { ...catchTitleDefaults, incomingStart: 0.86 },
+} satisfies {
+  name: string;
+  settings: LegacyCatchConfiguration;
+  video: CatchHandoffSettings;
+  titles: CatchTitleSettings;
+};
+
 export function encodeCatchConfiguration(settings: CatchConfiguration) {
   return JSON.stringify({ format: catchFormat, version: 2, settings }, null, 2);
 }

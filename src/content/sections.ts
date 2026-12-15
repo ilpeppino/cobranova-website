@@ -1,3 +1,5 @@
+import { coachMessages } from "./coaches/messages";
+import { sponsorMessages } from "@/data/sponsor-messages";
 import type { Locale, Section } from "@/i18n/routes";
 
 interface SectionContent {
@@ -26,11 +28,8 @@ export const content = {
     },
     coaches: {
       title: "Coaches",
-      summary: "Good coaching gives every player a clear next step.",
-      topics: [
-        { title: "On the court", text: "Sample practice plans combine individual drills, small-sided games and time for players to reflect on their decisions." },
-        { title: "Coach development", text: "The proposed programme pairs newer coaches with experienced peers to share session plans, observe practices and discuss feedback." },
-      ],
+      summary: coachMessages("en").summary,
+      topics: [],
     },
     news: {
       title: "Club News",
@@ -41,12 +40,9 @@ export const content = {
       ],
     },
     sponsors: {
-      title: "Sponsors",
-      summary: "Explore how future partners could support basketball and the club community.",
-      topics: [
-        { title: "Youth development", text: "A future partnership could help fund shared training equipment and coach education." },
-        { title: "Community events", text: "Partners could support open practices or introductory sessions that make it easier for families to try basketball." },
-      ],
+      title: sponsorMessages("en").title,
+      summary: sponsorMessages("en").summary,
+      topics: [],
     },
     history: {
       title: "Club History",
@@ -84,11 +80,8 @@ export const content = {
     },
     coaches: {
       title: "Trainers",
-      summary: "Een goede trainer helpt elke speler de volgende stap te zetten.",
-      topics: [
-        { title: "Op het veld", text: "De voorbeeldtrainingen combineren individuele oefeningen, partijvormen en tijd om samen terug te kijken op keuzes in het spel." },
-        { title: "Trainersontwikkeling", text: "In het voorgestelde programma delen beginnende en ervaren trainers hun trainingsplannen, kijken ze bij elkaar mee en bespreken ze feedback." },
-      ],
+      summary: coachMessages("nl").summary,
+      topics: [],
     },
     news: {
       title: "Clubnieuws",
@@ -99,12 +92,9 @@ export const content = {
       ],
     },
     sponsors: {
-      title: "Sponsoren",
-      summary: "Ontdek hoe toekomstige partners basketbal en de clubgemeenschap kunnen ondersteunen.",
-      topics: [
-        { title: "Jeugdontwikkeling", text: "Een toekomstig partnerschap kan bijdragen aan gedeeld trainingsmateriaal en opleidingen voor trainers." },
-        { title: "Clubactiviteiten", text: "Partners kunnen open trainingen of kennismakingslessen steunen, zodat gezinnen basketbal kunnen uitproberen." },
-      ],
+      title: sponsorMessages("nl").title,
+      summary: sponsorMessages("nl").summary,
+      topics: [],
     },
     history: {
       title: "Clubgeschiedenis",

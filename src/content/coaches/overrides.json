@@ -1,0 +1,16 @@
+{
+  "giuseppe-tempone": {
+    "name": "Giuseppe Tempone",
+    "preferredName": "Peppe",
+    "roles": ["Coach"],
+    "teams": ["V14-1"],
+    "emails": [],
+    "profileUrl": "https://cobranova.nl/coaches/giuseppe-tempone/",
+    "confirmation": "Giuseppe Tempone confirmed his name, preferred name, role and current team for milestone 0.6B. The source inbox is tied to the former X12-1 assignment.",
+    "portrait": {
+      "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Giuseppe-zw-1.jpg",
+      "localPath": "/images/coaches/giuseppe-tempone.webp",
+      "permission": "Giuseppe Tempone approved use of his published portrait in this prototype."
+    }
+  }
+}

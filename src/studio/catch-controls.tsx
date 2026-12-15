@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import { catchMotionControls, catchMotionDefaults, catchTitleControls, catchTitleDefaults, cinematicDefaults, type CatchMotionField } from "@/config/cinematic";
-import { readCatchReference } from "@/cinematic/catch-reference-frame";
-import { catchHandoffDefaults } from "@/config/catch-handoff";
+import { readCatchMediaGeometry, readCatchReference } from "@/cinematic/catch-reference-frame";
+import { catchCut, catchHandoffDefaults } from "@/config/catch-handoff";
 import { useCinematic, type CatchPreviewRequest } from "@/state/cinematic";
-import { approvedCatchCalibration, decodeCatchConfiguration, downloadConfiguration, encodeCatchConfiguration, type CatchConfiguration } from "./configuration";
+import { approvedCatchCalibration, decodeCatchConfiguration, downloadConfiguration, encodeCatchConfiguration, finalPilot04CatchCalibration, finalPilotCatchCalibration, type CatchConfiguration } from "./configuration";
 import { CatchHandoffControls } from "./catch-handoff-controls";
 import type { StudioCopy } from "./messages";
 import styles from "./studio.module.css";
@@ -81,6 +81,7 @@ export function CatchControls({ copy, pilotAvailable, onPreview, children }: {
       transition: { ...state.catchMotion, duration: state.settings.transition, titles: state.catchTitles, video: state.catchHandoff },
       decoder: state.catchDecoder,
       appearance: state.ballAppearance,
+      mediaRendering: readCatchMediaGeometry(catchCut(state.catchMotion.handoff, state.catchHandoff.cutOffset), state.catchHandoff.mediaScale),
     }, null, 2), "cobranova-catch-reference.json");
     setNotice(copy.referenceExported);
   }
@@ -145,6 +146,16 @@ export function CatchControls({ copy, pilotAvailable, onPreview, children }: {
           const { duration, ...motion } = approvedCatchCalibration.settings;
           apply(motion, duration);
         }}>{approvedCatchCalibration.name}</button>
+        <button type="button" onClick={() => {
+          const { duration, ...motion } = finalPilotCatchCalibration.settings;
+          apply(motion, duration);
+          useCinematic.setState({ catchHandoff: finalPilotCatchCalibration.video, catchTitles: finalPilotCatchCalibration.titles });
+        }}>{finalPilotCatchCalibration.name}</button>
+        <button type="button" onClick={() => {
+          const { duration, ...motion } = finalPilot04CatchCalibration.settings;
+          apply(motion, duration);
+          useCinematic.setState({ catchHandoff: finalPilot04CatchCalibration.video, catchTitles: finalPilot04CatchCalibration.titles });
+        }}>{finalPilot04CatchCalibration.name}</button>
         <button type="button" onClick={() => {
           apply(catchMotionDefaults, cinematicDefaults.transition);
           useCinematic.setState({ catchTitles: catchTitleDefaults, catchHandoff: catchHandoffDefaults });

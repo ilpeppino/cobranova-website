@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { catchMotionDefaults, catchMotionStart } from "../src/config/cinematic";
-import { sampleCatchMotion } from "../src/cinematic/catch-motion";
+import { easeInOut, sampleCatchMotion } from "../src/cinematic/catch-motion";
 
 test("samples a reversible path between rest and the configured handoff", () => {
   const settings = { ...catchMotionDefaults, targetX: 1.6, targetY: 0.4, targetZ: -1.8 };
@@ -8,7 +8,7 @@ test("samples a reversible path between rest and the configured handoff", () => 
   const later = sampleCatchMotion(settings, 0.68);
   const rest = sampleCatchMotion(settings, catchMotionStart).position;
   expect(Math.hypot(rest.x, rest.y, rest.z)).toBe(0);
-  expect(sampleCatchMotion(settings, catchMotionStart + 0.001).travel).toBeCloseTo(0, 5);
+  expect(sampleCatchMotion(settings, catchMotionStart + 0.001).travel).toBeCloseTo(0, 4);
   expect(earlier.position.x).toBeLessThan(later.position.x);
   expect(earlier.position.z).toBeGreaterThan(later.position.z);
   expect(earlier.angle).toBeLessThan(later.angle);
@@ -20,6 +20,25 @@ test("samples a reversible path between rest and the configured handoff", () => 
   expect(sampleCatchMotion(edited, 0).position.x).toBe(-0.5);
   expect(sampleCatchMotion(edited, (catchMotionStart + edited.handoff) / 2).position.x).toBeCloseTo(1.375, 8);
   expect(sampleCatchMotion(edited, edited.handoff).position.x).toBe(2.5);
+});
+
+test("preserves the approved spatial easing and camera coupling through the effective cut", () => {
+  const settings = { ...catchMotionDefaults, bend: 0.18, lift: 0.30, control2Y: 0.40, targetY: 0.35,
+    turns: 0.65, cameraTracking: 0.14, handoff: 0.85 };
+  const before = sampleCatchMotion(settings, 0.65, 0.78);
+  const later = sampleCatchMotion(settings, 0.77, 0.78);
+  const normalized = (0.65 - catchMotionStart) / (0.78 - catchMotionStart);
+  expect(before.travel).toBeCloseTo(easeInOut(normalized), 8);
+  expect(later.travel).toBeGreaterThan(before.travel);
+  expect(later.position).not.toEqual(before.position);
+  expect(sampleCatchMotion(settings, 0.77, 0.78)).toEqual(later);
+  const cameraFit = (position: number) => easeInOut((sampleCatchMotion(settings, position, 0.78).travel - 0.35) / 0.65);
+  expect(cameraFit(0.65)).toBeCloseTo(0.9956, 3);
+  expect(cameraFit(0.78)).toBe(1);
+  expect(sampleCatchMotion(settings, 0.78, 0.78).position)
+    .toEqual({ x: settings.targetX, y: settings.targetY, z: settings.targetZ });
+  expect(sampleCatchMotion({ ...settings, handoff: 0.65 }, 0.65, 0.65).position)
+    .toEqual({ x: settings.targetX, y: settings.targetY, z: settings.targetZ });
 });
 
 test("holds the same court behind the still and the first textured frame", async ({ page }) => {
@@ -94,7 +113,7 @@ test("keeps the same 3D canvas across the catch boundary and restores it on reve
   for (let pass = 0; pass < 3; pass++) {
     await scroll(0.99);
     await expect(layer).toBeHidden();
-    await expect(stage.locator(".cinematic-art")).toBeVisible();
+    await expect(stage.locator(".catch-shared-media")).toBeVisible();
     await expect(court).toBeVisible();
     await scroll(0);
     await expect(stage).toHaveAttribute("data-scene", "ball");

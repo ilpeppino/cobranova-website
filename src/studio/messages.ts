@@ -43,6 +43,7 @@ const en = {
       renderer: "Active renderer", time: "Displayed video frame", playhead: "Video currentTime (s)", duration: "Video duration (s)",
       readiness: "Video readiness", rendition: "Video rendition", ball: "Real-time ball visible", media: "Catch media visible",
       poster: "Possession still", plate: "Anticipation plate", yes: "Yes", no: "No",
+      apertureDebug: "Show media aperture outline",
       phases: { loading: "Loading", seeking: "Seeking", ready: "Ready", failed: "Failed" },
       renditions: { desktop: "Desktop", mobile: "Mobile" },
       fields: {
@@ -82,6 +83,10 @@ const en = {
   videoDuration: "Video duration",
   videoPosition: "Playback position",
   videoState: "Video state",
+  catchPlateRect: "Catch plate computed rectangle",
+  catchVideoRect: "Catch video computed rectangle",
+  catchFrameRect: "Shared media frame rectangle",
+  catchMediaScale: "Effective / configured catch media scale",
   activeFallback: "Active fallback",
   video: {
     desktop: "Desktop", mobile: "Mobile", loading: "Loading", seeking: "Seeking",
@@ -187,6 +192,7 @@ const nl: typeof en = {
       renderer: "Actieve weergave", time: "Getoond videobeeld", playhead: "Videopositie (s)", duration: "Videoduur (s)",
       readiness: "Videostatus", rendition: "Videoversie", ball: "Realtime bal zichtbaar", media: "Vangstmedia zichtbaar",
       poster: "Stilstaand beeld van balbezit", plate: "Voorbereidingsbeeld", yes: "Ja", no: "Nee",
+      apertureDebug: "Toon kaderlijn van media",
       phases: { loading: "Laden", seeking: "Zoeken", ready: "Gereed", failed: "Mislukt" },
       renditions: { desktop: "Desktop", mobile: "Mobiel" },
       fields: {
@@ -226,6 +232,10 @@ const nl: typeof en = {
   videoDuration: "Videoduur",
   videoPosition: "Afspeelpositie",
   videoState: "Videostatus",
+  catchPlateRect: "Berekend kader voorbereidingsbeeld",
+  catchVideoRect: "Berekend kader vangvideo",
+  catchFrameRect: "Gedeeld mediakader",
+  catchMediaScale: "Effectieve / ingestelde schaal vangmedia",
   activeFallback: "Actieve vervangende weergave",
   video: {
     desktop: "Desktop", mobile: "Mobiel", loading: "Laden", seeking: "Zoeken",

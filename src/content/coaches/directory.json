@@ -1,0 +1,1208 @@
+{
+  "version": 1,
+  "extractedAt": "2026-12-14T19:25:55+00:00",
+  "sourceUrl": "https://cobranova.nl/coaches-en-bestuur/",
+  "recordCount": 42,
+  "missingFields": {
+    "name": 0,
+    "roles": 0,
+    "teams": 7,
+    "emails": 0,
+    "biography": 42,
+    "profileUrls": 0
+  },
+  "portraits": {
+    "approved": 1,
+    "placeholder": 18,
+    "missing": 0,
+    "permission-unconfirmed": 23
+  },
+  "coverage": {
+    "directoryPages": [
+      {
+        "url": "https://cobranova.nl/coaches-en-bestuur/",
+        "records": 9
+      },
+      {
+        "url": "https://cobranova.nl/coaches-en-bestuur/page/2/",
+        "records": 9
+      },
+      {
+        "url": "https://cobranova.nl/coaches-en-bestuur/page/3/",
+        "records": 9
+      },
+      {
+        "url": "https://cobranova.nl/coaches-en-bestuur/page/4/",
+        "records": 9
+      },
+      {
+        "url": "https://cobranova.nl/coaches-en-bestuur/page/5/",
+        "records": 6
+      }
+    ],
+    "dynamicPages": [
+      {
+        "page": 1,
+        "records": 9,
+        "maximum": 5
+      },
+      {
+        "page": 2,
+        "records": 9,
+        "maximum": 5
+      },
+      {
+        "page": 3,
+        "records": 9,
+        "maximum": 5
+      },
+      {
+        "page": 4,
+        "records": 9,
+        "maximum": 5
+      },
+      {
+        "page": 5,
+        "records": 6,
+        "maximum": 5
+      }
+    ],
+    "filters": [
+      {
+        "url": "https://cobranova.nl/coaches-en-bestuur/?coach_name=Abel+Streefland",
+        "recordsOnFirstPage": 1,
+        "pages": 1,
+        "matchesAjax": true
+      },
+      {
+        "url": "https://cobranova.nl/coaches-en-bestuur/?coach_role=tc",
+        "recordsOnFirstPage": 5,
+        "pages": 1,
+        "matchesAjax": true
+      },
+      {
+        "url": "https://cobranova.nl/coaches-en-bestuur/?coach_team=v14-1",
+        "recordsOnFirstPage": 1,
+        "pages": 1,
+        "matchesAjax": true
+      }
+    ],
+    "profileSitemaps": [
+      {
+        "url": "https://cobranova.nl/wp-sitemap-posts-coaches-1.xml",
+        "profiles": 42
+      }
+    ],
+    "profilesChecked": 42,
+    "inaccessible": [],
+    "discrepancies": [],
+    "filterOptions": {
+      "coach_role": {
+        "assistent-coach": "Assistent coach",
+        "bestuur": "Bestuur",
+        "coach": "Coach",
+        "ledenadministratie": "Ledenadministratie",
+        "penningmeester": "Penningmeester",
+        "secretaris": "Secretaris",
+        "tc": "TC",
+        "trainer": "Trainer",
+        "vacature": "Vacature",
+        "vertrouwenspersoon": "vertrouwenspersoon",
+        "voorzitter": "Voorzitter"
+      },
+      "coach_team": {
+        "geen": "Geen",
+        "mse-rec": "Mannen Recreanten",
+        "mse1": "Mannen Senioren 1",
+        "mse2": "Mannen Senioren 2",
+        "mse3": "Mannen Senioren 3",
+        "mannen-senioren-4": "Mannen Senioren 4",
+        "m20-1": "Mannen Senioren U20-1",
+        "m22-1": "Mannen Senioren U22-1",
+        "m22-1-2": "Mannen Senioren U22-1",
+        "m22-2": "Mannen Senioren U22-2",
+        "m16-1": "Mannen U16-1",
+        "m16-2": "Mannen U16-2",
+        "m16-3": "Mannen U16-3",
+        "m18-1": "Mannen U18-1",
+        "m18-2": "Mannen U18-2",
+        "m18-3": "Mannen U18-3",
+        "v12-1": "Meisjes U12-1",
+        "v14-1": "Meisjes U14-1",
+        "v14-2": "Meisjes U14-2",
+        "v16-1": "Meisjes U16-1",
+        "v16-2": "Meisjes U16-2",
+        "v18-1": "Meisjes U18-1",
+        "v18-2": "Meisjes U18-2",
+        "v20-1": "Meisjes U20-1",
+        "v22-1": "Meisjes U22-1",
+        "x10-1": "Mix U10-1",
+        "x12-1": "Mix U12-1",
+        "x12-2": "Mix U12-2",
+        "x12-3": "Mix U12-3",
+        "x14-1": "Mix U14-1",
+        "x14-2": "Mix U14-2",
+        "mix-u14-3": "Mix U14-3",
+        "peanuts": "Peanuts",
+        "vse-rec": "Vrouwen Recreanten",
+        "vse-1": "Vrouwen Senioren 1",
+        "vse-2": "Vrouwen Senioren 2"
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "abel-streefland",
+      "name": "Abel Streefland",
+      "roles": [
+        "Assistent coach"
+      ],
+      "teams": [
+        "M22-1"
+      ],
+      "emails": [
+        "m22-1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/abel-streefland/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/themes/cobranova/sources/images/cnlzwr.png",
+        "status": "placeholder",
+        "localPath": null
+      }
+    },
+    {
+      "id": "andre-damschroeder",
+      "name": "Andre Damschroeder",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "X12-2"
+      ],
+      "emails": [
+        "x12-2@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/andre-damschroeder/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-29-at-19.52.31-5-768x1024.jpeg",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "arthur-de-lange",
+      "name": "Arthur de Lange",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "M18-3"
+      ],
+      "emails": [
+        "m18-3@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/arthur-de-lange/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Arthur-zw-1.jpg",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "bart-du-chatenier",
+      "name": "Bart du Chatenier",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "X12-2"
+      ],
+      "emails": [
+        "x12-2@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/bart-du-chatenier/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-26-at-10.26.52-1-691x1024.jpeg",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "brian-winter",
+      "name": "Brian Winter",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "V14-1"
+      ],
+      "emails": [
+        "v14-1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/brian-winter/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Brian-zw-773x1024.jpg",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "casper-persijn",
+      "name": "Casper Persijn",
+      "roles": [
+        "Assistent coach"
+      ],
+      "teams": [
+        "M16-1"
+      ],
+      "emails": [
+        "m16-1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/casper-persijn/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Casper-zw.jpg",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "ching-tang",
+      "name": "Ching Tang",
+      "roles": [
+        "TC",
+        "Trainer"
+      ],
+      "teams": [],
+      "emails": [
+        "tc@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/ching-tang/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2025/09/ching.png",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "christiaan-bercz",
+      "name": "Christiaan Bercz",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "X14-1"
+      ],
+      "emails": [
+        "x14-1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/christiaan-bercz/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/christian.png",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "clarence-alvares",
+      "name": "Clarence Alvares",
+      "roles": [
+        "Coach",
+        "TC"
+      ],
+      "teams": [
+        "VSE-2"
+      ],
+      "emails": [
+        "vse2@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/clarence-alvares/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Clarence-zw.jpg",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "david-verhage",
+      "name": "David Verhage",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "V18-1",
+        "V22-1"
+      ],
+      "emails": [
+        "v22-1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/2/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/david-verhage/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/dave.png",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "dennis-oostveen",
+      "name": "Dennis Oostveen",
+      "roles": [
+        "Coach",
+        "Trainer"
+      ],
+      "teams": [
+        "V16-1",
+        "V16-2"
+      ],
+      "emails": [
+        "v16-2@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/2/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/dennis-oostveen/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Dennis-zw-1024x683.jpg",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "dragos-moinescu",
+      "name": "Dragos Moinescu",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "M16-2"
+      ],
+      "emails": [
+        "m16-2@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/2/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/dragos-moinescu/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/dragos.png",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "eelco-koolhaas",
+      "name": "Eelco Koolhaas",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "M18-2"
+      ],
+      "emails": [
+        "m18-2@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/2/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/shahbaz-haider/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/eelco.png",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "eleni-giannakopoulou",
+      "name": "Eleni Giannakopoulou",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "V12-1"
+      ],
+      "emails": [
+        "v12-1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/2/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/eleni-giannakopoulou/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/themes/cobranova/sources/images/cnlzwr.png",
+        "status": "placeholder",
+        "localPath": null
+      }
+    },
+    {
+      "id": "faadiel-sterris",
+      "name": "Faadiel Sterris",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "X14-1"
+      ],
+      "emails": [
+        "x14-1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/2/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/fhadiel-sterris/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Faadiel-zw.jpg",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "florine-hoekstra",
+      "name": "Florine Hoekstra",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "V16-1"
+      ],
+      "emails": [
+        "v16-1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/2/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/florine-hoekstra/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/themes/cobranova/sources/images/cnlzwr.png",
+        "status": "placeholder",
+        "localPath": null
+      }
+    },
+    {
+      "id": "giel-deelen",
+      "name": "Giel Deelen",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "MSE-2"
+      ],
+      "emails": [
+        "mse2@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/2/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/giel-deelen/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/themes/cobranova/sources/images/cnlzwr.png",
+        "status": "placeholder",
+        "localPath": null
+      }
+    },
+    {
+      "id": "giuseppe-tempone",
+      "name": "Giuseppe Tempone",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "X12-1"
+      ],
+      "emails": [
+        "x12-1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/2/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/giuseppe-tempone/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Giuseppe-zw-1.jpg",
+        "status": "approved",
+        "localPath": "/images/coaches/giuseppe-tempone.webp",
+        "originalUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Giuseppe-zw-1.jpg",
+        "permission": "Giuseppe Tempone approved use of his published portrait in this prototype."
+      }
+    },
+    {
+      "id": "hidde-brouwer",
+      "name": "Hidde Brouwer",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "M22-1"
+      ],
+      "emails": [
+        "m22-1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/3/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/hidde-brouwer/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/themes/cobranova/sources/images/cnlzwr.png",
+        "status": "placeholder",
+        "localPath": null
+      }
+    },
+    {
+      "id": "iris-van-schijndel",
+      "name": "Iris van Schijndel",
+      "roles": [
+        "Assistent coach",
+        "TC"
+      ],
+      "teams": [
+        "V22-1"
+      ],
+      "emails": [
+        "v22-1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/3/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/iris-van-schijndel/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-26-at-10.27.13.jpeg",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "ismail-alan",
+      "name": "Ismail Alan",
+      "roles": [
+        "Assistent coach"
+      ],
+      "teams": [
+        "X12-1"
+      ],
+      "emails": [
+        "x12-1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/3/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/ismail-alan/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/themes/cobranova/sources/images/cnlzwr.png",
+        "status": "placeholder",
+        "localPath": null
+      }
+    },
+    {
+      "id": "jeannette-pannekoek",
+      "name": "Jeannette Pannekoek",
+      "roles": [
+        "Ledenadministratie"
+      ],
+      "teams": [],
+      "emails": [
+        "ledenadministratie@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/3/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/jeannette-pannekoek/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/themes/cobranova/sources/images/cnlzwr.png",
+        "status": "placeholder",
+        "localPath": null
+      }
+    },
+    {
+      "id": "juris-guevarra",
+      "name": "Juris Guevarra",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "X12-3"
+      ],
+      "emails": [
+        "x12-3@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/3/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/juris-guevarra/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/themes/cobranova/sources/images/cnlzwr.png",
+        "status": "placeholder",
+        "localPath": null
+      }
+    },
+    {
+      "id": "kirsten-alberts-van-gelderen",
+      "name": "Kirsten Alberts-van Gelderen",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "X14-2"
+      ],
+      "emails": [
+        "x14-2@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/3/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/kirsten-alberts-van-gelderen/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/themes/cobranova/sources/images/cnlzwr.png",
+        "status": "placeholder",
+        "localPath": null
+      }
+    },
+    {
+      "id": "laurens-niens",
+      "name": "Laurens Niens",
+      "roles": [
+        "Assistent coach"
+      ],
+      "teams": [
+        "Peanuts"
+      ],
+      "emails": [
+        "peanuts@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/3/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/laurens-niens/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/themes/cobranova/sources/images/cnlzwr.png",
+        "status": "placeholder",
+        "localPath": null
+      }
+    },
+    {
+      "id": "linde-plukaard",
+      "name": "Linde Plukaard",
+      "roles": [
+        "vertrouwenspersoon"
+      ],
+      "teams": [],
+      "emails": [
+        "vertrouwenspersoon2@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/3/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/linde-plukaard/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2026/02/linde-1024x683.png",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "lucien-van-den-akker",
+      "name": "Lucien van den Akker",
+      "roles": [
+        "Assistent coach"
+      ],
+      "teams": [
+        "X10-1"
+      ],
+      "emails": [
+        "x10-1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/3/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/lucien-van-den-akker/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/themes/cobranova/sources/images/cnlzwr.png",
+        "status": "placeholder",
+        "localPath": null
+      }
+    },
+    {
+      "id": "mascha-pieterse",
+      "name": "Mascha Pieterse",
+      "roles": [
+        "Coach",
+        "TC"
+      ],
+      "teams": [
+        "M16-1"
+      ],
+      "emails": [
+        "m16-1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/4/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/mascha-pieterse/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Mascha-zw-scaled-1-768x1024.jpg",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "maurits-hartman",
+      "name": "Maurits Hartman",
+      "roles": [
+        "Assistent coach"
+      ],
+      "teams": [
+        "X10-1"
+      ],
+      "emails": [
+        "x10-1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/4/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/maurits-hartman/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/themes/cobranova/sources/images/cnlzwr.png",
+        "status": "placeholder",
+        "localPath": null
+      }
+    },
+    {
+      "id": "nemanja-milosevic",
+      "name": "Nemanja Milosevic",
+      "roles": [
+        "Assistent coach"
+      ],
+      "teams": [
+        "X12-1"
+      ],
+      "emails": [
+        "x12-1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/4/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/nemanja-milosevic/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/themes/cobranova/sources/images/cnlzwr.png",
+        "status": "placeholder",
+        "localPath": null
+      }
+    },
+    {
+      "id": "pavle-latinovic",
+      "name": "Pavle Latinovic",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "VSE-1"
+      ],
+      "emails": [
+        "vse1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/4/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/pavle/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-26-at-11.35.42.jpeg",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "peter-bracht",
+      "name": "Peter Bracht",
+      "roles": [
+        "Assistent coach"
+      ],
+      "teams": [
+        "V18-1"
+      ],
+      "emails": [
+        "v18-1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/4/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/peter-bracht/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-12-01-at-14.31.59.jpeg",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "rishi-djairam",
+      "name": "Rishi Djairam",
+      "roles": [
+        "Bestuur",
+        "Coach",
+        "Penningmeester",
+        "TC"
+      ],
+      "teams": [
+        "M18-1"
+      ],
+      "emails": [
+        "mse2@cobranova.nl",
+        "penningmeester@cobranova.nl",
+        "tc@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/4/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/rishi-djairam/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/Rishi-zw-1024x1024.jpg",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "samantha-benito",
+      "name": "Samantha Benito",
+      "roles": [
+        "Assistent coach"
+      ],
+      "teams": [
+        "V16-1"
+      ],
+      "emails": [
+        "v16-1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/4/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/samantha-benito/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/themes/cobranova/sources/images/cnlzwr.png",
+        "status": "placeholder",
+        "localPath": null
+      }
+    },
+    {
+      "id": "sanaz-khabaz",
+      "name": "Sanaz Khabaz",
+      "roles": [
+        "Bestuur",
+        "Secretaris"
+      ],
+      "teams": [],
+      "emails": [
+        "secretaris@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/4/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/sanaz-khabaz/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/themes/cobranova/sources/images/cnlzwr.png",
+        "status": "placeholder",
+        "localPath": null
+      }
+    },
+    {
+      "id": "sandy-asby",
+      "name": "Sandy Asby",
+      "roles": [
+        "Ledenadministratie"
+      ],
+      "teams": [],
+      "emails": [
+        "taken@cobranova.nl",
+        "ledenadministratie@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/4/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/sandy-asby/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2025/09/sandy.png",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "sayna-azad",
+      "name": "Sayna Azad",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "MSE-1"
+      ],
+      "emails": [
+        "mse1@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/5/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/sayna-azad/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-26-at-08.57.20-1024x1024.jpeg",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "serkan-erten",
+      "name": "Serkan Erten",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "X14-3"
+      ],
+      "emails": [
+        "x14-3@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/5/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/serkan-erten/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/themes/cobranova/sources/images/cnlzwr.png",
+        "status": "placeholder",
+        "localPath": null
+      }
+    },
+    {
+      "id": "swayambhu-djwalapersad",
+      "name": "Swayambhu Djwalapersad",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "Peanuts"
+      ],
+      "emails": [
+        "peanuts@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/5/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/swayambhu-djwalapersad/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/themes/cobranova/sources/images/cnlzwr.png",
+        "status": "placeholder",
+        "localPath": null
+      }
+    },
+    {
+      "id": "thijs-van-schijndel",
+      "name": "Thijs van Schijndel",
+      "roles": [
+        "Bestuur",
+        "Voorzitter"
+      ],
+      "teams": [],
+      "emails": [
+        "voorzitter@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/5/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/thijs-van-schijndel/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-26-at-16.02.21.jpeg",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    },
+    {
+      "id": "tristan-van-leeuwen",
+      "name": "Tristan van Leeuwen",
+      "roles": [
+        "Coach"
+      ],
+      "teams": [
+        "MSE-4"
+      ],
+      "emails": [
+        "mse4@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/5/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/tristan-van-leeuwen/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/themes/cobranova/sources/images/cnlzwr.png",
+        "status": "placeholder",
+        "localPath": null
+      }
+    },
+    {
+      "id": "wendy-shutz",
+      "name": "Wendy Shutz",
+      "roles": [
+        "vertrouwenspersoon"
+      ],
+      "teams": [],
+      "emails": [
+        "vertrouwenspersoon@cobranova.nl"
+      ],
+      "directoryUrls": [
+        "https://cobranova.nl/coaches-en-bestuur/page/5/"
+      ],
+      "profileUrls": [
+        "https://cobranova.nl/coaches/wendy-shutz/"
+      ],
+      "biography": null,
+      "portrait": {
+        "sourceUrl": "https://cobranova.nl/wp-content/uploads/2024/12/WhatsApp-Image-2024-12-01-at-13.30.27-819x1024.jpeg",
+        "status": "permission-unconfirmed",
+        "localPath": null
+      }
+    }
+  ]
+}

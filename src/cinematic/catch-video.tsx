@@ -7,10 +7,13 @@ import { useCinematic, type CatchDecoder } from "@/state/cinematic";
 import { sceneAssets, type VideoMedia } from "./assets";
 import { useVideoRendition } from "./video-scene";
 
-function CatchDecoderVideo({ media, rendition, hidden, description }: {
+function CatchDecoderVideo({ media, anticipation, rendition, hidden, active, finalFallback, description }: {
   media: VideoMedia;
+  anticipation: string;
   rendition: "desktop" | "mobile";
   hidden: boolean;
+  active: boolean;
+  finalFallback: boolean;
   description: string;
 }) {
   const element = useRef<HTMLVideoElement>(null);
@@ -139,19 +142,20 @@ function CatchDecoderVideo({ media, rendition, hidden, description }: {
   }, [source, rendition, fps]);
 
   const presenting = decoder?.owns === true;
+  const failed = decoder?.phase === "failed";
   return (
-    <div className="cinematic-video catch-video-frame" data-rendition={rendition} data-presenting={presenting}
-      role="img" aria-label={description}>
-      {decoder?.phase === "failed" && (
-        <Image src={posterFailed ? sceneAssets.player.fallback.src : media.poster}
-          alt="" fill sizes="100vw" unoptimized onError={() => setPosterFailed(true)} />
-      )}
-      <video ref={element} muted playsInline preload="auto" aria-hidden="true" />
+    <div className="catch-reference catch-media catch-shared-media" data-active={active}
+      data-presenting={presenting} data-rendition={rendition} role="img" aria-label={description}>
+      <div className="catch-reference-frame catch-shared-frame">
+        <Image className="catch-plate-image" src={finalFallback && failed ? (posterFailed ? sceneAssets.player.fallback.src : media.poster) : anticipation}
+          alt="" fill sizes="100vw" unoptimized loading="eager" onError={() => setPosterFailed(true)} />
+        <video className="catch-video-image" ref={element} muted playsInline preload="auto" aria-hidden="true" />
+      </div>
     </div>
   );
 }
 
-export function CatchVideo(props: { media: VideoMedia; hidden: boolean; description: string }) {
+export function CatchVideo(props: { media: VideoMedia; anticipation: string; hidden: boolean; active: boolean; finalFallback: boolean; description: string }) {
   const rendition = useVideoRendition();
   return <CatchDecoderVideo key={rendition} rendition={rendition} {...props} />;
 }

@@ -18,6 +18,7 @@ export function CatchHandoffControls({ copy, onPreview, disabled }: {
   const position = useCinematic((state) => Math.min(1, state.scenePosition));
   const active = useCinematic((state) => state.scene === "ball" || state.scene === "player");
   const ballReady = useCinematic((state) => state.ballReady);
+  const apertureDebug = useCinematic((state) => state.debugCatchAperture);
   const cut = catchCut(base, video.cutOffset);
   const frame = catchFrameAt(position, cut, video);
   const mediaVisible = active && position >= cut && (decoder?.owns === true || decoder?.phase === "failed");
@@ -61,6 +62,10 @@ export function CatchHandoffControls({ copy, onPreview, disabled }: {
           <button type="button" disabled={cannotStep || position < cut || frame <= video.entryFrame} onClick={() => stepFrame(-1)}>{labels.previous}</button>
           <button type="button" disabled={cannotStep || frame >= video.exitFrame} onClick={() => stepFrame(1)}>{labels.next}</button>
         </div>
+        <label className={styles.row}>{labels.apertureDebug}
+          <input type="checkbox" checked={apertureDebug}
+            onChange={(event) => useCinematic.setState({ debugCatchAperture: event.currentTarget.checked })} />
+        </label>
         <dl className={styles.metrics}>
           <div><dt>{copy.progress}</dt><dd>{position.toFixed(3)}</dd></div>
           <div><dt>{labels.actualCut}</dt><dd>{cut.toFixed(3)}</dd></div>

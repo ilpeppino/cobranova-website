@@ -12,6 +12,41 @@ The server-rendered shell composes the hub and information pages. CSS tokens def
 
 Language selection writes a first-party cookie for subsequent root requests. The sound toggle updates a separate Zustand visitor store backed by local storage. Rehydration starts after mount. The audio manager observes the saved mute setting independently of Studio settings.
 
+## Members portal
+
+The public shell and hub link to the localized members login. Portal navigation
+uses the same locale and language preference link as the public site. Returning
+from the portal uses the canonical home URL, which opens the hub.
+
+The login and authenticated routes share the public design tokens, supplied
+CobraNova logo and pilot photography. Portal CSS is scoped to its own pages and
+public entry controls. The dashboard renders server-side with responsive
+navigation, with small client components for field visibility and action
+feedback. It has no scroll-driven animation.
+
+The session module validates a signed HttpOnly cookie against an expiring
+in-memory server record. Server Actions check configuration, identity and
+resource permissions. The server-only repository projects fictional data for
+the authenticated account and checks permission again on updates. Enablement
+and cookie reads happen at request time. The protected route blocks until it
+resolves access and avoids prefetching private navigation. Anonymous visits
+and disabled demos return to login.
+
+The repository’s read and write operations are the seam for a future
+persistence adapter. Demo changes are scoped to one sign-in session. A new
+sign-in or a restart starts with the original fictional data. See
+[Members portal](MEMBERS-PORTAL.md) for role permissions, environment and
+production requirements.
+
+The [NBB Competition Centre](NBB-INTEGRATION.md) adds a server-only public-data
+integration beside the fictional repository. The protected coach route
+resolves a verified mapping before reading the NBB adapter. Fetching, schema
+validation, caching and team-level calculations run independently of portal
+session state. The cache is keyed by club, team and season, with a bundled
+verified snapshot and local last-known-good copy. The coach shell renders both
+the competition preview and the dedicated centre. The iCalendar handler
+checks the same coach/team permission and exports only matches within scope.
+
 ## Cinematic engine and Studio integration
 
 The first language choice and the home links on information pages send a one-time `#intro` intent to the localized home route. The home client consumes the fragment and restores the canonical URL. A returning visit through the root or a direct localized home URL opens the hub. On replay or first entry, the cinematic bundle is loaded on demand, with an accessible skip control also available during loading.

@@ -38,6 +38,7 @@ export default function Introduction({ copy, scenes, reducedMotion, onFinish }: 
   const ballReady = useCinematic((state) => state.ballReady);
   const inspection = useCinematic((state) => state.catchInspection);
   const clean = useCinematic((state) => state.catchClean);
+  const debugCatchAperture = useCinematic((state) => state.debugCatchAperture);
   const inFlight = useCinematic((state) => state.scenePosition > 0.001);
   const decoderFailed = useCinematic((state) => state.catchDecoder?.phase === "failed");
   const showMedia = useCinematic((state) => state.scenePosition >= catchCut(state.catchMotion.handoff, state.catchHandoff.cutOffset) &&
@@ -117,26 +118,19 @@ export default function Introduction({ copy, scenes, reducedMotion, onFinish }: 
       style={{ "--scene-count": introductionScenes.length } as CSSProperties}>
       <main id="main" ref={stage} className="cinematic-stage" tabIndex={-1} onKeyDown={handleKeys}
         data-scene={id} data-player={player} data-blur={blur} data-asset-status={status} data-catch-clean={clean || undefined}
+        data-catch-aperture-debug={debugCatchAperture || undefined}
         data-catch-renderer={catchEnabled && nearCatch ? showMedia ? decoderFailed ? "possession-poster" : "video" :
           ballReady ? "three" : "anticipation" : undefined}>
         <div className="ball-court-reference" data-active={id === "ball" || id === "player"} aria-hidden="true">
           <Image src={courtReference} alt="" fill sizes="100vw" unoptimized loading="eager" />
         </div>
         {catchVideo && nearCatch ? (
-          <div className="cinematic-art catch-media catch-video-layer" data-catch-flight={!showMedia} key="hybrid-catch">
-            <CatchVideo media={catchVideo} description={copy.scenes.player.visual} hidden={hidden} />
-          </div>
+          <CatchVideo key="hybrid-catch" media={catchVideo} anticipation={reference!} description={copy.scenes.player.visual}
+            hidden={hidden} active={showProof || showMedia} finalFallback={showMedia && decoderFailed} />
         ) : Visual && (
           <div className="cinematic-art" data-video={selected.media.kind === "video"} key={id}>
             {id !== "player" && <div className="cinematic-light" />}
             <Visual scene={id} description={sceneCopy.visual} selected={selected} reducedMotion={reducedMotion} paused={hidden} />
-          </div>
-        )}
-        {reference && (
-          <div className="catch-reference catch-media" data-active={showProof} aria-hidden="true">
-            <div className="catch-reference-frame">
-              <Image src={reference} alt="" fill sizes="100vw" unoptimized loading="eager" />
-            </div>
           </div>
         )}
         <div className="cinematic-ball-layer" data-active={showBall} data-linked={catchEnabled} aria-hidden={id !== "ball"}>

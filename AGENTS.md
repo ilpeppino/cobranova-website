@@ -290,8 +290,9 @@ Example routes:
 
 Preserve the equivalent page when switching languages.
 
-All content must be clearly marked as demonstration
-content until replaced by verified club information.
+Mark fictional content as demonstration content. Mark
+verified Coaches & Board records as club information
+shown in a website prototype.
 
 Do not invent real names, addresses, contact details,
 historical achievements or sponsor relationships.
@@ -513,6 +514,52 @@ Maintain:
 
 Record architectural decisions, limitations,
 implemented features and outstanding work.
+
+## 19A. Members portal proof of concept
+
+Cinematic development is paused during milestone 0.6A. Preserve the existing
+introduction, Three.js rendering, basketball trajectory, media handoff, Studio,
+assets and regression tests as the review baseline. Leave shooting, scoring
+and celebration animation work for a separately approved milestone.
+
+Keep the members portal within its own route and component boundaries. Reuse
+the public site’s design tokens, typography, logo and supplied
+pilot imagery. Review desktop and mobile screenshots alongside the homepage,
+then walk through each role manually before seeking board acceptance.
+
+Use fictional records and a server-only, explicitly enabled demo environment.
+Enforce role and resource authorization at the server read and write boundaries.
+Keep the proof of concept small. See [Members portal](docs/MEMBERS-PORTAL.md).
+
+## 19B. Official Coaches & Board and coach demo
+
+Refresh the public directory from the official CobraNova listing with
+`python3 scripts/import-coaches.py`. Preserve the source snapshot and keep
+confirmed corrections in `src/content/coaches/overrides.json`. Use published
+roles, assignments and club inboxes. Use a branded fallback for placeholder
+portraits or portraits awaiting reuse permission.
+
+Giuseppe Tempone (Peppe) confirmed Coach, V14-1 and prototype use of his
+published portrait. Keep the older X12-1 assignment and its inbox in source
+provenance. The personalized coach demo uses `coach@example.test` and is
+authorized only for the fictional V14-1 workspace. Keep other demo roles and
+all operational fixtures separate from the directory. Cinematic and Studio
+development remains paused for this milestone.
+
+## 19C. NBB Competition Centre
+
+Keep public NBB competition data in the separate server-side adapter and
+present it only after the existing coach and assigned-team authorization.
+The verified 2026–2027 demo scope is CobraNova club 44, team 631, with NBB
+competitions 4809 and 4547. Use the documented case-sensitive parameters and
+retain the source’s standings ranks, row order and points.
+
+Never turn a 0–0 placeholder into a completed result. Clearly distinguish
+refreshed, cached, synthetic and unavailable data. Keep attendance, training
+and other member demo records fictional. Use controlled fixtures for
+automated tests and a separate smoke check for real upstream access. See
+[NBB integration](docs/NBB-INTEGRATION.md). Cinematic and Studio development
+remains paused for the competition milestone.
 
 ## 20. Development workflow
 

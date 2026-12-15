@@ -38,6 +38,7 @@ interface CinematicState {
   catchDecoder: CatchDecoder | null;
   catchTitles: CatchTitleSettings;
   debugCatch: boolean;
+  debugCatchAperture: boolean;
   catchInspection: boolean;
   catchClean: "gutter" | "flush" | null;
   catchPreviewRequest: CatchPreviewRequest | null;
@@ -75,6 +76,7 @@ export const useCinematic = create<CinematicState>((set) => ({
   catchDecoder: null,
   catchTitles: catchTitleDefaults,
   debugCatch: false,
+  debugCatchAperture: false,
   catchInspection: false,
   catchClean: null,
   catchPreviewRequest: null,

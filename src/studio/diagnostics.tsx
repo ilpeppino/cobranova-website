@@ -6,13 +6,17 @@ import type { CinematicScene, PlayerVariant } from "@/config/cinematic";
 import { useCinematic } from "@/state/cinematic";
 import type { AssetInventory, InventoryAsset } from "./inventory";
 import type { StudioCopy } from "./messages";
+import { catchCut } from "@/config/catch-handoff";
+import { readCatchMediaGeometry } from "@/cinematic/catch-reference-frame";
 import styles from "./studio.module.css";
 
 function capture() {
-  const { scene, scrollProgress, transitionProgress, snapProgress, selectedPlayer, fps, webgl, quality, assetStatus, renderDpr, audioStatus, video } =
+  const { scene, scrollProgress, transitionProgress, snapProgress, selectedPlayer, fps, webgl, quality, assetStatus, renderDpr, audioStatus, video, catchMotion, catchHandoff } =
     useCinematic.getState();
+  const cut = catchCut(catchMotion.handoff, catchHandoff.cutOffset);
   return {
     scene, scrollProgress, transitionProgress: snapProgress ?? transitionProgress, selectedPlayer, fps, webgl, quality, assetStatus, renderDpr, audioStatus, video,
+    mediaRendering: readCatchMediaGeometry(cut, catchHandoff.mediaScale),
     viewport: `${window.innerWidth} × ${window.innerHeight}`,
     dpr: window.devicePixelRatio,
     reduced: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -74,6 +78,10 @@ export function Diagnostics({ copy, cinematic, inventory, players }: {
     [copy.videoPosition, seconds(video?.position)],
     [copy.videoState, video ? copy.video[video.state] : unknown],
     [copy.activeFallback, video?.fallback ? copy.video[video.fallback] : unknown],
+    [copy.catchPlateRect, sample.mediaRendering.anticipationPlate ? JSON.stringify(sample.mediaRendering.anticipationPlate) : unknown],
+    [copy.catchVideoRect, sample.mediaRendering.video ? JSON.stringify(sample.mediaRendering.video) : unknown],
+    [copy.catchFrameRect, sample.mediaRendering.frame ? JSON.stringify(sample.mediaRendering.frame) : unknown],
+    [copy.catchMediaScale, sample.mediaRendering.effectiveScale == null ? unknown : `${sample.mediaRendering.effectiveScale.toFixed(3)} / ${sample.mediaRendering.requestedScale.toFixed(3)}`],
     [copy.fps, sample.fps ?? unknown],
     [copy.webgl, copy.status[sample.webgl]],
     [copy.quality, copy.status[sample.quality]],

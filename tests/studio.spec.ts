@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { catchMotionDefaults } from "../src/config/cinematic";
 import { catchEntryBall, catchFrameAt, catchHandoffDefaults } from "../src/config/catch-handoff";
@@ -286,12 +286,12 @@ test("scrubs, plays and edits the physical catch without moving the page", async
   expect(crop!.y + crop!.height * catchPosterBall.y).toBeCloseTo(viewport!.y + viewport!.height * (1 - end.screen[1]) / 2, 0);
   await expect(stage(page)).toHaveAttribute("data-catch-renderer", "video");
   await inspect(0.79);
-  await expect(stage(page).locator(".cinematic-art")).toBeHidden();
-  await expect(stage(page).locator(".catch-reference-frame img")).toHaveAttribute("src", /-anticipation\.webp$/);
+  await expect(stage(page).locator(".catch-shared-media")).toHaveAttribute("data-presenting", "false");
+  await expect(stage(page).locator(".catch-plate-image")).toHaveAttribute("src", /-anticipation\.webp$/);
 
   await inspect(1);
   await expect(stage(page).locator(".cinematic-ball-layer")).toBeHidden();
-  await expect(stage(page).locator(".cinematic-art")).toBeVisible();
+  await expect(stage(page).locator(".catch-shared-media")).toBeVisible();
   expect(await inspect(0.45)).toEqual(midpoint);
   await panel.getByRole("button", { name: "Preview forward" }).click();
   await panel.getByRole("button", { name: "Pause preview" }).click();
@@ -323,6 +323,71 @@ test("scrubs, plays and edits the physical catch without moving the page", async
   await panel.getByRole("button", { name: "Return to scroll" }).click();
   await expect(panel.getByRole("button", { name: "Pause preview" })).toBeDisabled();
   expect(errors).toEqual([]);
+});
+
+test("applies Final Pilot 04 and preserves the approved ball composition through handoff", async ({ page }) => {
+  await page.goto("/en");
+  await page.getByRole("button", { name: "Replay introduction" }).click();
+  await page.getByRole("button", { name: "Open CobraNova Studio" }).click();
+  const panel = studio(page);
+  await section(panel, "Ball-to-catch transition");
+  await panel.getByRole("button", { name: "Cinematic Catch — Final Pilot 04" }).click();
+  await expect(panel.getByRole("button", { name: "Cinematic Catch — Final Pilot 03" })).toBeVisible();
+  await expect(panel.getByLabel("Handoff progress", { exact: true })).toHaveValue("0.85");
+  await expect(panel.getByLabel("Catch duration")).toHaveValue("3");
+  await expect(panel.getByLabel("Catch title begins appearing")).toHaveValue("0.86");
+  await expect(panel.getByLabel("Ball release and video reveal offset")).toHaveValue("-0.07");
+  const expected = JSON.parse(await readFile("docs/catch-handoff.final-pilot-04.json", "utf8"));
+  const download = page.waitForEvent("download");
+  await panel.getByRole("button", { name: "Export transition JSON" }).click();
+  expect(JSON.parse(await readFile((await (await download).path())!, "utf8"))).toEqual(expected);
+  await section(panel, "Video Handoff");
+  await expect(panel.getByLabel("Video entry time")).toHaveValue("26");
+  await expect(panel.getByLabel("Video exit time")).toHaveValue("96");
+  await expect(panel.getByLabel("Media alignment X")).toHaveValue("0");
+  await expect(panel.getByLabel("Media alignment Y")).toHaveValue("0");
+  await expect(panel.getByLabel("Media scale")).toHaveValue("1");
+
+  const canvas = stage(page).locator("canvas");
+  const progress = panel.getByLabel("Transition progress");
+  type Pose = { progress: number; ball: number[]; camera: number[]; screen: number[] };
+  async function inspect(value: number) {
+    await changeRange(progress, String(value));
+    await expect.poll(async () => JSON.parse(await canvas.getAttribute("data-catch-pose") ?? "{}").progress).toBe(value);
+    return JSON.parse(await canvas.getAttribute("data-catch-pose") ?? "{}") as Pose;
+  }
+
+  const early = await inspect(0.65);
+  const approach = await inspect(0.77);
+  expect(Math.hypot(...early.ball.map((coordinate, index) => coordinate - approach.ball[index]))).toBeGreaterThan(0.05);
+  expect(Math.hypot(early.screen[0] - approach.screen[0], early.screen[1] - approach.screen[1])).toBeLessThan(0.02);
+  const apparentScale = (pose: Pose) => {
+    const distance = Math.hypot(...pose.camera.map((coordinate, index) => coordinate - pose.ball[index]));
+    return 1 / (distance * Math.tan(37 * Math.PI / 360));
+  };
+  expect(apparentScale(early)).toBeCloseTo(apparentScale(approach), 2);
+  await expect(stage(page).locator(".catch-shared-media")).toHaveAttribute("data-presenting", "false");
+  await expect(stage(page).locator(".cinematic-ball-layer")).toBeVisible();
+
+  await inspect(0.78);
+  await expect(stage(page).locator(".catch-shared-media")).toHaveAttribute("data-presenting", "true");
+  await expect(stage(page).locator(".cinematic-ball-layer")).toBeHidden();
+  await inspect(0.77);
+  await expect(stage(page).locator(".catch-shared-media")).toHaveAttribute("data-presenting", "false");
+  await expect(stage(page).locator(".cinematic-ball-layer")).toBeVisible();
+  expect(await inspect(0.65)).toEqual(early);
+  await expect(panel.getByLabel("Video entry time")).toHaveValue("26");
+  await expect(panel.getByLabel("Video exit time")).toHaveValue("96");
+  if (process.env.COBRANOVA_FINAL_CATCH_REVIEW) {
+    const dir = "/tmp/cobranova-0.5A.7-corrective";
+    await mkdir(dir, { recursive: true });
+    for (const point of [0.65, 0.77, 0.779, 0.78]) {
+      await inspect(point);
+      await panel.getByRole("button", { name: "Clean preview" }).click();
+      await stage(page).screenshot({ path: `${dir}/${page.viewportSize()?.width === 412 ? "mobile" : "desktop"}-${point.toFixed(3)}.png` });
+      await page.keyboard.press("Escape");
+    }
+  }
 });
 
 test("calibrates a single catch handoff and inspects exact video frames", async ({ page }, info) => {
@@ -363,7 +428,7 @@ test("calibrates a single catch handoff and inspects exact video frames", async 
   await changeRange(slider, "0.778");
   await expect(ball).toBeVisible();
   await expect(plate).toBeVisible();
-  await expect(movie).toBeHidden();
+  await expect(movie).toHaveCSS("opacity", "0");
   await expect.poll(frame).toBe(26);
   await canvas.evaluate((element) => { element.dataset.testContinuity = "retained"; });
   await capture("before");
@@ -371,7 +436,8 @@ test("calibrates a single catch handoff and inspects exact video frames", async 
   await changeRange(slider, "0.78");
   await expect(scene).toHaveAttribute("data-catch-renderer", "video");
   await expect(ball).toBeHidden();
-  await expect(plate).toBeHidden();
+  await expect(plate).toHaveAttribute("data-presenting", "true");
+  await expect(scene.locator(".catch-plate-image")).toHaveCSS("opacity", "0");
   await expect(movie).toBeVisible();
   await expect.poll(frame).toBe(26);
   await capture("handoff");
@@ -392,7 +458,7 @@ test("calibrates a single catch handoff and inspects exact video frames", async 
   await capture("possession");
   await changeRange(slider, "0.74");
   await expect(ball).toBeVisible();
-  await expect(movie).toBeHidden();
+  await expect(movie).toHaveCSS("opacity", "0");
   await expect(canvas).toHaveAttribute("data-test-continuity", "retained");
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 
@@ -404,6 +470,121 @@ test("calibrates a single catch handoff and inspects exact video frames", async 
   await expect(panel.getByText("Invalid or incompatible transition configuration.")).toBeVisible();
   await expect(panel.getByLabel("Video entry time")).toHaveValue("26");
   expect(errors).toEqual([]);
+});
+
+test("keeps one shared media aperture aligned at both handoffs on desktop and mobile", async ({ page }, info) => {
+  await page.goto("/en");
+  await page.getByRole("button", { name: "Replay introduction" }).click();
+  await page.getByRole("button", { name: "Open CobraNova Studio" }).click();
+  const panel = studio(page);
+  await section(panel, "Ball-to-catch transition");
+  await section(panel, "Video Handoff");
+  const progress = panel.getByLabel("Transition progress");
+  const handoff = panel.getByLabel("Handoff progress", { exact: true });
+  const offset = panel.getByLabel("Ball release and video reveal offset");
+  const scale = panel.getByLabel("Media scale");
+  const alignX = panel.getByLabel("Media alignment X");
+  const alignY = panel.getByLabel("Media alignment Y");
+  const scene = stage(page);
+  const media = scene.locator(".catch-shared-media");
+  const ball = scene.locator(".cinematic-ball-layer");
+  const movie = scene.locator(".catch-video-image");
+  const canvas = scene.locator("canvas");
+  const apertureOutline = panel.getByLabel("Show media aperture outline");
+  await apertureOutline.check();
+  await expect(scene).toHaveAttribute("data-catch-aperture-debug", "true");
+  await expect(scene.locator(".catch-shared-frame")).toHaveCSS("outline-style", "solid");
+  await apertureOutline.uncheck();
+  await expect(canvas).toBeVisible({ timeout: 15_000 });
+  await canvas.evaluate((element) => { element.dataset.testContinuity = "persistent"; });
+  const pointValue = (point: number) => String(Number(point.toFixed(3)));
+
+  async function measure() {
+    return scene.evaluate((element) => {
+      const read = (selector: string) => {
+        const node = element.querySelector<HTMLElement>(selector)!;
+        const rect = node.getBoundingClientRect();
+        const style = getComputedStyle(node);
+        return { x: rect.x, y: rect.y, width: rect.width, height: rect.height,
+          objectFit: style.objectFit, objectPosition: style.objectPosition, transform: style.transform,
+          transformOrigin: style.transformOrigin };
+      };
+      return { plate: read(".catch-plate-image"), video: read(".catch-video-image"), frame: read(".catch-shared-frame"),
+        container: read(".catch-shared-media") };
+    });
+  }
+  async function measurePreviousVideoFrame() {
+    return scene.evaluate((element) => {
+      const style = document.createElement("style");
+      style.textContent = `.legacy-catch-video-frame { --catch-frame-width: calc(min(100cqw, calc(100cqh * 16 / 9)) * var(--catch-media-scale, 1)); position:absolute; inset:auto; left:calc((100cqw - var(--catch-frame-width)) * var(--catch-media-x, .5)); top:calc((100cqh - var(--catch-frame-width) * 9 / 16) * var(--catch-media-y, .5)); width:var(--catch-frame-width); aspect-ratio:16/9; visibility:hidden } @media (max-aspect-ratio:4/3) { .legacy-catch-video-frame { bottom:12% } }`;
+      document.head.append(style);
+      const host = element.querySelector<HTMLElement>(".catch-shared-media")!;
+      const oldFrame = document.createElement("div");
+      oldFrame.className = "cinematic-video legacy-catch-video-frame";
+      host.append(oldFrame);
+      const bounds = oldFrame.getBoundingClientRect();
+      const rect = { x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height };
+      oldFrame.remove();
+      style.remove();
+      return rect;
+    });
+  }
+
+  const records: unknown[] = [];
+  for (const cut of [0.63, 0.78]) {
+    await changeRange(handoff, cut === 0.63 ? "0.63" : "0.85");
+    await changeRange(offset, cut === 0.63 ? "0" : "-0.07");
+    for (const value of ["0.8", "0.9", "1"]) {
+      await changeRange(scale, value);
+      await changeRange(alignX, "0.24");
+      await changeRange(alignY, "-0.18");
+      const before = cut - 0.001;
+      await changeRange(progress, pointValue(before));
+      await expect(media).toHaveAttribute("data-presenting", "false");
+      await expect(ball).toBeVisible();
+      const beforeGeometry = await measure();
+      const previousFrame = value === "0.9" ? await measurePreviousVideoFrame() : null;
+      await changeRange(progress, pointValue(cut));
+      await expect(media).toHaveAttribute("data-presenting", "true", { timeout: 15_000 });
+      await expect(ball).toBeHidden();
+      await expect(movie).toHaveCSS("opacity", "1");
+      const atGeometry = await measure();
+      await changeRange(progress, pointValue(cut + 0.001));
+      const afterGeometry = await measure();
+      expect(atGeometry.plate).toEqual(atGeometry.video);
+      expect(beforeGeometry.plate).toEqual(beforeGeometry.video);
+      expect(afterGeometry.plate).toEqual(afterGeometry.video);
+      expect(atGeometry.frame).toEqual(beforeGeometry.frame);
+      expect(afterGeometry.frame).toEqual(beforeGeometry.frame);
+      expect(atGeometry.frame.width).toBeCloseTo(beforeGeometry.frame.width, 4);
+      expect(atGeometry.frame.height).toBeCloseTo(beforeGeometry.frame.height, 4);
+      expect(atGeometry.frame.width / Math.min(atGeometry.container.width, atGeometry.container.height * 16 / 9))
+        .toBeCloseTo(Number(value), 3);
+      expect(atGeometry.plate.objectFit).toBe("cover");
+      expect(atGeometry.video.objectFit).toBe("cover");
+      records.push({ cut, scale: value, previousVideoFrame: previousFrame, before: beforeGeometry, at: atGeometry, after: afterGeometry });
+
+      if (value === "0.9" && process.env.COBRANOVA_FRAMING_REVIEW) {
+        const dir = "/tmp/cobranova-0.5A.6";
+        await mkdir(dir, { recursive: true });
+        for (const [label, point] of [["before", before], ["handoff", cut], ["after", cut + 0.001]] as const) {
+          await changeRange(progress, pointValue(point));
+          await expect(media).toHaveAttribute("data-presenting", point < cut ? "false" : "true", { timeout: 15_000 });
+          await panel.getByRole("button", { name: "Clean preview" }).click();
+          await scene.screenshot({ path: `${dir}/${info.project.name}-${cut.toFixed(3)}-${label}.png` });
+          await page.keyboard.press("Escape");
+        }
+      }
+      await changeRange(progress, pointValue(cut - 0.001));
+      await expect(media).toHaveAttribute("data-presenting", "false");
+      await expect(ball).toBeVisible();
+      await expect(canvas).toHaveAttribute("data-test-continuity", "persistent");
+    }
+  }
+  if (process.env.COBRANOVA_FRAMING_REVIEW) {
+    await mkdir("/tmp/cobranova-0.5A.6", { recursive: true });
+    await writeFile(`/tmp/cobranova-0.5A.6/${info.project.name}-geometry.json`, JSON.stringify(records, null, 2));
+  }
 });
 
 test("keeps the catch preview disabled for reduced motion and unavailable WebGL", async ({ page }) => {
@@ -506,6 +687,11 @@ test("inspects and exports an exact reference without changing the composition",
     viewport: page.viewportSize(),
     transition: { titles: { outgoingEnd: 0.4, incomingStart: 0.65 }, handoff: 0.8 },
   });
+  expect(reference.mediaRendering).toMatchObject({ effectiveHandoffProgress: 0.8, requestedScale: 1,
+    anticipationPlate: { objectFit: "cover", objectPosition: "50% 30%" },
+    video: { objectFit: "cover", objectPosition: "50% 30%" } });
+  expect(reference.mediaRendering.anticipationPlate).toMatchObject(reference.mediaRendering.video);
+  expect(reference.mediaRendering.effectiveScale).toBeCloseTo(1, 2);
   expect(reference.cameraTarget).toHaveLength(3);
   expect(reference.basketballRotation[1]).toBe(rendered.rotation);
   expect(reference.basketballScreenPixels.x).toBeCloseTo(bounds!.x + bounds!.width * (rendered.screen[0] + 1) / 2);
