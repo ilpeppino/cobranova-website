@@ -57,3 +57,40 @@
 .heroButton:is(:hover, :focus-visible) { color: var(--obsidian); background: var(--brand-blue); border-color: var(--brand-blue); }
 .heroButton:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .heroButton { transition: none; } }
+
+.block[id] { scroll-margin-block-start: var(--space-5); }
+.block > .list { margin-block: 0 var(--space-2); }
+.jumpLinks, .footerInfo nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+.jumpLinks a, .footerInfo a { text-decoration: underline; text-underline-offset: .22em; }
+.jumpLinks a:hover, .footerInfo a:hover { color: var(--brand-orange); }
+.steps { list-style: decimal; padding-inline-start: 1.4em; margin-block: 0 var(--space-2); }
+.steps li + li { margin-block-start: var(--space-1); }
+.disclosure { border-block-start: var(--line); margin-block: var(--space-2); }
+.disclosure summary {
+  cursor: pointer;
+  min-height: var(--target);
+  padding-block: .65rem;
+  font-weight: 700;
+}
+.documentList { display: grid; gap: var(--space-1); margin-block-start: var(--space-2); }
+.documentList .action { width: 100%; justify-content: space-between; }
+.action svg { flex: none; }
+.hubStories { grid-column: 1 / -1; }
+.hubStories :is(h3, .actions) { margin-block-start: var(--space-2); }
+.footerInfo {
+  border-top: var(--line);
+  padding-block: var(--space-3);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+  gap: var(--space-3);
+  color: var(--silver);
+}
+.footerInfo strong { color: var(--white); }
+.footerInfo nav { align-content: start; }
+.footerInfo p { margin-block-end: .25rem; }
+:global(.site-shell):has(:global(.cinematic-track), :global(.cinematic-pending)) .footerInfo { display: none; }

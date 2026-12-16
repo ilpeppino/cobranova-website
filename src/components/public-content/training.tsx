@@ -10,6 +10,11 @@ const weekdays = {
   en: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
   nl: ["Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag"],
 };
+const recreationalLabels: Readonly<Record<string, string>> = {
+  "Dames rec.": "Women’s recreational",
+  "Heren rec.": "Men’s recreational",
+  "Heren rec-2": "Men’s recreational 2",
+};
 
 // Preserve published labels and reconcile only explicit team identifiers.
 function teamIdentifier(label: string) {
@@ -18,6 +23,7 @@ function teamIdentifier(label: string) {
 
 export function Training({ locale }: { locale: Locale }) {
   const nl = locale === "nl";
+  const teamLabel = (label: string) => nl ? label : recreationalLabels[label] ?? label;
   const coaches = directoryPeople().filter(({ roles }) => roles.some(
     (role) => ["Coach", "Assistent coach", "Trainer"].includes(role),
   ));
@@ -29,6 +35,9 @@ export function Training({ locale }: { locale: Locale }) {
         <p>{nl
           ? "Controleer het officiële rooster voor wijzigingen. Voor De Fluit zijn op vrijdag twee tijden gepubliceerd zonder team- of veldindeling."
           : "Check the official schedule for changes. The Friday listing at De Fluit shows two times without team or court assignments."}</p>
+        <p>{nl
+          ? "Veld 1 ligt bij het hok en veld 3 bij het materiaalhok. Op donderdag begint veld 1 in Forum Kwadraat later dan de algemene tijdsloten. De afwijkende tijden staan bij de teams."
+          : "Court 1 is by the storage enclosure and court 3 is by the equipment store. On Thursdays, court 1 at Forum Kwadraat starts later than the general slots. See the times beside the teams."}</p>
         <OfficialLink href={schedule.source}>{nl ? "Officieel trainingsrooster" : "Official training schedule"}</OfficialLink>
         {weekdays[locale].map((day, index) => (
           <section key={day} aria-label={day} className={styles.block}>
@@ -39,7 +48,7 @@ export function Training({ locale }: { locale: Locale }) {
                   <strong>{venue === "Forum" ? homeVenue : venue}</strong>
                   <span>{start}–{end}</span>
                   {courts.map((court) => <span key={court.court}>
-                    {nl ? "Veld" : "Court"} {court.court} · {court.teams.join(" / ")}
+                    {nl ? "Veld" : "Court"} {court.court} · {court.teams.map(teamLabel).join(" / ")}
                     {court.startsAt && ` · ${nl ? "start" : "starts"} ${court.startsAt}`}
                   </span>)}
                   {courts.length === 0 && <span>{nl ? "Team niet vermeld" : "Team unspecified"}</span>}
@@ -56,7 +65,7 @@ export function Training({ locale }: { locale: Locale }) {
             const names = coaches.filter((person) => person.teams.some(
               (assignment) => teamIdentifier(assignment) === teamIdentifier(team),
             )).map(({ name }) => name);
-            return <li key={team} className={styles.slot}><strong>{team}</strong>
+            return <li key={team} className={styles.slot}><strong>{teamLabel(team)}</strong>
               {names.length > 0 && <span>{names.join(", ")}</span>}
             </li>;
           })}

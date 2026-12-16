@@ -1,15 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { selectClubMatches, type MatchFilters } from "@/competition/club-selection";
 import { matchStatus } from "@/competition/statistics";
 import type { ClubMatch, ClubSchedule } from "@/competition/schema";
 import { brandLogo } from "@/cinematic/assets";
 import logos from "@/competition/data/club-logos.json";
-import type { Locale } from "@/i18n/routes";
+import { localizedPath, type Locale } from "@/i18n/routes";
 import { matchCopy } from "./match-copy";
 import styles from "./match-browser.module.css";
+import publicStyles from "./public-content.module.css";
 
 const clubLogos: Record<string, { local: string }> = logos;
 
@@ -44,13 +46,23 @@ function MatchCard({ match, clubId, locale, now, dateLabel }: { match: ClubMatch
   </article>;
 }
 
-export function MatchBrowser({ locale, schedule, now }: { locale: Locale; schedule: ClubSchedule; now: number }) {
-  const t = matchCopy[locale];
+type MatchBrowserProps = { locale: Locale; schedule: ClubSchedule; now: number };
+
+export function MatchBrowser(props: MatchBrowserProps) {
   const params = useSearchParams();
-  const requestedTeam = params.get("team") ?? "";
+  const team = params.get("team") ?? "";
+  const side = params.get("side") === "home" ? "home" : "";
+  return <MatchFiltersPanel key={`${team}:${side}`} {...props} initialTeam={team} initialSide={side} />;
+}
+
+function MatchFiltersPanel({ locale, schedule, now, initialTeam, initialSide }: MatchBrowserProps & {
+  initialTeam: string;
+  initialSide: "" | "home";
+}) {
+  const t = matchCopy[locale];
   const [filters, setFilters] = useState<MatchFilters>({
-    view: "upcoming", team: schedule.teams.some(({ id }) => String(id) === requestedTeam) ? requestedTeam : "",
-    side: "", category: "", phase: "", range: "14",
+    view: "upcoming", team: schedule.teams.some(({ id }) => String(id) === initialTeam) ? initialTeam : "",
+    side: initialSide, category: "", phase: "", range: "14",
   });
   const update = <Key extends keyof MatchFilters>(key: Key, value: MatchFilters[Key]) =>
     setFilters((current) => ({ ...current, [key]: value }));
@@ -67,6 +79,10 @@ export function MatchBrowser({ locale, schedule, now }: { locale: Locale; schedu
 
   return (
     <div className={styles.browser}>
+      <p><Link className={publicStyles.action} href={`${localizedPath(locale, "matches")}?side=home#schedule`}
+        onClick={() => setFilters({ view: "upcoming", team: "", side: "home", category: "", phase: "", range: "14" })}>
+        {t.homeFixtures}
+      </Link></p>
       <div className={styles.switcher}>
         <button type="button" aria-pressed={!results} onClick={() => update("view", "upcoming")}>{t.upcoming}</button>
         <button type="button" aria-pressed={results} onClick={() => update("view", "results")}>{t.results}</button>

@@ -11,6 +11,7 @@ import { BrandMark } from "./brand-mark";
 import { LanguageLink, SoundPreference } from "./preferences";
 import { SocialLinks } from "./public-content/social-links";
 import { FooterSponsors } from "./sponsors/footer-sponsors";
+import { PublicFooter } from "./public-content/public-footer";
 
 export function SiteShell({ locale, section, children }: {
   locale: Locale;
@@ -57,12 +58,11 @@ export function SiteShell({ locale, section, children }: {
         </div>
       </header>
       {children}
-      {section && section !== "sponsors" ? (
-        <footer>
-          <FooterSponsors locale={locale} />
-          <div className="site-footer frame label">{footerControls}</div>
-        </footer>
-      ) : <footer className="site-footer frame label">{footerControls}</footer>}
+      <footer>
+        {section && section !== "sponsors" && <FooterSponsors locale={locale} />}
+        <PublicFooter locale={locale} />
+        <div className="site-footer frame label">{footerControls}</div>
+      </footer>
     </div>
   );
 }

@@ -4,14 +4,18 @@ export const official = {
   honorary: `${clubUrl}/ereleden/`,
   membership: `${clubUrl}/lidmaatschap/`,
   terms: `${clubUrl}/voorwaarden-lidmaatschap/`,
+  agreement: `${clubUrl}/algemene-voorwaarden/`,
   trial: `${clubUrl}/proeftraining/`,
   register: `${clubUrl}/inschrijven/`,
-  matches: `${clubUrl}/wedstrijden/`,
   duties: `${clubUrl}/wedstrijdtaken-en-boetes/`,
   safeSport: `${clubUrl}/veilig-sportklimaat/`,
   confidants: `${clubUrl}/vertrouwenspersonen/`,
   privacy: `${clubUrl}/privacybeleid/`,
   regulations: `${clubUrl}/wp-content/uploads/2025/01/Huishoudelijk-reglement-CobraNova.docx.pdf`,
+  conduct: `${clubUrl}/wp-content/uploads/2024/11/Regeling-ongewenst-gedrag-CobraNova.pdf`,
+  playingRules: "https://www.basketball.nl/competities/spelregels/spelregels/",
+  uniform: `${clubUrl}/tenues-bestellen/`,
+  uniformSupplier: "https://specialballs.com/cobranova-uniform",
   contact: `${clubUrl}/contact/`,
   anniversary: `${clubUrl}/15-jarig-jubileum/`,
   shop: "https://www.cobranovawebshop.nl/",
@@ -28,6 +32,7 @@ export const contacts = {
   finance: "penningmeester@cobranova.nl",
   payments: "contributie@cobranova.nl",
   competition: "wedstrijdsecretariaat@cobranova.nl",
+  matchDuties: "taken@cobranova.nl",
   complaints: "klacht@cobranova.nl",
   ideas: "idee@cobranova.nl",
   confidant: "vertrouwenspersoon@cobranova.nl",
@@ -53,3 +58,11 @@ export const merit = [
 
 export const homeVenue = "Forum Kwadraat";
 export const homeAddress = "De Vliegerlaan 2–4, 2273 BV Voorburg";
+export const clubIdentity = {
+  name: "Basketbalvereniging CobraNova",
+  copyrightYear: 2026,
+  registration: "27376410",
+  iban: "NL33 INGB 0003 5407 99",
+  accountHolder: "Basketballvereniging CobraNova",
+  correspondence: "Vliegerlaan 2–4, 2273 BV Voorburg",
+} as const;

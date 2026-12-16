@@ -8,6 +8,7 @@ import entryStyles from "@/components/members-entry.module.css";
 import { membersLoginPath } from "@/members/routes";
 import { SiteShell } from "@/components/site-shell";
 import { SponsorMarquee } from "@/components/sponsors/sponsor-marquee";
+import { HomeStories } from "@/components/public-content/home-stories";
 import publicStyles from "@/components/public-content/public-content.module.css";
 import { content } from "@/content/sections";
 import { sponsorDirectory } from "@/data/sponsor-directory";
@@ -63,6 +64,7 @@ export default async function NavigationHub({ params }: PageProps<"/[locale]">) 
             </Link>
           </div>
           <SponsorMarquee locale={locale} sponsors={sponsorDirectory.sponsors} />
+          <HomeStories locale={locale} />
         </main>
       </HomeExperience>
     </SiteShell>

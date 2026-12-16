@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8D — Final public content alignment
+
+- Expanded bilingual membership, safeguarding, match duties, club resources,
+  correspondence and registration details using the official public sources.
+- Linked competition uniform ordering directly to Special Balls and added a
+  local Home filter shortcut to the public Match Centre.
+- Added compact footer resources, coach testimonial summaries, curated story
+  links, dated vacancy summaries and the historical anniversary programme.
+- Added court landmarks and translated recreational team labels while retaining
+  the verified timetable. The [board validation list](BOARD-CONTENT-VALIDATION.md)
+  records open source and permission questions.
+
 ## 0.8B — Public visual refinement and Match Centre
 
 - Updated homepage brand accents, centered actions and public header links.

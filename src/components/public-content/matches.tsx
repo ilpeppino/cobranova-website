@@ -1,8 +1,10 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
+import Link from "next/link";
 import { publicClubSchedule } from "@/competition/club-service";
 import { homeAddress, homeVenue, official } from "@/content/public-club";
-import type { Locale } from "@/i18n/routes";
+import { localizedPath, type Locale } from "@/i18n/routes";
+import { clubSections } from "./club-policies";
 import { Block, OfficialLink } from "./shared";
 import { MatchBrowser } from "./match-browser";
 import { matchCopy } from "./match-copy";
@@ -29,7 +31,7 @@ export function Matches({ locale }: { locale: Locale }) {
   const nl = locale === "nl";
   return (
     <>
-      <Block title={nl ? "Programma en uitslagen" : "Fixtures and results"}>
+      <Block id="schedule" title={nl ? "Programma en uitslagen" : "Fixtures and results"}>
         <Suspense fallback={<p role="status">{matchCopy[locale].loading}</p>}>
           <Schedule locale={locale} />
         </Suspense>
@@ -37,8 +39,8 @@ export function Matches({ locale }: { locale: Locale }) {
       <Block title={nl ? "Thuiswedstrijden en informatie" : "Home games and club information"}>
         <p>{homeVenue} · {homeAddress}</p>
         <div className={styles.actions}>
-          <OfficialLink href={official.matches}>{nl ? "Thuiswedstrijden bij CobraNova" : "Home games on the club website"}</OfficialLink>
-          <OfficialLink href={official.duties}>{nl ? "Wedstrijdtaken en boetes" : "Match duties and fines"}</OfficialLink>
+          <Link className={styles.action} href={`${localizedPath(locale, "club")}#${clubSections.duties}`}>{nl ? "Wedstrijdtaken en boetes" : "Match duties and fines"}</Link>
+          <OfficialLink href={official.playingRules}>{nl ? "NBB spelregels" : "NBB playing rules"}</OfficialLink>
           <OfficialLink href="https://db.basketball.nl/help/koppelingen">{nl ? "Officiële NBB-bron" : "Official NBB source"}</OfficialLink>
         </div>
       </Block>

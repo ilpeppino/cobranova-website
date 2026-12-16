@@ -1,6 +1,6 @@
 export const matchCopy = {
   en: {
-    upcoming: "Upcoming matches", results: "Recent results", team: "Team", allTeam: "All teams",
+    upcoming: "Upcoming matches", results: "Recent results", team: "Team", allTeam: "All teams", homeFixtures: "View home fixtures",
     side: "Home or away", allSides: "Home and away", home: "Home", away: "Away", derby: "Club derby",
     category: "Category", allCategories: "All categories", youth: "Youth", senior: "Senior",
     range: "Date range", next14: "Next 14 days", next30: "Next 30 days", past14: "Previous 14 days", past30: "Previous 30 days",
@@ -13,7 +13,7 @@ export const matchCopy = {
     loading: "Loading the NBB schedule.", unavailable: "The club schedule is temporarily unavailable. See the official links below.",
   },
   nl: {
-    upcoming: "Komende wedstrijden", results: "Recente uitslagen", team: "Team", allTeam: "Alle teams",
+    upcoming: "Komende wedstrijden", results: "Recente uitslagen", team: "Team", allTeam: "Alle teams", homeFixtures: "Bekijk thuiswedstrijden",
     side: "Thuis of uit", allSides: "Thuis en uit", home: "Thuis", away: "Uit", derby: "Clubderby",
     category: "Categorie", allCategories: "Alle categorieën", youth: "Jeugd", senior: "Senioren",
     range: "Periode", next14: "Komende 14 dagen", next30: "Komende 30 dagen", past14: "Afgelopen 14 dagen", past30: "Afgelopen 30 dagen",

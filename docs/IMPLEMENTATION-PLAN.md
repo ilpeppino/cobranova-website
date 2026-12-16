@@ -160,6 +160,18 @@ See the [sponsor handoff](SPONSORS.md).
 - Follow up on portrait permissions, Facebook verification and the remaining
   team schedules.
 
+## Milestone 0.8D — Final public content alignment
+
+- Resolve verified membership and policy gaps in the existing bilingual routes.
+- Use direct policy documents, the privacy officer inbox and the local Home
+  fixture filter where original WordPress actions are unavailable.
+- Add source-backed editorial summaries, club identification and priority
+  resource links using the existing homepage and public visual system.
+- Verify localized routes, layouts and navigation in the production build.
+  See [current parity status](PUBLIC-CONTENT-PARITY.md).
+- Bring the [outstanding confirmations](BOARD-CONTENT-VALIDATION.md) to the
+  board and keep optional search and archive work for a later milestone.
+
 ## Milestone 1.0 — Board presentation
 
 - Complete local prototype.

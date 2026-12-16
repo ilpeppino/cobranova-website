@@ -2,8 +2,8 @@ import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import styles from "./public-content.module.css";
 
-export function Block({ title, children }: { title: string; children: ReactNode }) {
-  return <section className={styles.block}><h2>{title}</h2>{children}</section>;
+export function Block({ title, id, children }: { title: string; id?: string; children: ReactNode }) {
+  return <section className={styles.block} id={id}><h2>{title}</h2>{children}</section>;
 }
 
 export function OfficialLink({ href, children }: { href: string; children: ReactNode }) {
