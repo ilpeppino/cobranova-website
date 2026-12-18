@@ -189,3 +189,31 @@ also verified the cached and unavailable modes. Explicit snapshot mode uses
 the snapshot timestamp as its reference for date filters, keeping browser tests
 and offline captures reproducible. Live mode uses the current Amsterdam date
 even when serving cached data.
+
+## 0.9 M18-1 board review
+
+The private coach account now maps to club **44**, database team **3531**
+(**Mannen U18 1**, Sportlink **2157**) for **2026–2027**. The live team and
+club competition endpoints verified first-half **4117** and second-half
+**4466**. The existing adapter fetched and validated both division responses
+on 18 December 2026 at 09:58 CET. See the [M18-1 snapshot](../src/competition/data/m18-1-2026-2027.json).
+
+| Competition | Division fixtures | Standings rows | CobraNova fixture rows |
+| --- | ---: | ---: | ---: |
+| 4117 | 66 | 12 | 11 |
+| 4466 | 0 | 7 | 0 |
+
+All 11 first-half CobraNova matches had published scores at capture time,
+including the 55–37 result against Zoebas on 13 December. The second-half
+table was available and its fixture feed was empty. The snapshot therefore
+shows the latest published results and match details and an empty upcoming
+state. It offers the official team calendar link. Individual iCalendar
+downloads appear when a verified upcoming tip-off is present.
+
+Run `node scripts/refresh-m18-snapshot.mjs` with Node 24.4+ to capture new
+data and validate it with the adapter. Review mapping changes before updating
+the two expected competition IDs. The board defaults to the bundled snapshot,
+with the original synchronization time displayed. In live mode the serverless
+process keeps a warm cache and uses the bundled snapshot on upstream failure.
+The deployment makes no disk cache writes. The V14-1 snapshot remains as
+historical integration evidence and has no access path from Jordan’s demo.

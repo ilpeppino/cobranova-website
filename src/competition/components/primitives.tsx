@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
+import { membersOnly } from "@/members/deployment";
 import type { Locale } from "@/i18n/routes";
 import { competitionZone } from "../amsterdam";
 import type { CompetitionFeed } from "../cache";
@@ -46,7 +47,7 @@ export function SourceNote({ feed, locale }: { feed: CompetitionFeed; locale: Lo
 
 export function ClubLogo({ team }: { team: Team }) {
   return <span className={styles.crest} aria-hidden>
-    {team.clubId === 44 ? <BrandMark /> : logos[team.clubId]
+    {team.clubId === 44 ? <BrandMark /> : !membersOnly() && logos[team.clubId]
       ? <Image alt="" src={`/images/competition/${team.clubId}.webp`} width={48} height={48} unoptimized />
       : team.name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("")}
   </span>;

@@ -12,6 +12,9 @@ export interface TeamMapping {
 export const teamMappings: readonly TeamMapping[] = [{
   portalTeamId: "v14-1", clubId: 44, teamId: 631, teamName: "CobraNova V14-1",
   sourceTeamName: "Vrouwen U14 1", seasons: ["2026-2027"],
+}, {
+  portalTeamId: "u18", clubId: 44, teamId: 3531, teamName: "CobraNova M18-1",
+  sourceTeamName: "Mannen U18 1", seasons: ["2026-2027"],
 }];
 
 export function mappingFor(teamIds: readonly string[]) {

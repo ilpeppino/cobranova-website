@@ -4,16 +4,34 @@ import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/routes";
 import { isRole, membersLoginPath, portalPath } from "../routes";
+import { membersOnly } from "../deployment";
+import { lockBoard, readBoard, unlockBoard } from "./board";
 import { demoConfig } from "./config";
 import { accounts, demoPassword } from "./fixtures";
 import { endSession, requireSession, startSession } from "./session";
 import { updateAttendance, updateAvailability } from "./repository";
 
+export type BoardState = "idle" | "invalid" | "limited" | "unavailable";
+
+export async function enterReview(locale: Locale, _previous: BoardState, data: FormData): Promise<BoardState> {
+  if (!isLocale(locale) || !demoConfig()) return "unavailable";
+  const result = await unlockBoard(data.get("reviewPassword"));
+  if (result === "granted") redirect(membersLoginPath(locale));
+  return result;
+}
+
+export async function exitReview(locale: Locale) {
+  if (!isLocale(locale) || !membersOnly()) return;
+  await lockBoard();
+  await endSession();
+  redirect(membersLoginPath(locale));
+}
+
 export type LoginState = "idle" | "invalid" | "unavailable";
 export type UpdateState = "idle" | "saved" | "denied";
 
 export async function signIn(locale: Locale, _previous: LoginState, data: FormData): Promise<LoginState> {
-  if (!isLocale(locale) || !demoConfig()) return "unavailable";
+  if (!isLocale(locale) || !demoConfig() || (membersOnly() && !await readBoard())) return "unavailable";
 
   const selected = data.get("demoRole");
   let role;
@@ -33,7 +51,7 @@ export async function signIn(locale: Locale, _previous: LoginState, data: FormDa
 }
 
 export async function signOut(locale: Locale) {
-  if (!isLocale(locale)) return;
+  if (!isLocale(locale) || (membersOnly() && !await readBoard())) return;
   await endSession();
   redirect(membersLoginPath(locale));
 }
@@ -50,8 +68,8 @@ export async function saveResponse(
   if (typeof event !== "string" || event.length > 40 || typeof player !== "string" || player.length > 40) return "denied";
 
   const saved = mode === "availability" && (value === "available" || value === "unavailable")
-    ? updateAvailability(session, event, player, value)
-    : mode === "attendance" && (value === "present" || value === "absent") && updateAttendance(session, event, player, value);
+    ? await updateAvailability(session, event, player, value)
+    : mode === "attendance" && (value === "present" || value === "absent") && await updateAttendance(session, event, player, value);
 
   if (!saved) return "denied";
   refresh();

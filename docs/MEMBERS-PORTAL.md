@@ -201,3 +201,21 @@ only after coach and assigned-team checks. Both the English
 paths use the same verified 2026–2027 mapping. See the [NBB integration
 handoff](NBB-INTEGRATION.md) for live and offline modes, source limitations
 and manual acceptance.
+
+## Milestone 0.9 online board review
+
+This release replaces the private personalized coach account with fictional
+Head Coach Jordan Demo (`coach@example.test`), assigned only to CobraNova
+M18-1. The workspace uses the U18 demo roster, training and scrimmages.
+The parent and board views retain their V14-1 demo fixtures. A branded
+fallback identifies the coach workspace while a fictional portrait is pending.
+The public directory retains Giuseppe’s verified public profile.
+
+The deployment adds a board-password gate before the four role choices.
+Signing out of a role allows switching roles during the current review.
+Ending the board review revokes the grant and clears the role session.
+Role responses remain private to each demo session and expire with it.
+The members-only release requires shared Redis and uses the packaged NBB
+schedule and standings by default. See [Vercel deployment](VERCEL-DEPLOYMENT.md)
+and [NBB integration](NBB-INTEGRATION.md). Earlier sections document their
+respective milestones.

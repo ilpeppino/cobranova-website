@@ -5,7 +5,7 @@ const centre = "/en/members/coach/competition";
 async function coach(page: Page, origin = "") {
   await page.goto(origin + "/en/members/login");
   await page.getByRole("button", { name: "Coach", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Welcome back, Peppe." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Welcome back, Jordan." })).toBeVisible();
 }
 
 async function checkViewport(page: Page) {
@@ -45,7 +45,7 @@ test("filters matches by phase and side and opens a detail with a time-correct c
   await competition.selectOption({ label: "Second half" });
   await main.getByRole("button", { name: "Apply filters" }).click();
   await expect(page).toHaveURL(/competition=9012/);
-  await expect(main.getByText("CobraNova V14-1 – Harbour Demo")).toBeVisible();
+  await expect(main.getByText("CobraNova M18-1 – Harbour Demo")).toBeVisible();
   await expect(main.getByText("Dune City Demo", { exact: false })).toHaveCount(0);
   await expect(main.getByLabel("Season")).toHaveValue("2026-2027");
 
@@ -55,7 +55,7 @@ test("filters matches by phase and side and opens a detail with a time-correct c
   await expect(main.getByText("Result type unverified", { exact: false })).toBeVisible();
   await expect(main.getByText("Postponed", { exact: false })).toBeVisible();
   await expect(main.getByText("Cancelled", { exact: false })).toHaveCount(0);
-  await main.getByRole("link", { name: "Match details · Dune City Demo – CobraNova V14-1" }).first().click();
+  await main.getByRole("link", { name: "Match details · Dune City Demo – CobraNova M18-1" }).first().click();
   await expect(page).toHaveURL(/\/competition\/9106/);
   await expect(main.getByText("Away · Scheduled")).toBeVisible();
   await expect(main.getByText("0 – 0")).toHaveCount(0);
@@ -73,7 +73,7 @@ test("preserves standings order and provides scoped team and opponent analysis",
   const tables = main.getByRole("table");
   await expect(tables).toHaveCount(2);
   await expect(tables.first().getByRole("row").nth(1)).toContainText("Dune City Demo");
-  await expect(tables.first().locator("tr[data-own]")).toContainText("CobraNova V14-1");
+  await expect(tables.first().locator("tr[data-own]")).toContainText("CobraNova M18-1");
   await expect(tables.last().getByRole("row").nth(1)).toContainText("Harbour Demo");
   await expect(main.getByText("No games played in this phase.", { exact: false })).toBeVisible();
   await checkViewport(page);

@@ -4,7 +4,7 @@ const baseURL = "http://127.0.0.1:3101";
 
 export default defineConfig({
   testDir: "./tests",
-  testIgnore: ["**/studio.spec.ts", "**/members.spec.ts", "**/competition-portal.spec.ts"],
+  testIgnore: ["**/studio.spec.ts", "**/members.spec.ts", "**/competition-portal.spec.ts", "**/board-review.spec.ts"],
   use: { baseURL },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },

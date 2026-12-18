@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9 — Online Members Portal Demonstration
+
+- Replaced the private coach account with fictional Head Coach Jordan Demo
+  and scoped the coaching tools and NBB centre to CobraNova M18-1.
+- Bundled validated NBB results and standings for competitions 4117 and 4466.
+- Added members-only routing, a revocable board review gate and a staged
+  deployment package with a branding asset allowlist.
+- Added shared Redis-backed session persistence, expiration, response
+  updates and revocation for the board demo. Kept in-memory local sessions.
+- Added the [Vercel deployment runbook](VERCEL-DEPLOYMENT.md) and local
+  browser coverage against two portal instances sharing Redis.
+
+
 ## 0.8D — Final public content alignment
 
 - Expanded bilingual membership, safeguarding, match duties, club resources,

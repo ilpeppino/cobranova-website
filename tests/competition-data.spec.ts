@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { amsterdamKickoff } from "../src/competition/amsterdam";
 import { competitionCache } from "../src/competition/cache";
 import { matchCalendar } from "../src/competition/calendar";
+import m18Snapshot from "../src/competition/data/m18-1-2026-2027.json";
 import snapshot from "../src/competition/data/v14-1-2026-2027.json";
 import { mappingFor, officialCalendarUrl, teamMappings } from "../src/competition/mapping";
 import { nbbClient } from "../src/competition/nbb";
@@ -16,7 +17,7 @@ const build = () => syntheticSnapshot(mapping, season);
 const decode = (value: unknown) => decodeSnapshot(value, mapping, season);
 
 test("validates the recorded club, team, season, divisions and official table order", () => {
-  expect(mappingFor(["u18"])).toBeUndefined();
+  expect(mappingFor(["senior"])).toBeUndefined();
   expect(mappingFor(["v14-1"])).toMatchObject({ clubId: 44, teamId: 631 });
   const result = decode(snapshot);
   expect(result.competitions).toEqual([
@@ -29,6 +30,19 @@ test("validates the recorded club, team, season, divisions and official table or
   expect(second.standings[0]).toMatchObject({ id: 634, rank: null });
   expect(second.standings).toHaveLength(7);
   expect(officialCalendarUrl(mapping, season)).toBe("https://api.basketballstats.nl/db/wedstrijd/ical.pl?szn_Naam=2026-2027&plg_ID=631");
+});
+
+test("validates the bundled M18-1 mapping, real results and absence of upcoming fixtures", () => {
+  const m18 = mappingFor(["u18"])!;
+  expect(m18).toMatchObject({ clubId: 44, teamId: 3531, sourceTeamName: "Mannen U18 1" });
+  const result = decodeSnapshot(m18Snapshot, m18, season);
+  expect(result.competitions.map(({ id }) => id)).toEqual([4117, 4466]);
+  const overview = teamOverview(result, Date.parse(result.syncedAt));
+  expect(overview.next).toHaveLength(0);
+  expect(result.competitions[0].matches.find(({ id }) => id === 1074597)).toMatchObject({ homeScore: 55, awayScore: 37 });
+  expect(result.competitions[1].standings.find(({ id }) => id === 3531)).toBeDefined();
+  expect(() => decode(m18Snapshot)).toThrow("team");
+  expect(officialCalendarUrl(m18, season)).toContain("plg_ID=3531");
 });
 
 test("rejects malformed, mislabeled and out-of-scope NBB responses", () => {

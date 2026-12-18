@@ -544,18 +544,16 @@ portraits or portraits awaiting reuse permission.
 
 Giuseppe Tempone (Peppe) confirmed Coach, V14-1 and prototype use of his
 published portrait. Keep the older X12-1 assignment and its inbox in source
-provenance. The personalized coach demo uses `coach@example.test` and is
-authorized only for the fictional V14-1 workspace. Keep other demo roles and
-all operational fixtures separate from the directory. Cinematic and Studio
-development remains paused for this milestone.
+provenance. Keep demo roles and operational fixtures separate from the directory.
+Cinematic and Studio development remains paused.
 
 ## 19C. NBB Competition Centre
 
 Keep NBB competition data in the separate server-side adapter. The coach
 centre requires the existing coach and assigned-team authorization. The
 public Match Centre uses the verified club-wide fixture response separately.
-The verified 2026–2027 demo scope is CobraNova club 44, team 631, with NBB
-competitions 4809 and 4547. Use the documented case-sensitive parameters and
+The 0.9 demo scope is CobraNova club 44, team 3531 (Mannen U18 1), with
+NBB competitions 4117 and 4466 for 2026–2027. Use the documented case-sensitive parameters and
 retain the source’s standings ranks, row order and points.
 
 Never turn a 0–0 placeholder into a completed result. Clearly distinguish
@@ -564,6 +562,17 @@ and other member demo records fictional. Use controlled fixtures for
 automated tests and a separate smoke check for real upstream access. See
 [NBB integration](docs/NBB-INTEGRATION.md). Cinematic and Studio development
 remains paused for the competition milestone.
+
+## 19D. Online members portal demonstration
+
+Use fictional Head Coach Jordan Demo and scope coach access to M18-1. Retain
+the V14-1 fixtures used by other roles. Keep the public website and Studio
+available in the default application. Stage the external board package using
+the asset allowlist and route exclusions documented in
+[Deployment](docs/VERCEL-DEPLOYMENT.md). Require the review grant and Redis
+before enabling demo access in that package. Keep credentials server-side
+and preserve role and team authorization independently of the review gate.
+Provisioning and deployment require explicit user direction.
 
 ## 20. Development workflow
 

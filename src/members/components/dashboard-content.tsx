@@ -1,3 +1,5 @@
+import { BrandMark } from "@/components/brand-mark";
+import { membersOnly } from "../deployment";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, CircleDot } from "lucide-react";
@@ -33,7 +35,7 @@ function PlayerRow({ player, team, children }: { player: Player; team?: string; 
   return (
     <div className={styles.playerRow}>
       <span className={styles.playerImage} aria-hidden>
-        {player.portrait ? <Image src={player.portrait} alt="" width={50} height={50} unoptimized /> : player.number}
+        {!membersOnly() && player.portrait ? <Image src={player.portrait} alt="" width={50} height={50} unoptimized /> : player.number}
       </span>
       <div><strong>{player.name}</strong>{team && <p>{team}</p>}</div>
       {children}
@@ -147,10 +149,12 @@ function Overview({ locale, account, data, competition }: DashboardProps & { com
     <>
       <header className={styles.hero} data-role={role}>
         <div className={styles.heroImage}>
-          <Image src={image} alt="" fill sizes="(max-width: 760px) 100vw, 65vw" preload />
+          {(role === "coach" && !account.portrait) || membersOnly()
+            ? <span className={styles.heroMark}><BrandMark /></span>
+            : <Image src={image} alt="" fill sizes="(max-width: 760px) 100vw, 65vw" preload />}
         </div>
         <div className={styles.heroCopy}>
-          <p className="label">{t(`role.${role}`)}{coachTeam && ` · ${coachTeam}`}</p>
+          <p className="label">{t(role === "coach" ? "headCoach" : `role.${role}`)}{coachTeam && ` · ${coachTeam}`}</p>
           <h1>{greeting}</h1>
           <p className={styles.heroSummary}>{t(`summary.${role}`)}</p>
           {coachTeam && <p className={`label ${styles.coachDemoNote}`}>{t("coachDemoNote")}</p>}
@@ -236,18 +240,18 @@ function CoachProfile({ locale, account, data }: DashboardProps) {
   const t = portalMessages(locale);
   return (
     <div className={styles.coachProfile}>
-      {account.portrait && (
-        <div className={styles.coachProfilePortrait}>
-          <Image src={account.portrait} alt={account.name} fill sizes="(max-width: 760px) 85vw, 23rem" unoptimized />
-        </div>
-      )}
+      <div className={styles.coachProfilePortrait}>
+        {account.portrait
+          ? <Image src={account.portrait} alt={account.name} fill sizes="(max-width: 760px) 85vw, 23rem" unoptimized />
+          : <span className={styles.profileMark}><BrandMark /></span>}
+      </div>
       <div className={styles.coachProfileCopy}>
         <h2>{account.name}</h2>
         <p>{t("coachProfileNote")}</p>
         <dl className={styles.profile}>
           <div><dt className="label">{t("fullName")}</dt><dd>{account.name}</dd></div>
           <div><dt className="label">{t("preferredName")}</dt><dd>{account.preferredName}</dd></div>
-          <div><dt className="label">{t("profileRole")}</dt><dd>{t("role.coach")}</dd></div>
+          <div><dt className="label">{t("profileRole")}</dt><dd>{t("headCoach")}</dd></div>
           <div><dt className="label">{t("currentTeam")}</dt><dd>{data.visibleTeams[0]?.name}</dd></div>
           <div><dt className="label">{t("login.email")}</dt><dd>{account.email}</dd></div>
         </dl>

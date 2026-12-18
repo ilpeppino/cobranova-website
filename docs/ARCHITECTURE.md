@@ -24,26 +24,36 @@ public entry controls. The dashboard renders server-side with responsive
 navigation, with small client components for field visibility and action
 feedback. It has no scroll-driven animation.
 
-The session module validates a signed HttpOnly cookie against an expiring
-in-memory server record. Server Actions check configuration, identity and
-resource permissions. The server-only repository projects fictional data for
-the authenticated account and checks permission again on updates. Enablement
-and cookie reads happen at request time. The protected route blocks until it
-resolves access and avoids prefetching private navigation. Anonymous visits
-and disabled demos return to login.
+The default application offers in-memory demo sessions for local use. An
+explicit members-only mode sends the root and locale roots to the localized
+portal entry. Proxy rejects public routes and media and sends private
+no-store and noindex headers. The staged board package omits public page
+entry points and ships only allowlisted branding. Cinematic runtime and
+audio are mounted by the public shell.
 
-The repository’s read and write operations are the seam for a future
-persistence adapter. Demo changes are scoped to one sign-in session. A new
-sign-in or a restart starts with the original fictional data. See
-[Members portal](MEMBERS-PORTAL.md) for role permissions, environment and
-production requirements.
+The portal authorizes the board review grant and the demo session
+independently. A password-derived signing key validates the Secure, HttpOnly
+review cookie against a revocable Redis record. The demo session is bound to
+that grant in members-only mode. Every protected render, calendar download
+and write action resolves the current session on the server. The repository
+then applies role, team and resource authorization per operation.
+
+A storage interface supports memory and Upstash Redis REST. Redis records
+have absolute expiry. A single-key Lua update keeps the existing TTL and
+serializes changes to individual response fields. Role sign-out revokes the
+demo record. Ending review revokes the grant and clears the role session.
+The board gate uses expiring Redis counters for rate limiting and fails
+closed on configuration or storage errors. Changes are scoped to one
+session. See [Members portal](MEMBERS-PORTAL.md) and
+[Vercel deployment](VERCEL-DEPLOYMENT.md).
 
 The [NBB Competition Centre](NBB-INTEGRATION.md) adds a server-only public-data
 integration beside the fictional repository. The protected coach route
 resolves a verified mapping before reading the NBB adapter. Fetching, schema
 validation, caching and team-level calculations run independently of portal
 session state. The cache is keyed by club, team and season, with a bundled
-verified snapshot and local last-known-good copy. The coach shell renders both
+verified snapshot and local last-known-good copy. Members-only deployments use the bundled
+M18-1 snapshot by default and skip cache disk writes. The coach shell renders both
 the competition preview and the dedicated centre. The iCalendar handler
 checks the same coach/team permission and exports only matches within scope.
 

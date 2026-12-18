@@ -1,56 +1,39 @@
 import "server-only";
 
-import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { cache } from "react";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { Locale } from "@/i18n/routes";
+import { membersOnly } from "../deployment";
 import { membersLoginPath, type Role } from "../routes";
+import { readBoard } from "./board";
 import { accounts } from "./fixtures";
 import { demoConfig } from "./config";
+import { portalStore, type ResponseField, type ResponseValue } from "./storage";
+import { issueToken, verifyToken } from "./token";
 
-export type Availability = "available" | "unavailable";
-export type Attendance = "present" | "absent";
-type SessionRecord = {
-  role: Role;
-  expires: number;
-  availability: Map<string, Availability>;
-  attendance: Map<string, Attendance>;
-};
-
+export type { Attendance, Availability } from "./storage";
 export const sessionCookie = "cobranova_members_demo";
-const capacity = 256;
-
-// App Router modules may be loaded separately in one server process.
-const runtime = globalThis as typeof globalThis & { cobranovaDemoSessions?: Map<string, SessionRecord> };
-const sessions = runtime.cobranovaDemoSessions ??= new Map<string, SessionRecord>();
-
-function sign(payload: string, key: Buffer) {
-  return createHmac("sha256", key).update(payload).digest();
-}
-
-function verifiedSession(token: string | undefined, key: Buffer) {
-  if (!token || !/^[a-f0-9]{48}\.[0-9]{13}\.[a-f0-9]{64}$/.test(token)) return null;
-
-  const [id, expiration, signature] = token.split(".");
-  if (!timingSafeEqual(sign(id + "." + expiration, key), Buffer.from(signature, "hex"))) return null;
-
-  const record = sessions.get(id);
-  if (!record || record.expires !== Number(expiration)) return null;
-  if (record.expires <= Date.now()) {
-    sessions.delete(id);
-    return null;
-  }
-  return { id, record, account: accounts[record.role] };
-}
-
-export type PortalSession = NonNullable<ReturnType<typeof verifiedSession>>;
 
 export const readSession = cache(async () => {
-  const jar = await cookies();
   const config = demoConfig();
-  return config ? verifiedSession(jar.get(sessionCookie)?.value, config.key) : null;
+  const store = portalStore();
+  if (!config || !store) return null;
+  const grant = membersOnly() ? await readBoard() : null;
+  if (membersOnly() && !grant) return null;
+
+  const token = verifyToken(sessionCookie, (await cookies()).get(sessionCookie)?.value, config.key);
+  if (!token) return null;
+  try {
+    const record = await store.read(token.id);
+    if (record?.kind !== "demo" || record.expires !== token.expires || record.grant !== (grant?.id ?? null)) return null;
+    return { ...token, record, account: accounts[record.role] };
+  } catch {
+    return null;
+  }
 });
+
+export type PortalSession = NonNullable<Awaited<ReturnType<typeof readSession>>>;
 
 export async function requireSession(locale: Locale) {
   const session = await readSession();
@@ -60,35 +43,47 @@ export async function requireSession(locale: Locale) {
 
 export async function startSession(role: Role) {
   const config = demoConfig();
-  if (!config) return false;
+  const store = portalStore();
+  if (!config || !store) return false;
+  const grant = membersOnly() ? await readBoard() : null;
+  if (membersOnly() && !grant) return false;
 
   const jar = await cookies();
   const host = (await headers()).get("host") ?? "";
-  const secure = !(config.loopbackHttp && /^(?:localhost|127\.0\.0\.1|\[::1\])(?::[0-9]+)?$/i.test(host));
-  const previous = verifiedSession(jar.get(sessionCookie)?.value, config.key);
-  if (previous) sessions.delete(previous.id);
-
-  const now = Date.now();
-  for (const [id, record] of sessions) {
-    if (record.expires <= now) sessions.delete(id);
+  const secure = membersOnly() || !(config.loopbackHttp && /^(?:localhost|127\.0\.0\.1|\[::1\])(?::[0-9]+)?$/i.test(host));
+  const previous = verifyToken(sessionCookie, jar.get(sessionCookie)?.value, config.key);
+  const ttl = grant ? Math.min(config.ttl, Math.floor((grant.expires - Date.now()) / 1000)) : config.ttl;
+  if (ttl < 1) return false;
+  try {
+    if (previous) await store.revoke(previous.id);
+    const token = issueToken(sessionCookie, config.key, ttl);
+    const created = await store.create(token.id, {
+      kind: "demo", role, expires: token.expires, grant: grant?.id ?? null, responses: {},
+    });
+    if (!created) return false;
+    jar.set(sessionCookie, token.cookie, { httpOnly: true, secure, sameSite: "lax", path: "/", maxAge: ttl });
+    return true;
+  } catch {
+    return false;
   }
-  if (sessions.size >= capacity) return false;
-
-  const id = randomBytes(24).toString("hex");
-  const expires = now + config.ttl * 1000;
-  const payload = id + "." + expires;
-  const signature = sign(payload, config.key).toString("hex");
-  sessions.set(id, { role, expires, availability: new Map(), attendance: new Map() });
-  jar.set(sessionCookie, payload + "." + signature, {
-    httpOnly: true, secure, sameSite: "lax", path: "/", maxAge: config.ttl,
-  });
-  return true;
 }
 
 export async function endSession() {
   const jar = await cookies();
   const config = demoConfig();
-  const current = config && verifiedSession(jar.get(sessionCookie)?.value, config.key);
-  if (current) sessions.delete(current.id);
+  const current = config && verifyToken(sessionCookie, jar.get(sessionCookie)?.value, config.key);
+  if (current) {
+    const store = portalStore();
+    if (!store) throw new Error("Portal revocation unavailable");
+    await store.revoke(current.id);
+  }
   if (jar.has(sessionCookie)) jar.delete(sessionCookie);
+}
+
+export async function storeResponse(session: PortalSession, field: ResponseField, value: ResponseValue) {
+  try {
+    return await portalStore()?.update(session.id, session.expires, field, value) === true;
+  } catch {
+    return false;
+  }
 }

@@ -10,7 +10,12 @@ type Parameters = {
 };
 
 class UpstreamStatus extends Error {
-  constructor(readonly status: number) { super(`NBB HTTP ${status}`); }
+  readonly status: number;
+
+  constructor(status: number) {
+    super(`NBB HTTP ${status}`);
+    this.status = status;
+  }
 }
 
 async function limitedJson(response: Response) {

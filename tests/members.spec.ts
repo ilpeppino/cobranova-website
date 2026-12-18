@@ -7,7 +7,7 @@ const cookieName = "cobranova_members_demo";
 const roles = [
   ["member", "Member", "Game day starts here.", "Alex Demo", "My profile"],
   ["parent", "Parent / Guardian", "Your family’s court.", "Morgan Demo", "Linked players"],
-  ["coach", "Coach", "Welcome back, Peppe.", "Giuseppe Tempone", "Coaching resources"],
+  ["coach", "Coach", "Welcome back, Jordan.", "Jordan Demo", "Coaching resources"],
   ["board", "Board / Administrator", "Club at a glance.", "Taylor Demo", "Membership"],
 ] as const;
 
@@ -94,10 +94,10 @@ test("protects direct routes and rejects cross-role or out-of-scope resources", 
 
   await page.getByRole("button", { name: "Sign out" }).click();
   await selectRole(page, roles[2]);
-  await page.goto("/en/members/coach/teams/v14-1");
-  await expect(page.getByRole("heading", { name: "V14-1", level: 1 })).toBeVisible();
-  await expect(page.getByText("Sam Demo", { exact: true })).toBeVisible();
-  for (const [team, name] of [["u18", "River Demo"], ["senior", "Avery Demo"]]) {
+  await page.goto("/en/members/coach/teams/u18");
+  await expect(page.getByRole("heading", { name: "CobraNova M18-1", level: 1 })).toBeVisible();
+  await expect(page.getByText("Jamie Demo", { exact: true })).toBeVisible();
+  for (const [team, name] of [["v14-1", "Sam Demo"], ["senior", "Avery Demo"]]) {
     await page.goto("/en/members/coach/teams/" + team);
     await expect(page.getByRole("heading", { name: "This section is unavailable for your demo account." })).toBeVisible();
     await expect(page.getByText(name, { exact: true })).toHaveCount(0);
@@ -142,23 +142,23 @@ test("allows a parent response for a linked child and rejects a different child 
 test("registers coach attendance and rejects changes for an unassigned team", async ({ page }) => {
   await selectRole(page, roles[2]);
   await page.goto("/en/members/coach/attendance");
-  const entry = page.getByRole("form", { name: "Attendance for Sam Demo" });
+  const entry = page.getByRole("form", { name: "Attendance for Alex Demo" });
   await entry.getByRole("button", { name: "Present", exact: true }).click();
   await expect(entry.getByRole("button", { name: "Present", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.reload();
   await expect(entry.getByRole("button", { name: "Present", exact: true })).toHaveAttribute("aria-pressed", "true");
 
-  await entry.locator('[name="event"]').evaluate((input: HTMLInputElement) => { input.value = "u18-last-training"; });
-  await entry.locator('[name="player"]').evaluate((input: HTMLInputElement) => { input.value = "alex"; });
+  await entry.locator('[name="event"]').evaluate((input: HTMLInputElement) => { input.value = "u14-last-training"; });
+  await entry.locator('[name="player"]').evaluate((input: HTMLInputElement) => { input.value = "sam"; });
   await entry.getByRole("button", { name: "Absent", exact: true }).click();
   await expect(entry.getByRole("alert")).toContainText("This change was refused");
 });
 
-test("signs in with independent coach credentials and shows Peppe’s localized V14-1 workspace", async ({ page }, info) => {
+test("signs in with independent coach credentials and shows Jordan’s localized M18-1 workspace", async ({ page }, info) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
-  const evidence = process.env.COBRANOVA_06B_SCREENSHOTS;
+  const evidence = process.env.COBRANOVA_09_SCREENSHOTS;
   if (evidence) await mkdir(evidence, { recursive: true });
 
   await page.goto("/en/members/coach/profile");
@@ -168,15 +168,14 @@ test("signs in with independent coach credentials and shows Peppe’s localized 
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page).toHaveURL(/\/en\/members\/coach$/);
   const main = page.getByRole("main");
-  await expect(main.getByRole("heading", { name: "Welcome back, Peppe." })).toBeVisible();
-  await expect(main.getByText("Coach · V14-1")).toBeVisible();
-  await expect(main.getByText("Fictional roster, schedule and attendance.")).toBeVisible();
-  const photo = "/images/coaches/giuseppe-tempone.webp";
-  await expect(page.locator("aside img")).toHaveAttribute("src", photo);
-  await page.locator("aside img").evaluate((image: HTMLImageElement) => image.decode());
+  await expect(main.getByRole("heading", { name: "Welcome back, Jordan." })).toBeVisible();
+  await expect(main.getByText("Head Coach · CobraNova M18-1")).toBeVisible();
+  await expect(main.getByText("Fictional coach, roster, schedule and attendance.")).toBeVisible();
+  await expect(page.locator("aside").getByText("JD", { exact: true })).toBeVisible();
+  await expect(page.locator("img[src*='giuseppe-tempone']")).toHaveCount(0);
   await assertNoOverflow(page);
   if (evidence) {
-    await main.locator("img").evaluate((image: HTMLImageElement) => image.decode());
+    await main.locator("header img").evaluate((image: HTMLImageElement) => image.decode());
     await page.screenshot({ path: `${evidence}/coach-dashboard-${info.project.name}.png`, fullPage: true, animations: "disabled", scale: "css" });
   }
 
@@ -184,12 +183,11 @@ test("signs in with independent coach credentials and shows Peppe’s localized 
   if (await menu.isVisible()) await menu.click();
   await page.getByRole("navigation", { name: "Portal navigation" }).getByRole("link", { name: "My profile" }).click();
   await expect(page).toHaveURL(/\/en\/members\/coach\/profile$/);
-  await expect(main.getByRole("heading", { name: "Giuseppe Tempone" })).toBeVisible();
-  const profilePhoto = main.getByRole("img", { name: "Giuseppe Tempone" });
-  await expect(profilePhoto).toHaveAttribute("src", photo);
-  await profilePhoto.evaluate((image: HTMLImageElement) => image.decode());
-  await expect(main.getByText("Peppe", { exact: true })).toBeVisible();
-  await expect(main.getByText("V14-1", { exact: true })).toBeVisible();
+  await expect(main.getByRole("heading", { name: "Jordan Demo" })).toBeVisible();
+  await expect(main.getByRole("img", { name: "CobraNova" })).toBeVisible();
+  await expect(main.getByText("Jordan Demo is a fictional coach", { exact: false })).toBeVisible();
+  await expect(main.getByText("Jordan", { exact: true })).toBeVisible();
+  await expect(main.getByText("CobraNova M18-1", { exact: true })).toBeVisible();
   await expect(main.getByText("coach@example.test")).toBeVisible();
   await expect(main.getByText(/X12-1|x12-1@cobranova\.nl/)).toHaveCount(0);
   await assertNoOverflow(page);
@@ -200,10 +198,10 @@ test("signs in with independent coach credentials and shows Peppe’s localized 
   await expect(main.getByRole("heading", { name: "Mijn profiel" })).toBeVisible();
   await expect(main.getByText("Huidig team")).toBeVisible();
   await page.goto("/nl/members/coach");
-  await expect(main.getByRole("heading", { name: "Welkom terug, Peppe." })).toBeVisible();
+  await expect(main.getByRole("heading", { name: "Welkom terug, Jordan." })).toBeVisible();
   await page.goto("/en/members/coach/schedule?kind=match");
-  await expect(main.getByText("Youth scrimmage")).toBeVisible();
-  await expect(main.getByText("Home scrimmage")).toHaveCount(0);
+  await expect(main.getByText("Home scrimmage")).toBeVisible();
+  await expect(main.getByText("Youth scrimmage")).toHaveCount(0);
   await page.goto("/en/members/coach/attendance");
   await expect(main.getByRole("heading", { name: "Upcoming replies" })).toBeVisible();
   await page.goto("/en/members/coach/planner");

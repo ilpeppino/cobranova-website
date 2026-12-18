@@ -1,5 +1,3 @@
-import { localSoundFiles } from "@/audio/local-files";
-import { CinematicAudio } from "@/audio/runtime";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projectConfig, supportedLanguages } from "@/config/cinematic";
@@ -26,5 +24,5 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  return <html lang={locale}><body>{children}<CinematicAudio files={localSoundFiles()} /></body></html>;
+  return <html lang={locale}><body>{children}</body></html>;
 }

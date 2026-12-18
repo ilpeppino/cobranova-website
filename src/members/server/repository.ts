@@ -2,7 +2,7 @@ import "server-only";
 
 import { canConfirmAvailability, canReadTeam, coachesTeam } from "./authorization";
 import { announcements, pastTrainings, players, teams, upcomingEvents } from "./fixtures";
-import type { Attendance, Availability, PortalSession } from "./session";
+import { storeResponse, type Attendance, type Availability, type PortalSession } from "./session";
 
 const entryKey = (event: string, player: string) => event + "/" + player;
 
@@ -15,7 +15,7 @@ export function portalData({ account, record }: PortalSession) {
     replies: owned.filter((player) => player.team === event.team).map((player) => ({
       id: player.id,
       name: player.name,
-      status: record.availability.get(entryKey(event.id, player.id)),
+      status: record.responses[`availability:${entryKey(event.id, player.id)}`] as Availability | undefined,
     })),
   }));
   const attendance = pastTrainings.filter((training) => coachesTeam(account, training.team)).map((training) => ({
@@ -24,13 +24,13 @@ export function portalData({ account, record }: PortalSession) {
       id: player.id,
       name: player.name,
       number: player.number,
-      status: record.attendance.get(entryKey(training.id, player.id)),
+      status: record.responses[`attendance:${entryKey(training.id, player.id)}`] as Attendance | undefined,
     })),
   }));
   const trainingReplies = schedule.flatMap((event) => roster.filter((player) => player.team === event.team).map((player) => ({
     event: event.id,
     player: player.name,
-    status: (player.id === "jamie" ? undefined : player.id === "robin" ? "unavailable" : "available") as Availability | undefined,
+    status: (player.id === "jamie" ? undefined : player.id === "river" ? "unavailable" : "available") as Availability | undefined,
   })));
   const clubOverview = account.role === "board" ? {
     players: players.length,
@@ -45,20 +45,18 @@ export function portalData({ account, record }: PortalSession) {
 
 export type PortalData = ReturnType<typeof portalData>;
 
-export function updateAvailability(session: PortalSession, eventId: string, playerId: string, value: Availability) {
+export async function updateAvailability(session: PortalSession, eventId: string, playerId: string, value: Availability) {
   const event = upcomingEvents().find(({ id }) => id === eventId);
   const player = players.find(({ id }) => id === playerId);
   if (!event || !player || event.team !== player.team || !canConfirmAvailability(session.account, player)) return false;
 
-  session.record.availability.set(entryKey(eventId, playerId), value);
-  return true;
+  return storeResponse(session, `availability:${entryKey(eventId, playerId)}`, value);
 }
 
-export function updateAttendance(session: PortalSession, eventId: string, playerId: string, value: Attendance) {
+export async function updateAttendance(session: PortalSession, eventId: string, playerId: string, value: Attendance) {
   const training = pastTrainings.find(({ id }) => id === eventId);
   const player = players.find(({ id }) => id === playerId);
   if (!training || !player || training.team !== player.team || !coachesTeam(session.account, training.team)) return false;
 
-  session.record.attendance.set(entryKey(eventId, playerId), value);
-  return true;
+  return storeResponse(session, `attendance:${entryKey(eventId, playerId)}`, value);
 }

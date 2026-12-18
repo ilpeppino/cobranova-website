@@ -1,7 +1,6 @@
 import "server-only";
 
 import type { Locale } from "@/i18n/routes";
-import directoryOverrides from "@/content/coaches/overrides.json";
 import type { Role } from "../routes";
 
 export type LocalCopy = Record<Locale, string>;
@@ -18,15 +17,15 @@ export interface Account {
   teamIds: readonly string[];
 }
 
-const coachProfile = directoryOverrides["giuseppe-tempone"];
-const demoCoachTeam = "v14-1";
+const demoCoachTeam = "u18";
+const v14Team = "v14-1";
 
 export const accounts: Record<Role, Account> = {
   member: { role: "member", name: "Alex Demo", email: "member@example.test", initials: "AD", playerIds: ["alex"], teamIds: [] },
   parent: { role: "parent", name: "Morgan Demo", email: "parent@example.test", initials: "MD", playerIds: ["river", "sam"], teamIds: [] },
   coach: {
-    role: "coach", name: coachProfile.name, preferredName: coachProfile.preferredName,
-    portrait: coachProfile.portrait.localPath, email: "coach@example.test", initials: "GT",
+    role: "coach", name: "Jordan Demo", preferredName: "Jordan",
+    email: "coach@example.test", initials: "JD",
     playerIds: [], teamIds: [demoCoachTeam],
   },
   board: { role: "board", name: "Taylor Demo", email: "board@example.test", initials: "TD", playerIds: [], teamIds: [] },
@@ -35,8 +34,8 @@ export const accounts: Record<Role, Account> = {
 export const demoPassword = "CobraNova-Demo-06A";
 
 export const teams = [
-  { id: "u18", name: "CobraNova U18", coach: "Jordan Demo", level: copy("Youth · Under 18", "Jeugd · Onder 18") },
-  { id: demoCoachTeam, name: "V14-1", coach: null, level: copy("Youth · Under 14", "Jeugd · Onder 14") },
+  { id: "u18", name: "CobraNova M18-1", coach: "Jordan Demo", level: copy("Youth · Under 18", "Jeugd · Onder 18") },
+  { id: v14Team, name: "V14-1", coach: null, level: copy("Youth · Under 14", "Jeugd · Onder 14") },
   { id: "senior", name: "CobraNova Seniors", coach: "Casey Demo", level: copy("Adult · Senior", "Volwassenen · Senioren") },
 ];
 
@@ -44,8 +43,8 @@ export const players = [
   { id: "alex", name: "Alex Demo", team: "u18", number: 12, portrait: "/images/players/youth-male-portrait.webp", attended: 7, sessions: 8 },
   { id: "river", name: "River Demo", team: "u18", number: 8, portrait: "/images/players/youth-female-portrait.webp", attended: 6, sessions: 8 },
   { id: "jamie", name: "Jamie Demo", team: "u18", number: 19, attended: 7, sessions: 8 },
-  { id: "sam", name: "Sam Demo", team: demoCoachTeam, number: 4, attended: 5, sessions: 6 },
-  { id: "robin", name: "Robin Demo", team: demoCoachTeam, number: 7, attended: 6, sessions: 6 },
+  { id: "sam", name: "Sam Demo", team: v14Team, number: 4, attended: 5, sessions: 6 },
+  { id: "robin", name: "Robin Demo", team: v14Team, number: 7, attended: 6, sessions: 6 },
   { id: "avery", name: "Avery Demo", team: "senior", number: 21, attended: 4, sessions: 5 },
 ];
 
@@ -55,17 +54,17 @@ export type EventKind = "training" | "match";
 
 const eventTemplates = [
   { id: "u18-training", team: "u18", kind: "training", offset: 1, hour: 18, minute: 30, title: copy("Team practice", "Teamtraining") },
-  { id: "u14-training", team: demoCoachTeam, kind: "training", offset: 2, hour: 17, minute: 0, title: copy("Fundamentals session", "Basistraining") },
+  { id: "u14-training", team: v14Team, kind: "training", offset: 2, hour: 17, minute: 0, title: copy("Fundamentals session", "Basistraining") },
   { id: "u18-match", team: "u18", kind: "match", offset: 4, hour: 14, minute: 0, title: copy("Home scrimmage", "Oefenwedstrijd thuis") },
-  { id: "u14-match", team: demoCoachTeam, kind: "match", offset: 5, hour: 11, minute: 0, title: copy("Youth scrimmage", "Oefenwedstrijd jeugd") },
+  { id: "u14-match", team: v14Team, kind: "match", offset: 5, hour: 11, minute: 0, title: copy("Youth scrimmage", "Oefenwedstrijd jeugd") },
   { id: "u18-training-next", team: "u18", kind: "training", offset: 7, hour: 18, minute: 30, title: copy("Shooting & footwork", "Schieten & voetenwerk") },
-  { id: "u14-training-next", team: demoCoachTeam, kind: "training", offset: 8, hour: 17, minute: 0, title: copy("Passing & movement", "Passen & vrijlopen") },
+  { id: "u14-training-next", team: v14Team, kind: "training", offset: 8, hour: 17, minute: 0, title: copy("Passing & movement", "Passen & vrijlopen") },
   { id: "senior-training", team: "senior", kind: "training", offset: 3, hour: 20, minute: 0, title: copy("Senior practice", "Seniorentraining") },
 ] satisfies { id: string; team: string; kind: EventKind; offset: number; hour: number; minute: number; title: LocalCopy }[];
 
 export const pastTrainings = [
   { id: "u18-last-training", team: "u18", title: copy("Previous U18 training", "Vorige U18-training") },
-  { id: "u14-last-training", team: demoCoachTeam, title: copy("Previous V14-1 training", "Vorige V14-1-training") },
+  { id: "u14-last-training", team: v14Team, title: copy("Previous V14-1 training", "Vorige V14-1-training") },
   { id: "senior-last-training", team: "senior", title: copy("Previous senior training", "Vorige seniorentraining") },
 ];
 

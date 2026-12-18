@@ -4,7 +4,9 @@ import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { competitionCache, type CompetitionFeed } from "./cache";
-import snapshot from "./data/v14-1-2026-2027.json";
+import { membersOnly } from "@/members/deployment";
+import m18Snapshot from "./data/m18-1-2026-2027.json";
+import v14Snapshot from "./data/v14-1-2026-2027.json";
 import type { Season, TeamMapping } from "./mapping";
 import { nbbClient } from "./nbb";
 import { decodeSnapshot } from "./schema";
@@ -16,7 +18,9 @@ const runtime = globalThis as typeof globalThis & {
 const feeds = runtime.cobranovaNbbFeeds ??= new Map();
 
 function bundledSnapshot(mapping: TeamMapping, season: Season) {
-  return mapping.clubId === 44 && mapping.teamId === 631 && snapshot.team.seizoen === season ? snapshot : undefined;
+  if (mapping.clubId !== 44 || season !== "2026-2027") return undefined;
+  if (mapping.teamId === 3531) return m18Snapshot;
+  if (mapping.teamId === 631) return v14Snapshot;
 }
 
 function refreshInterval() {
@@ -26,7 +30,7 @@ function refreshInterval() {
 
 async function competitionFeed(mapping: TeamMapping, season: Season): Promise<CompetitionFeed> {
   if (!mapping.seasons.includes(season)) return { status: "unavailable" };
-  const mode = process.env.COBRANOVA_NBB_MODE;
+  const mode = process.env.COBRANOVA_NBB_MODE ?? (membersOnly() ? "snapshot" : "live");
   const decode = (payload: unknown) => decodeSnapshot(payload, mapping, season);
   if (mode === "synthetic") return { status: "synthetic", data: decode(syntheticSnapshot(mapping, season)) };
   if (mode === "unavailable") return { status: "unavailable" };
@@ -36,7 +40,9 @@ async function competitionFeed(mapping: TeamMapping, season: Season): Promise<Co
   const directory = path.join(process.cwd(), ".cache", "nbb");
   const file = path.join(directory, key + ".json");
 
+  const diskCache = !membersOnly() && process.env.VERCEL !== "1";
   async function loadStored() {
+    if (!diskCache) return bundled;
     try {
       const parsed: unknown = JSON.parse(await readFile(file, "utf8"));
       const data = decode(parsed);
@@ -58,6 +64,7 @@ async function competitionFeed(mapping: TeamMapping, season: Season): Promise<Co
     refreshMs: refreshInterval(), now: Date.now, decode,
     fetchLatest: () => client(mapping, season), loadStored,
     async saveStored(payload) {
+      if (!diskCache) return;
       const staged = file + "." + randomUUID();
       await mkdir(directory, { recursive: true });
       try {

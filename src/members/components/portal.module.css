@@ -528,3 +528,25 @@
 @media (prefers-reduced-motion: no-preference) {
   .primary, .demoGrid button, .sideNav a, .responseButtons button, .moreLink { transition: background-color var(--fast), color var(--fast); }
 }
+
+.reviewMark {
+  position: absolute;
+  inset: var(--gutter);
+  display: grid;
+  place-items: center;
+  opacity: .18;
+  z-index: -1;
+}
+
+.reviewMark img, .heroMark img, .profileMark img {
+  width: min(45%, 12rem);
+  height: auto;
+}
+
+.heroMark, .profileMark {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+.heroMark { opacity: .45; }

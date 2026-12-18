@@ -8,7 +8,8 @@ import { portalMessages } from "../messages";
 import { portalPath, roleSections, type PortalSection } from "../routes";
 import { signOut } from "../server/actions";
 import type { Account } from "../server/fixtures";
-import { DemoFlag, PortalBrand, PortalLanguages, PublicLink } from "./portal-chrome";
+import { membersOnly } from "../deployment";
+import { DemoFlag, EndReview, PortalBrand, PortalLanguages, PublicLink } from "./portal-chrome";
 import type { ScheduleFilter } from "./schedule";
 import styles from "./portal.module.css";
 
@@ -66,7 +67,7 @@ export function DashboardShell({ locale, account, section, resource, filter, que
           <span className={styles.avatar} aria-hidden>
             {account.portrait ? <Image src={account.portrait} alt="" width={40} height={40} unoptimized /> : account.initials}
           </span>
-          <div><strong>{account.name}</strong><p>{t(`role.${role}`)}</p></div>
+          <div><strong>{account.name}</strong><p>{t(role === "coach" ? "headCoach" : `role.${role}`)}</p></div>
         </div>
         <div className={styles.desktopNav}>{menu}</div>
         <details className={styles.mobileNav} key={section + (resource ?? "")}>
@@ -77,6 +78,7 @@ export function DashboardShell({ locale, account, section, resource, filter, que
           <form action={signOut.bind(null, locale)}>
             <button className={`label ${styles.logout}`} type="submit"><LogOut size={15} aria-hidden />{t("logout")}</button>
           </form>
+          {membersOnly() && <EndReview locale={locale} />}
           <PublicLink locale={locale} />
         </div>
       </aside>
