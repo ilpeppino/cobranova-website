@@ -36,8 +36,11 @@ full website and uses the existing local environment settings.
    intended account/team, choose a new project named
    `cobranova-board-review`, and choose the current directory. Use the
    Next.js preset, project root `./`, default Build and Output settings,
-   and Node.js 24.x. Keep the Git repository disconnected.
-   [Vercel CLI setup](https://vercel.com/docs/projects/deploy-from-cli)
+   and Node.js 24.x. Keep the Git repository disconnected. Leave automatic
+   exposure of Vercel System Environment Variables enabled so the gate can
+   use the platform-provided client IP for rate limiting.
+   [Vercel CLI setup](https://vercel.com/docs/projects/deploy-from-cli),
+   [Vercel request headers](https://vercel.com/docs/headers/request-headers)
 
    ```sh
    pnpm add --global vercel
