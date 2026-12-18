@@ -1,5 +1,3 @@
-import { localSoundFiles } from "@/audio/local-files";
-import { CinematicAudio } from "@/audio/runtime";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu } from "lucide-react";
@@ -60,7 +58,6 @@ export function SiteShell({ locale, section, children }: {
         </div>
       </header>
       {children}
-      <CinematicAudio files={localSoundFiles()} />
       <footer>
         {section && section !== "sponsors" && <FooterSponsors locale={locale} />}
         <PublicFooter locale={locale} />

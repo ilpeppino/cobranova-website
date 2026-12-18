@@ -29,7 +29,7 @@ explicit members-only mode sends the root and locale roots to the localized
 portal entry. Proxy rejects public routes and media and sends private
 no-store and noindex headers. The staged board package omits public page
 entry points and ships only allowlisted branding. Cinematic runtime and
-audio are mounted by the public shell.
+audio are mounted within the public route group.
 
 The portal authorizes the board review grant and the demo session
 independently. A password-derived signing key validates the Secure, HttpOnly

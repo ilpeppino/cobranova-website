@@ -9,11 +9,12 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 ASSETS = ("public/images/brand/cobranova-logo.svg",)
-INPUTS = ("src", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "next.config.ts", "tsconfig.json", *ASSETS)
+INPUTS = (
+    "src", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "next.config.ts",
+    "tsconfig.json", "docs/asset-inventory.json", *ASSETS,
+)
 PUBLIC_ROUTES = {
     "src/app/(entry)/page.tsx",
-    "src/app/[locale]/page.tsx",
-    "src/app/[locale]/[section]/page.tsx",
     "src/app/icon.svg",
 }
 
@@ -24,7 +25,11 @@ commit = subprocess.check_output(
 archive = subprocess.check_output(["git", "archive", commit, "--", *INPUTS], cwd=REPO)
 
 with tarfile.open(fileobj=io.BytesIO(archive)) as bundle:
-    members = [member for member in bundle if member.isfile() and member.name not in PUBLIC_ROUTES]
+    members = [
+        member for member in bundle
+        if member.isfile() and member.name not in PUBLIC_ROUTES
+        and not member.name.startswith("src/app/[locale]/(public)/")
+    ]
     names = {member.name for member in members}
     if not set(ASSETS).issubset(names) or "src/members/board-package.ts" not in names:
         raise SystemExit("The selected revision is missing board deployment files.")
