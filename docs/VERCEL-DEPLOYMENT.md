@@ -61,10 +61,12 @@ full website and uses the existing local environment settings.
    production alias. Use Vercel’s Sensitive setting for secrets where available.
    If Marketplace created prefixed or alternate variables, add the exact
    names below using the Redis database’s REST URL and read/write token.
-   [Vercel environment variables](https://vercel.com/docs/environment-variables)
+   [Vercel environment variables](https://vercel.com/docs/environment-variables),
+   [Corepack on Vercel](https://vercel.com/docs/builds/configure-a-build#corepack)
 
    | Variable | Value |
    | --- | --- |
+   | `ENABLE_EXPERIMENTAL_COREPACK` | `1` to use the pinned pnpm version |
    | `COBRANOVA_DEPLOYMENT_MODE` | `members-only` |
    | `COBRANOVA_MEMBERS_DEMO` | `1` |
    | `COBRANOVA_SESSION_STORE` | `redis` |
@@ -167,7 +169,9 @@ Use Chromium installed through Playwright and local `redis-server` and
 `redis-cli` binaries on PATH, or provide their absolute paths through
 `COBRANOVA_TEST_REDIS_SERVER` and `COBRANOVA_TEST_REDIS_CLI`. The test
 configuration starts a temporary in-memory Redis process behind a loopback
-HTTPS bridge with the Upstash REST command format. No cloud credentials are used.
+HTTPS bridge with the Upstash REST command format. Set
+`COBRANOVA_TEST_BOARD_STAGE="$board_stage"` on the final command to run the
+board suite against the staged build.
 
 ```sh
 pnpm typecheck

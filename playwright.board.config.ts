@@ -14,8 +14,9 @@ execFileSync("openssl", ["req", "-x509", "-nodes", "-newkey", "rsa:2048", "-days
   "-config", opensslConfig, "-keyout", key, "-out", cert], { stdio: "ignore" });
 
 const secret = () => randomBytes(32).toString("hex");
+const boardStage = process.env.COBRANOVA_TEST_BOARD_STAGE;
 const env = {
-  COBRANOVA_DEPLOYMENT_MODE: "members-only",
+  COBRANOVA_DEPLOYMENT_MODE: boardStage ? "" : "members-only",
   COBRANOVA_MEMBERS_DEMO: "1",
   COBRANOVA_DEMO_SESSION_SECRET: secret(),
   COBRANOVA_DEMO_SESSION_SECONDS: "7200",
@@ -30,6 +31,7 @@ const env = {
 };
 
 const server = (port: number, overrides: Record<string, string> = {}) => ({
+  cwd: boardStage,
   command: `node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port ${port}`,
   url: `http://127.0.0.1:${port}/en/members/login`,
   env: { ...env, ...overrides },

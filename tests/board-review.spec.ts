@@ -15,7 +15,7 @@ async function unlock(page: Page) {
   await expect(page.getByRole("heading", { name: "Members Login", exact: true })).toBeVisible();
 }
 
-test("isolates the portal and requires board credentials before any demo role", async ({ page, context, request }) => {
+test("isolates the portal and requires board credentials before any demo role", async ({ page, context, request }, info) => {
   const unexpected: string[] = [];
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -28,6 +28,7 @@ test("isolates the portal and requires board credentials before any demo role", 
   expect(root?.headers()["x-robots-tag"]).toContain("noindex");
   await expect(page).toHaveURL(/\/nl\/members\/login$/);
   await expect(page.getByRole("heading", { name: "Toegang voor het bestuur" })).toBeVisible();
+  await page.screenshot({ path: info.outputPath("board-gate.png") });
   await page.getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/\/en\/members\/login$/);
 
@@ -54,6 +55,9 @@ test("isolates the portal and requires board credentials before any demo role", 
     ["Coach", "Welcome back, Jordan."], ["Board / Administrator", "Club at a glance."]]) {
     await page.getByRole("button", { name: label, exact: true }).click();
     await expect(page.getByRole("heading", { name: heading, level: 1 })).toBeVisible();
+    if (label === "Coach") {
+      await page.screenshot({ path: info.outputPath("coach-overview.png") });
+    }
     await page.getByRole("link", { name: "Nederlands" }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "nl");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);

@@ -2,7 +2,7 @@
 
 ## Routes and content
 
-The root and localized pages have separate App Router layouts. The localized layout sets the HTML language server-side. The root proxy reads the language preference cookie and redirects only the root URL. Explicit localized URLs take precedence and open directly, including on first visit.
+The root and localized pages have separate App Router layouts. The localized layout sets the HTML language server-side. In the default mode, the proxy reads the language preference cookie and redirects only the root URL. Explicit localized URLs take precedence and open directly, including on first visit.
 
 `src/i18n/routes.ts` maps stable section keys to localized paths. The shared information template and language switch use those keys to resolve equivalent pages. `src/i18n/messages.ts` holds interface translations and uses next-intl with an explicit locale. `src/content/sections.ts` contains the typed fictional content. Known locales and sections are generated at build time.
 
@@ -15,11 +15,12 @@ Language selection writes a first-party cookie for subsequent root requests. The
 ## Members portal
 
 The public shell and hub link to the localized members login. Portal navigation
-uses the same locale and language preference link as the public site. Returning
-from the portal uses the canonical home URL, which opens the hub.
+uses the same locale and language preference link as the public site. The
+default portal returns to the hub. The members-only brand link opens the
+localized login, and a separate link opens the official club website.
 
 The login and authenticated routes share the public design tokens, supplied
-CobraNova logo and pilot photography. Portal CSS is scoped to its own pages and
+CobraNova logo. The full local portal also uses pilot photography. Portal CSS is scoped to its own pages and
 public entry controls. The dashboard renders server-side with responsive
 navigation, with small client components for field visibility and action
 feedback. It has no scroll-driven animation.

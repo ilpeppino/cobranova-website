@@ -1,10 +1,10 @@
 # CobraNova Members Portal
 
-The members portal is a local board demonstration. Accounts use demo
-credentials and all rosters, schedules, responses and club statistics are
-fictional. Milestone 0.6B personalizes the coach demo with Giuseppe Tempone’s
-approved club profile and V14-1 assignment. Authenticate with the provided
-demo credentials.
+The members portal is a bilingual board demonstration. The rosters,
+training schedules, responses and membership counts use fictional data.
+The coach’s separate Competition Centre uses public NBB data. Run the full
+prototype locally or follow the [Vercel runbook](VERCEL-DEPLOYMENT.md) for a
+board-password-gated, members-only deployment.
 
 ## Start the demo
 
@@ -44,7 +44,7 @@ form, the shared fictional password is `CobraNova-Demo-06A`.
 | --- | --- | --- | --- |
 | Member | `member@example.test` | `/members/member` | Alex Demo’s team, schedule, attendance overview and profile. Save Alex’s availability and read club announcements. |
 | Parent / Guardian | `parent@example.test` | `/members/parent` | River Demo and Sam Demo, their teams and schedules. Save their availability and read club announcements. |
-| Coach | `coach@example.test` | `/members/coach` | Giuseppe Tempone (Peppe), Coach of V14-1. Open `/members/coach/competition` for official competition information. Read the sample roster, training and scrimmage schedule and seeded availability. Register attendance for assigned demo players and open the training plan, resources, announcements and profile. |
+| Coach | `coach@example.test` | `/members/coach` | Jordan Demo, fictional Head Coach of CobraNova M18-1. Open `/members/coach/competition` for official competition information. Read the sample roster, training and scrimmage schedule and seeded availability. Register attendance for assigned demo players and open the training plan, resources, announcements and profile. |
 | Board / Administrator | `board@example.test` | `/members/board` | Read illustrative membership counts, team and coach coverage, membership and operations previews, and announcements. |
 
 Use the `/en` or `/nl` prefix with each dashboard path. An authenticated
@@ -55,9 +55,9 @@ portal shell.
 
 Availability and attendance changes last for the current sign-in session.
 Other demo browsers and roles have independent sessions. The coach’s player
-availability overview uses seed responses. Logout, expiration and server
-restart discard edits and return the user to the original demo data on
-the next sign-in.
+availability overview uses seed responses. Sign-out and expiration discard access to those edits. A local server restart
+clears in-memory sessions. Redis-backed sessions survive an application restart
+until they expire or are revoked.
 
 ## Board walkthrough
 
@@ -73,10 +73,10 @@ the next sign-in.
 4. Sign out and choose the parent role. Open each linked player, check team
    and schedule, and confirm availability. The URL
    `/en/members/parent/children/alex` should show the access message.
-5. Sign out and choose the coach role. Check the greeting, account portrait
-   and localized profile. Open V14-1 and review its demo roster. Record
+5. Sign out and choose the coach role. Check the greeting, branded fallback
+   and localized profile. Open M18-1 and review its demo roster. Record
    attendance, reload and preview the training plan and coaching resources.
-   The URLs `/en/members/coach/teams/u18` and `/en/members/coach/teams/senior`
+   The URLs `/en/members/coach/teams/v14-1` and `/en/members/coach/teams/senior`
    should show the access message. Open **Competition Centre** and review the
    NBB fixtures and standings separately from the demo coaching tools.
 6. Sign out and choose the board role. Review the fictional counts, coach
@@ -104,11 +104,9 @@ behavior. Visual and manual acceptance remain a board review step.
   navigation, dashboard, schedule and forms. The portal shares the
   public fonts, spacing, border tokens and cyan-blue and orange. Portal
   differences are compact dashboard type, a sidebar and action controls.
-  The existing campaign photography illustrates the other demo roles. The
-  coach workspace uses Giuseppe’s approved portrait in its avatar, overview
-  and profile. Verified coach identity comes from the manual directory
-  configuration. Server fixture team scope remains an explicit authorization
-  assignment.
+  The full local portal uses existing campaign photography for other demo
+  roles. The board deployment uses the supplied CobraNova logo. The coach
+  workspace uses an independent fictional profile and server-side team assignment.
 - `playwright.members.config.ts` tests the production build with separate
   enabled, disabled, missing-secret and short-session configurations.
 
@@ -134,8 +132,9 @@ an audited role assignment process, credential policy, rate limiting, and
 session revocation across instances. Use HTTPS and evaluate the deployment’s
 origin, host validation and session settings.
 
-The server process holds a maximum of 256 active demo sessions. There is
-no shared store, cross-role synchronization, audit log or durable history.
+The local in-memory store holds up to 256 active demo sessions. Redis shares
+short-lived session state across server instances. The demo has no cross-role
+synchronization, audit log or durable history.
 Choose persistence and an authorization model before adding real club
 records. Determine the lawful basis, guardian relationships and consent,
 minimum necessary data, retention and deletion, member access rights,
