@@ -182,7 +182,27 @@ pnpm lint
 pnpm build
 pnpm test:e2e --workers 2
 pnpm exec playwright test -c playwright.members.config.ts --workers 2
-pnpm exec playwright test -c playwright.studio.config.ts --workers 2
+pnpm exec playwright test -c playwright.studio.config.ts --workers 1
 COBRANOVA_TEST_REVIEW_PASSWORD="$(openssl rand -hex 24)" \
   pnpm exec playwright test -c playwright.board.config.ts --workers 2
 ```
+
+
+## Local release verification
+
+TypeScript, ESLint and both the full and staged production builds passed.
+Chromium passed 124 public and cinematic checks, 40 portal and Competition
+Centre checks, and 24 Studio checks. The members-only suite passed seven
+checks in both the full build’s members-only mode and the staged build.
+The duplicate mobile rate-limit case was skipped because it exercises the
+same Redis limiter. The staged build passed with the deployment mode
+variable unset. Desktop and emulated mobile board-gate and coach dashboard
+screenshots were inspected.
+
+The staged tests exercised an actual local Redis server via a loopback HTTPS
+REST bridge. They verified protected routes and server actions, both
+languages, all four roles, Redis persistence across two Next.js processes,
+session isolation, logout, expiration, and unavailable configuration.
+The Studio run retained the existing `THREE.Clock` deprecation warning.
+Vercel, managed Upstash, Safari and physical devices were outside the local
+verification run.
